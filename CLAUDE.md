@@ -29,7 +29,7 @@
   content (typed schemas, one file per page/entry, frontmatter for metadata) so a CMS could
   be added later without a rebuild.
 - **Search:** static index built at deploy (Pagefind unless a phase proves it unworkable).
-- **Chatbot:** Claude via the Anthropic API, called only from server-side routes.
+- **Chatbot:** OpenAI (GPT) via the OpenAI API, called only from server-side routes.
 - Propose any other library in your plan with a one-line justification. Prefer fewer,
   well-maintained dependencies.
 
@@ -181,7 +181,7 @@ Stop and ask the project owner — do not guess — when:
   - Microsoft Forms approach
   - whether a Spanish version of `/faqs/` exists
   - chatbot knowledge-base sources and refresh schedule
-  - Anthropic account ownership and model choice
+  - OpenAI account ownership and model choice
   - chatbot test question set
 - a task needs a paid service, a new account or a DNS change
 - anything is irreversible
