@@ -167,3 +167,8 @@ Owner approved removing only the leaked `.cls-63ce7424ea57ea6c8380058e-1{fill:no
 
 
 2026-11-10 owner handoff: future English Employer FAQ must reuse D-013 FAQ cards; see docs/phases/phase-08-owner-decisions.md. Requirement recorded, not an approval to start/migrate or enable Employers.
+
+
+## Phase 6 storage decision — 2026-11-10
+
+Q-009 provider resolved: owner selected Supabase Postgres for redacted chat logs and shared rate limits, with no Redis. Earlier Neon recommendation is superseded. Proposed setup also uses transactional Postgres spending reservations. Agency/client ownership, Supabase organization/region/plan, review identities and connection remain pending. Owner will connect the service; no account/project, paid upgrade, schema or secrets were created. Detailed proposal: docs/recommendations/phase-06-supabase-storage.md.

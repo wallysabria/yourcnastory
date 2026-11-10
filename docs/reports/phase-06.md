@@ -51,7 +51,7 @@ Both source arrays remain empty. No Employer content was read or ported for the 
 
 ## Storage proposal and cost
 
-Recommend owner-connected Neon Postgres for redacted logs, shared visitor limits and transactional spend reservations, initially without Redis. No service has been provisioned. Paid upgrades require approval. Retention must be a scheduled deletion job with enforced 12-calendar-month expiry, not merely a display filter.
+Owner selected Supabase Postgres; propose an owner-connected dedicated project for redacted logs, shared visitor limits and transactional spend reservations, initially without Redis. No service has been provisioned. Paid upgrades require approval. Retention must be a scheduled deletion job with enforced 12-calendar-month expiry, not merely a display filter.
 
 Model cost cannot be estimated responsibly before model/prices and full-context token count are set. Estimate at ~650 visitor messages/month: sum uncached input, eligible cached-prefix input and output tokens at approved price version, plus storage. Count conversation growth and reserve maximum billable usage before each call. MockLedger tests reservation logic only; it is not a production spending control.
 
@@ -70,3 +70,5 @@ Preview URL: none published for chatbot testing. Public review site remains unch
 - Local Next.js normalizes the internal request hostname; same-origin validation uses the browser Host with the server request protocol so valid local POSTs are accepted while foreign origins remain rejected.
 
 None of these results establish real-model quality, production-grade redaction coverage or durable spending enforcement. No private workbook data or credentials were used. No chatbot deployment or live-model call occurred.
+
+Storage update: owner selected Supabase Postgres for logs and rate limiting, with no separate Redis. Setup details: `docs/recommendations/phase-06-supabase-storage.md`. Agency/client ownership and connection remain pending; no database has been created or connected.
