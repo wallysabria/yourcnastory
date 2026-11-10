@@ -82,14 +82,21 @@ create table chatbot.spend_reservations (
 );
 -- No default budget/model/prices: live calls must remain blocked pending owner decisions.
 -- No table write grants: reviewed transactional functions are a later migration.
-do $$
-declare t text;
-begin
- foreach t in array array['sessions','messages','signup_events','rate_windows','request_leases','spend_periods','spend_reservations'] loop
-  execute format('alter table chatbot.%I enable row level security',t);
-  execute format('revoke all on chatbot.%I from public, anon, authenticated, service_role, ycna_chat_runtime, ycna_chat_review',t);
- end loop;
-end $$;
+-- Explicit statements make RLS verifiable by readers and SQL tooling.
+alter table chatbot.sessions enable row level security;
+revoke all on chatbot.sessions from public, anon, authenticated, service_role, ycna_chat_runtime, ycna_chat_review;
+alter table chatbot.messages enable row level security;
+revoke all on chatbot.messages from public, anon, authenticated, service_role, ycna_chat_runtime, ycna_chat_review;
+alter table chatbot.signup_events enable row level security;
+revoke all on chatbot.signup_events from public, anon, authenticated, service_role, ycna_chat_runtime, ycna_chat_review;
+alter table chatbot.rate_windows enable row level security;
+revoke all on chatbot.rate_windows from public, anon, authenticated, service_role, ycna_chat_runtime, ycna_chat_review;
+alter table chatbot.request_leases enable row level security;
+revoke all on chatbot.request_leases from public, anon, authenticated, service_role, ycna_chat_runtime, ycna_chat_review;
+alter table chatbot.spend_periods enable row level security;
+revoke all on chatbot.spend_periods from public, anon, authenticated, service_role, ycna_chat_runtime, ycna_chat_review;
+alter table chatbot.spend_reservations enable row level security;
+revoke all on chatbot.spend_reservations from public, anon, authenticated, service_role, ycna_chat_runtime, ycna_chat_review;
 -- Review role sees only unexpired transcript records through restricted views.
 create view chatbot.review_sessions with (security_barrier=true) as
  select id,locale,page,created_at,expires_at from chatbot.sessions where expires_at > now();

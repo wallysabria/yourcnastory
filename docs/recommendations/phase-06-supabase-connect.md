@@ -37,3 +37,8 @@ No service-role/anon key is needed for this design. Do not use the postgres admi
 ## References
 
 [Supabase roles](https://supabase.com/docs/guides/database/postgres/roles), [connection pooling](https://supabase.com/docs/guides/database/connecting-to-postgres), [Cron](https://supabase.com/docs/guides/cron).
+
+
+## SQL Editor warnings
+
+The foundation migration explicitly enables RLS on all seven tables in the same transaction. No anon/authenticated access policies are created, schema access is revoked, and runtime roles remain NOLOGIN. The SQL Editor may still flag destructive operations because the script defines a retention function containing DELETE statements and has ON DELETE CASCADE constraints. Creating the function does not execute its body; cleanup is only run later by the owner or separately scheduled Cron job. This setup has no DROP/TRUNCATE statement and does not execute DELETE against existing records. Run the verification queries after success to confirm the actual RLS/grants state.

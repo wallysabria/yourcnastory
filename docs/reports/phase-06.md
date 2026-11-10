@@ -76,3 +76,6 @@ Storage update: owner selected Supabase Postgres for logs and rate limiting, wit
 ## Supabase foundation handoff
 
 Owner created agency-owned QCHF-Chatbot (ktntsyxdeleoseidakjt), Free, Americas. Owner-run private schema/roles/tables/review views and optional Cron SQL prepared under supabase/. Remote execution unverified; no local Postgres available. Runtime roles remain NOLOGIN and runtime writes denied until transactional functions and adapter are implemented and tested. Setup guide: docs/recommendations/phase-06-supabase-connect.md.
+
+
+Supabase warning clarification: replaced dynamic-loop RLS/grant statements with seven explicit ALTER TABLE ENABLE ROW LEVEL SECURITY and REVOKE statements for easier inspection. Retention DELETE statements remain inside an uncalled function definition; foundation migration does not execute cleanup. SQL execution remains owner-verified, not locally verified.
