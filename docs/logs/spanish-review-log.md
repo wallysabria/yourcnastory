@@ -183,3 +183,28 @@ D-010: restored the source screenshot/live shared-menu dash markers, indentation
 ## Career SVG styling artifact — approved 2026-11-10
 
 Owner approved removing only the leaked `.cls-63ce7424ea57ea6c8380058e-1{fill:none;stroke:currentColor;stroke-miterlimit:10;}` fragment (both currentColor and grey stroke variants) from eight EN and eight ES career-detail pages. No editorial correction, URL/link destination, metadata, image or layout change. Exact scoped policy: content/migration/svg-text-cleanup.json. Update extraction/parity normalization and hashes together to prevent reintroduction. No other Spanish changes authorized.
+
+
+## Phase 6 private chatbot prototype — 2026-11-10
+
+New Spanish UI strings; owner-supplied question labels retained exactly. Editorial review pending; live activation blocked.
+
+- title: Asistente de Your CNA Story
+- greeting: Escribe un mensaje…
+- open: Abrir chat
+- close: Cerrar chat
+- dismiss: Ocultar saludo
+- send: Enviar
+- input: Tu pregunta
+- notice: Los chats se registran. No compartas información personal.
+- privacy: Política de privacidad
+- mock: Prototipo privado simulado; no es una respuesta de IA en vivo. No ingreses información personal.
+- unavailable: El asistente no está disponible temporalmente. Comunícate con info@yourcnastory.org.
+- unclear: No entendí bien tu mensaje. Prueba una de estas preguntas o escribe a info@yourcnastory.org para obtener ayuda.
+- handoff: Puedo ayudarte a explorar la información sobre carreras de este sitio. Para recibir ayuda personal, escribe a info@yourcnastory.org.
+- next: Puedes explorar la página relacionada a continuación o elegir otra pregunta.
+- questions.0: ¿Cómo puedo convertirme en asistente de enfermería certificado (CNA)?
+- questions.1: ¿Cuánto tiempo dura la capacitación para ser asistente de enfermería certificado (CNA)?
+- questions.2: ¿Qué habilidades necesito para convertirme en asistente de enfermería certificado (CNA)?
+- questions.3: ¿Cuánto cuesta la capacitación para ser auxiliar de enfermería certificado?
+- questions.4: ¿Qué es el programa de Earn and Learn?

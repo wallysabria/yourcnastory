@@ -1,0 +1,38 @@
+{
+  "provider": "mock",
+  "modelId": null,
+  "liveApproved": false,
+  "evaluationApproved": false,
+  "monthlyUsd": null,
+  "dailyUsd": null,
+  "priceVersion": null,
+  "storageConnected": false,
+  "crisisResourcesApproved": false,
+  "maxMessageCharacters": 2000,
+  "maxUserTurns": 60,
+  "requestsPerHour": 120,
+  "bots": {
+    "careerSeekers": {
+      "enabled": false,
+      "sourceSection": "career-seekers",
+      "homepageSectionIds": ["ee5cbe5", "87e31bc"],
+      "sources": [],
+      "suggestedQuestionSet": "careerSeekers"
+    },
+    "employers": {
+      "enabled": false,
+      "sourceSection": "employers",
+      "systemPrompt": "",
+      "sources": [],
+      "pages": [],
+      "suggestedQuestions": {
+        "en": [],
+        "es": []
+      },
+      "ui": {
+        "en": {},
+        "es": {}
+      }
+    }
+  }
+}

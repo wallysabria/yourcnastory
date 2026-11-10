@@ -49,3 +49,6 @@ desktop.ini
 
 
 /docs/reports/phase-02-visual/*.jpg
+
+# Rebuilt chatbot artifacts; private history stays under ignored _source/
+/content/chatbot/generated/

@@ -21,7 +21,10 @@
     "content:visible": "node scripts/check-visible-content.mjs",
     "content:capture": "node scripts/capture-content-source.mjs",
     "search:build": "node scripts/build-search.mjs",
-    "layout:prepare": "node scripts/prepare-page-layout.mjs"
+    "layout:prepare": "node scripts/prepare-page-layout.mjs",
+    "chatbot:knowledge": "node scripts/build-chatbot-knowledge.mjs",
+    "pretypecheck": "npm run chatbot:knowledge",
+    "predev": "npm run chatbot:knowledge"
   },
   "repository": {
     "type": "git",
