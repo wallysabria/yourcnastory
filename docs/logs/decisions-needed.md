@@ -177,3 +177,8 @@ Q-009 provider resolved: owner selected Supabase Postgres for redacted chat logs
 ### Phase 6 Supabase ownership — owner resolved
 
 Owner selected **agency-owned** Supabase. This supersedes the client-ownership recommendation and resolves the agency/client placeholder. The specific agency Supabase organization, region, plan and connection remain pending; the owner will connect it. No project, paid plan, schema or credentials were created.
+
+
+### Supabase project supplied by owner
+
+Agency-owned QCHF-Chatbot, project ID ktntsyxdeleoseidakjt, Free plan, region Americas. Exact region code/pooled host and connection remain pending. Prepared private owner-run SQL; not remotely applied or tested. No secrets received. See docs/recommendations/phase-06-supabase-connect.md.

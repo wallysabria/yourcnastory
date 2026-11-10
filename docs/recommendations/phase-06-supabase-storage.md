@@ -4,7 +4,7 @@ Status: provider selected by owner; setup proposed, not provisioned or connected
 
 ## Ownership and environments
 
-Use one dedicated Supabase project named `yourcnastory-chat` for production, connected only to the YourCNAStory Vercel project's Production environment. Supabase organization ownership is separate from Vercel team ownership. Owner selected agency ownership in chat. Create the project in the agency’s Supabase organization, with agency-controlled billing and administrator access. The specific Supabase organization and Vercel project/environment connection remain to be supplied by the owner.
+Owner created the dedicated agency-owned Supabase project **QCHF-Chatbot**, ID `ktntsyxdeleoseidakjt`, on the **Free** plan, region reported as **Americas**. Exact region code is still needed. Use this project for production, connected only to the YourCNAStory Vercel project's Production environment. Supabase organization ownership is separate from Vercel team ownership. Owner selected agency ownership in chat. Create the project in the agency’s Supabase organization, with agency-controlled billing and administrator access. The specific Supabase organization and Vercel project/environment connection remain to be supplied by the owner.
 
 Keep ordinary previews on the existing ephemeral mock adapter. If durable staging is needed later, use a separate Supabase project and preview-scoped credentials; never connect arbitrary PR previews to production logs or spending records. Choose a US region close to the actual Vercel function region after confirming it.
 
@@ -61,3 +61,5 @@ As checked 2026-11-10, Supabase Free lists 500 MB database storage and pauses af
 - [Securing or disabling the Data API](https://supabase.com/docs/guides/api/securing-your-api)
 - [Supabase Cron](https://supabase.com/docs/guides/cron)
 - [Current pricing](https://supabase.com/pricing)
+
+Owner-run foundation SQL and connection steps are prepared in `docs/recommendations/phase-06-supabase-connect.md`. No remote SQL was executed; restricted roles remain NOLOGIN until the transactional adapter is ready.

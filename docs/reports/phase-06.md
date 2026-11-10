@@ -72,3 +72,7 @@ Preview URL: none published for chatbot testing. Public review site remains unch
 None of these results establish real-model quality, production-grade redaction coverage or durable spending enforcement. No private workbook data or credentials were used. No chatbot deployment or live-model call occurred.
 
 Storage update: owner selected Supabase Postgres for logs and rate limiting, with no separate Redis. Setup details: `docs/recommendations/phase-06-supabase-storage.md`. Agency ownership is confirmed by the owner. The specific agency Supabase organization, region, plan and connection remain pending; no database has been created or connected.
+
+## Supabase foundation handoff
+
+Owner created agency-owned QCHF-Chatbot (ktntsyxdeleoseidakjt), Free, Americas. Owner-run private schema/roles/tables/review views and optional Cron SQL prepared under supabase/. Remote execution unverified; no local Postgres available. Runtime roles remain NOLOGIN and runtime writes denied until transactional functions and adapter are implemented and tested. Setup guide: docs/recommendations/phase-06-supabase-connect.md.
