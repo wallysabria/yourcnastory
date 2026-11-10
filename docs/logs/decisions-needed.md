@@ -172,3 +172,8 @@ Owner approved removing only the leaked `.cls-63ce7424ea57ea6c8380058e-1{fill:no
 ## Phase 6 storage decision — 2026-11-10
 
 Q-009 provider resolved: owner selected Supabase Postgres for redacted chat logs and shared rate limits, with no Redis. Earlier Neon recommendation is superseded. Proposed setup also uses transactional Postgres spending reservations. Agency/client ownership, Supabase organization/region/plan, review identities and connection remain pending. Owner will connect the service; no account/project, paid upgrade, schema or secrets were created. Detailed proposal: docs/recommendations/phase-06-supabase-storage.md.
+
+
+### Phase 6 Supabase ownership — owner resolved
+
+Owner selected **agency-owned** Supabase. This supersedes the client-ownership recommendation and resolves the agency/client placeholder. The specific agency Supabase organization, region, plan and connection remain pending; the owner will connect it. No project, paid plan, schema or credentials were created.

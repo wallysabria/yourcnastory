@@ -71,4 +71,4 @@ Preview URL: none published for chatbot testing. Public review site remains unch
 
 None of these results establish real-model quality, production-grade redaction coverage or durable spending enforcement. No private workbook data or credentials were used. No chatbot deployment or live-model call occurred.
 
-Storage update: owner selected Supabase Postgres for logs and rate limiting, with no separate Redis. Setup details: `docs/recommendations/phase-06-supabase-storage.md`. Agency/client ownership and connection remain pending; no database has been created or connected.
+Storage update: owner selected Supabase Postgres for logs and rate limiting, with no separate Redis. Setup details: `docs/recommendations/phase-06-supabase-storage.md`. Agency ownership is confirmed by the owner. The specific agency Supabase organization, region, plan and connection remain pending; no database has been created or connected.

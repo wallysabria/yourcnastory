@@ -4,7 +4,7 @@ Status: provider selected by owner; setup proposed, not provisioned or connected
 
 ## Ownership and environments
 
-Use one dedicated Supabase project named `yourcnastory-chat` for production, connected only to the YourCNAStory Vercel project's Production environment. Supabase organization ownership is separate from Vercel team ownership. Recommend client ownership for long-term handoff, with agency developers invited; agency ownership is also possible if the owner prefers. The agency/client placeholders remain undecided.
+Use one dedicated Supabase project named `yourcnastory-chat` for production, connected only to the YourCNAStory Vercel project's Production environment. Supabase organization ownership is separate from Vercel team ownership. Owner selected agency ownership in chat. Create the project in the agency’s Supabase organization, with agency-controlled billing and administrator access. The specific Supabase organization and Vercel project/environment connection remain to be supplied by the owner.
 
 Keep ordinary previews on the existing ephemeral mock adapter. If durable staging is needed later, use a separate Supabase project and preview-scoped credentials; never connect arbitrary PR previews to production logs or spending records. Choose a US region close to the actual Vercel function region after confirming it.
 
@@ -50,7 +50,7 @@ Check cleanup-job health, database usage and request/usage spikes; select an ale
 
 As checked 2026-11-10, Supabase Free lists 500 MB database storage and pauses after one week of inactivity; suitable for development evaluation, not an assurance of uninterrupted service. Pro starts at $25/month, with additional usage/project costs possible. Recommend considering Pro for launch reliability and backup requirements, but do not provision, upgrade or authorize a paid plan without the owner's choice. Supabase charges are separate from Vercel and OpenAI; an OpenAI code spend cap does not cap database billing.
 
-1. Confirm agency or client ownership, region and plan; create/connect the dedicated project under that Supabase organization.
+1. Agency ownership is confirmed. Confirm the agency Supabase organization, region and plan; create/connect the dedicated project there.
 2. After the setup is accepted, prepare reviewable SQL migrations, least-privilege roles, cleanup job and durable adapter. No schema has been applied yet.
 3. Owner installs server-only secrets into the intended Vercel environment; do not send their values in chat.
 4. Verify connectivity, deny public access, test concurrent limits/spend reservations and cleanup against synthetic data, then test authenticated review and outage handling. Mocks remain the default until these checks and the real-model acceptance gates pass.

@@ -23,4 +23,4 @@ Owner approved the revised OpenAI, mock-first plan in chat on 2026-11-10. The ow
 
 Employers remains English-only, empty and disabled pending Phase 8. Phase 5 code exists; live tracking remains off. No new analytics activation is included.
 
-Storage update: owner selected Supabase Postgres for logs and rate limiting, with no separate Redis. Setup details: `docs/recommendations/phase-06-supabase-storage.md`. Agency/client ownership and connection remain pending; no database has been created or connected.
+Storage update: owner selected Supabase Postgres for logs and rate limiting, with no separate Redis. Setup details: `docs/recommendations/phase-06-supabase-storage.md`. Agency ownership is confirmed by the owner. The specific agency Supabase organization, region, plan and connection remain pending; no database has been created or connected.
