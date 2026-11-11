@@ -79,3 +79,6 @@ Owner created agency-owned QCHF-Chatbot (ktntsyxdeleoseidakjt), Free, Americas. 
 
 
 Supabase warning clarification: replaced dynamic-loop RLS/grant statements with seven explicit ALTER TABLE ENABLE ROW LEVEL SECURITY and REVOKE statements for easier inspection. Retention DELETE statements remain inside an uncalled function definition; foundation migration does not execute cleanup. SQL execution remains owner-verified, not locally verified.
+
+
+Owner reported successful foundation execution and budget_periods=0. Other grants/RLS results remain unconfirmed. Schema-access verification query updated to an explicit VALUES relation with a named role_name column after owner reported SQLSTATE 42703. This changes read-only verification only; no migration rerun is needed.
