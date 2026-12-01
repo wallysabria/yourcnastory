@@ -21,3 +21,7 @@ Hover and keyboard-focus pauses are independent. Device reduced-motion preferenc
 - Desktop/mobile/touch-context manual checks on English, Spanish and Employer pages at 1440/390/320px passed, with no document overflow. Footer captures reviewed under ignored _source/carousel-motion/.
 
 Separate review branch: codex/carousel-motion-controls. No live publication, source WordPress, account or tracking change. The pending QCHF logo PR remains separate.
+
+## Publication preparation
+
+Owner approved merge/publication. Integrated the separately approved QCHF logo update from main. Full CI exposed seven consent-test selector collisions because the carousel control reused the privacy button class. The carousel now has its own class with shared visual selectors; privacy controls and tests remain distinct. The complete suite is rerun before publication.

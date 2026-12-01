@@ -8,7 +8,7 @@ export function CarouselMotionControl({ locale }: { locale: Locale }) {
   return (
     <button
       type="button"
-      className="privacy-choices-button carousel-motion-control"
+      className="carousel-motion-control"
       onClick={toggle}
       disabled={deviceReduced}
     >
