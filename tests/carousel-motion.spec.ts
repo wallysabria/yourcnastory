@@ -61,6 +61,12 @@ test('carousel advances automatically, pauses on hover/focus and loops both ways
     await expect(carousel).toHaveAttribute('data-carousel-index', String(index));
     await expect.poll(() => carousel.locator('.owl-stage').evaluate((e) => e.scrollLeft)).toBe(0);
   }
+  while (index !== 0) {
+    await carousel.locator('.owl-next').click();
+    index = (index + 1) % count;
+    await expect(carousel).toHaveAttribute('data-carousel-index', String(index));
+    await expect.poll(() => carousel.locator('.owl-stage').evaluate((e) => e.scrollLeft)).toBe(0);
+  }
   await carousel.locator('.owl-prev').click();
   index = (index - 1 + count) % count;
   await expect(carousel).toHaveAttribute('data-carousel-index', String(index));
