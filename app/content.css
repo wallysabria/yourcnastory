@@ -971,3 +971,9 @@ body:has(.site-header:not(.is-scrolled)) .back-to-top {
   max-width: 100%;
   box-sizing: border-box;
 }
+.page-content .native-carousel .owl-stage {
+  overflow-anchor: none;
+}
+.carousel-motion-control:disabled {
+  cursor: default;
+}

@@ -62,7 +62,7 @@ body:has(.privacy-banner) {
   border-color: #00347d;
 }
 .privacy-manage,
-.privacy-choices-button {
+:is(.privacy-choices-button, .carousel-motion-control) {
   border: 0;
   background: transparent;
   color: inherit;
@@ -78,7 +78,7 @@ body:has(.privacy-banner) {
 }
 .privacy-banner :focus-visible,
 .privacy-dialog :focus-visible,
-.privacy-choices-button:focus-visible {
+:is(.privacy-choices-button, .carousel-motion-control):focus-visible {
   outline: 3px solid #0056c7;
   outline-offset: 4px;
 }
@@ -169,7 +169,7 @@ body:has(.privacy-banner) {
   align-items: center;
   flex-wrap: wrap;
 }
-.footer-privacy-links .privacy-choices-button {
+.footer-privacy-links :is(.privacy-choices-button, .carousel-motion-control) {
   color: #bfc3c6;
   font-size: 14px;
 }
@@ -202,6 +202,6 @@ body:has(.privacy-banner) {
   }
 }
 
-.site-footer .privacy-choices-button:focus-visible {
+.site-footer :is(.privacy-choices-button, .carousel-motion-control):focus-visible {
   outline-color: #fff;
 }

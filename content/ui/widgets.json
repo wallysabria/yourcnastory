@@ -9,7 +9,10 @@
     "carousel": "Carousel",
     "video": "Video",
     "expandContents": "Expand table of contents",
-    "collapseContents": "Collapse table of contents"
+    "collapseContents": "Collapse table of contents",
+    "pauseSlides": "Pause automatic slides",
+    "resumeSlides": "Resume automatic slides",
+    "deviceMotionPaused": "Automatic slides paused by device settings"
   },
   "es": {
     "previous": "Diapositiva anterior",
@@ -21,6 +24,9 @@
     "carousel": "Carrusel",
     "video": "Video",
     "expandContents": "Expandir tabla de contenido",
-    "collapseContents": "Contraer tabla de contenido"
+    "collapseContents": "Contraer tabla de contenido",
+    "pauseSlides": "Pausar las diapositivas automáticas",
+    "resumeSlides": "Reanudar las diapositivas automáticas",
+    "deviceMotionPaused": "Diapositivas automáticas pausadas por la configuración del dispositivo"
   }
 }

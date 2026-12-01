@@ -128,9 +128,11 @@ test('search includes collapsed FAQ answer text and carousel motion controls res
   page,
 }) => {
   await page.goto('/');
-  const pause = page.locator('.native-carousel .native-motion-toggle').first();
+  await page.locator('.privacy-banner .privacy-action').nth(1).click();
+  const pause = page.locator('.carousel-motion-control');
   await pause.click();
-  await expect(pause).toHaveAttribute('aria-label', 'Play');
+  await expect(pause).toHaveText('Resume automatic slides');
+  await expect(page.locator('.native-carousel .native-motion-toggle')).toHaveCount(0);
   await page.locator('.search-toggle').click();
   await page.getByRole('searchbox').fill('steppingstone');
   await expect(
