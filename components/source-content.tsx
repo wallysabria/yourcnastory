@@ -391,7 +391,6 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
         tablet={Number(config.widget_columns_tablet) || 2}
         mobile={Number(config.widget_columns_mobile) || 1}
         gap={Number((config.gap_between_posts as { size?: number })?.size) || 20}
-        autoplay={raw['data-autoplay'] === 'true'}
         interval={Number(raw['data-autoplay_speed']) || 6000}
       >
         {node.children

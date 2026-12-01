@@ -296,3 +296,7 @@ New or revised Spanish interface strings below require native review. Facility n
 ## Finder navigation and type selector — 2026-11-20
 
 Reused existing interface label “Encuentra un centro de capacitación” for the requested Spanish menu link and “Earn and Learn” for the Training type choice. Removed the separate “Solo Earn and Learn” checkbox label. No newly translated strings. Existing native-review status remains pending.
+
+## Carousel footer control — 2026-12-01
+
+New interface strings, native review pending: “Pausar las diapositivas automáticas”; “Reanudar las diapositivas automáticas”; “Diapositivas automáticas pausadas por la configuración del dispositivo”. Added to content/ui/widgets.json. No existing Spanish page copy changed.

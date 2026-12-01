@@ -3,6 +3,7 @@ import Image from 'next/image';
 import type { GlobalContent } from '@/lib/global-content';
 import { employersEnabled } from '@/lib/routing';
 import { SiteLink } from './site-link';
+import { CarouselMotionControl } from './carousel-motion-control';
 import { PrivacyChoices } from './privacy-center';
 export function SiteFooter({ content }: { content: GlobalContent }) {
   const footer = content.footer;
@@ -55,6 +56,7 @@ export function SiteFooter({ content }: { content: GlobalContent }) {
         <div className="footer-privacy-links">
           <SiteLink href={footer.policy.href}>{footer.policy.label}</SiteLink>
           <PrivacyChoices locale={content.locale === 'es' ? 'es' : 'en'} />
+          <CarouselMotionControl locale={content.locale === 'es' ? 'es' : 'en'} />
         </div>
       </div>
       <a className="back-to-top" href="#top" aria-label={content.ui.top}>
