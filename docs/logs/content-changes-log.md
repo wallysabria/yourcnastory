@@ -143,3 +143,8 @@ On /certified-nurse-assistant-program/, rename Path 1’s training CTA and conso
 ## Finder menu entry — approved 2026-11-20
 
 Added Find a Training Facility / Encuentra un centro de capacitación in the Career Seekers resources menus in both desktop and mobile navigation, linking to the existing locale-specific finder pages. Reused existing approved interface wording; no Spanish page copy changes.
+
+
+## QA tracker round 1 — owner-approved corrections, 2026-12-01
+
+Scope: workbook QCHF-Website_Migration_Feedback Tracker.xlsx and owner clarifications. Exact transformations live in scripts/qa-feedback-policy.mjs and are shared by extraction/parity verification. Correct the specified punctuation, requre/require and plural CNA's error, Spanish Earn and Learn heading/name, awards capitalization/parentheses, DSD link and Spanish nursing FAQ destinations. Remove empty career information cells and Spanish certification links while retaining their text; remove the redundant English toolkit button. Use the existing Spanish toolkit file/cover and updated source CUSP timeline. Application CTAs now lead to Train and Gain; /cnap-employer-signup/ and its slashless variant return direct 301s. Contact Us lists only the two owner-approved emails. Remove Spanish Employer header/homepage entry points, preserve footer links to English Employer pages, and remove the broken flyer menu item. Four campaign pages are migrated verbatim from captured rendered copy except the approved noindex policy and shared approved corrections. All original uploads and documents remain preserved.

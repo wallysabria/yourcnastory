@@ -1,5 +1,9 @@
 # Spanish review log
 
+## Current interface review status — owner approved 2026-12-01
+
+The owner approved all Spanish interface wording previously presented as-is, including the existing search, forms, consent controls, training finder/navigation and carousel controls through this date. Earlier pending-review labels for those interface strings are superseded by this approval. No wording changes are requested. This does not approve future strings, resolve the separate Spanish page-copy feedback, or replace final privacy/disclosure sign-off.
+
 Spanish copy is frozen (`CLAUDE.md` §4.2). This log records anything that looks off so native
 speakers can review it later. **Logging never changes the site.**
 
@@ -300,3 +304,8 @@ Reused existing interface label “Encuentra un centro de capacitación” for t
 ## Carousel footer control — 2026-12-01
 
 New interface strings, native review pending: “Pausar las diapositivas automáticas”; “Reanudar las diapositivas automáticas”; “Diapositivas automáticas pausadas por la configuración del dispositivo”. Added to content/ui/widgets.json. No existing Spanish page copy changed.
+
+
+## QA tracker corrections approved — 2026-12-01
+
+Owner authorized the remaining workbook corrections: “¿Por qué elegir? Earn and Learn” → “¿Por qué elegir Earn and Learn?”; “Gana y Aprende” → “Earn and Learn”; retain Spanish certification labels as plain text without the unavailable Spanish page links. Spanish nursing FAQ links now point to the correct existing LVN/RN sections, and long-term-care cards deep-link to their matching headings. Existing “Contacto” is reused for the English contact-page destination; no new translation invented. Spanish campaign pages retain captured public copy. Toolkit preview/download now use the already-listed Spanish toolkit.

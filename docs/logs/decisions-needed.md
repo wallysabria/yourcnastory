@@ -179,3 +179,28 @@ Owner lifted the hold on /employers/, /train-and-gain/ and /advocate/ for their 
 ## Search Console cleanup decisions — approved 2026-11-19
 
 Owner approved all four proposed decisions: careerpaths alias to career index; singular Spanish FAQ alias to canonical Spanish FAQ; legacy privacy URLs to the appropriate policy page with the existing Privacy choices dialog automatically opened (retired Vietnamese/Chinese use English); retired job-board/malformed URLs remain unavailable rather than redirecting to homepage, with existing plugin-path blocking preserved. Implemented on codex/legacy-url-cleanup for review. No policy-copy changes, tracking activation, WordPress edits or custom-domain cutover. Remaining historical campaign/demo and Spanish Employer URL dispositions remain separate; proposal: docs/recommendations/remaining-legacy-url-dispositions.md.
+
+## Chatbots required for launch — owner confirmed 2026-11-22
+
+Career Seekers chatbot/Supabase setup and Employers chatbot are pending, required launch work. Both must be implemented, tested and approved before launch. There is no remaining launch-timing decision for the chatbots. Social preview images are also pending work. This supersedes earlier current-status descriptions that placed these items outside active pending scope; historical implementation evidence is unchanged. Current full checklist: docs/review-checklist.md, mirrored in Migration/review-checklist.md.
+
+## Feedback tracker owner decisions — 2026-12-01
+
+Pending implementation outside the published carousel/logo changes:
+- Retire /cnap-employer-signup/ with a direct 301 to /train-and-gain/; application/signup CTAs lead to Train and Gain.
+- Replace the CNAP Award Application menu entry with Contact Us, leading to a new simple contact page listing info@yourcnastory.org and zhatfield@cahf.org. No email-only replacement in that menu slot.
+- Remove Empleadores from Spanish navigation and remove the Employer button on the Spanish homepage. Keep Spanish footer Employer links. This supersedes the earlier keep-Empleadores/English-mega-menu decision for Spanish header navigation.
+- Do not create /es/certificaciones-cna/. Remove the related links from Spanish CNA and Therapy career pages while retaining their text.
+- Keep all videos in the full-screen/lightbox treatment; do not convert Employer videos to inline playback. Other play-button consistency, extra-click and alignment notes remain pending.
+- Social Services Designee Certification replacement URL remains pending; owner chose to skip it for now. Do not invent a target.
+
+Remaining workbook copy/layout/campaign-page changes are not implemented by PRs #31/#32. The review workbook remains unchanged.
+
+## Spanish interface wording approved — 2026-12-01
+
+Owner approved all Spanish interface wording previously provided as-is. Existing interface-string review gate is resolved through this date, including carousel controls. Do not treat this as approval of future strings, all Spanish page copy or final privacy/integration disclosures. The Spanish review log and both current checklist copies record the approval. No site wording changed.
+
+
+## Campaign landing-page indexing — owner clarified 2026-12-01
+
+Owner explained that /in-demand/, /purpose/, /es/carreras-en-demanda/ and /es/vocacion/ are campaign-specific landing pages intended for paid media and related direct links. Apply noindex to all four and exclude them from the XML sitemap, while preserving direct access and existing campaign URLs. This supersedes the current source index directive on /purpose/ and /es/vocacion/. The Vercel review site remains blocked from indexing independently. Implementation and verification are pending within the approved QA work.

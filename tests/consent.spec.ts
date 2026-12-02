@@ -186,7 +186,7 @@ test('new privacy UI has zero axe violations desktop and mobile', async ({ page 
   }
 });
 
-test('inline external players make no passive requests and load only on Play in EN and ES', async ({
+test('lightbox external players make no passive requests and load only on Play in EN and ES', async ({
   page,
 }) => {
   const external: string[] = [];
@@ -209,8 +209,8 @@ test('inline external players make no passive requests and load only on Play in 
     await expect(page.locator('iframe')).toHaveCount(0);
     await posters.first().focus();
     await page.keyboard.press('Enter');
-    await expect(page.locator('.native-inline-video')).toHaveCount(1);
-    await expect(page.locator('.native-inline-video')).toBeFocused();
+    await expect(page.locator('dialog[open] iframe')).toHaveCount(1);
+    await expect(page.locator('dialog[open] .native-dialog-close')).toBeFocused();
     await expect.poll(() => external.length).toBeGreaterThan(0);
     await page.evaluate(() => localStorage.removeItem('ycna_privacy_v1'));
   }

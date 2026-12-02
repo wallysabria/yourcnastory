@@ -13,7 +13,7 @@ test('every extracted page renders in the inert content-review endpoint', async 
     expect($('html').attr('lang')).toBe(entry.locale);
     expect($('#main').length).toBe(1);
     expect($('#main').text().trim().length).toBeGreaterThan(
-      entry.path === '/cnap-employer-signup/' ? 50 : 100,
+      entry.path === '/contact-us/' ? 40 : 100,
     );
     expect($('form,iframe,script,button,a[href]').length).toBe(0);
     expect($('input:not([disabled]),select:not([disabled]),textarea:not([disabled])').length).toBe(

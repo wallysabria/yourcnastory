@@ -1835,9 +1835,8 @@
                                                       "attrs": {
                                                         "width": "1024",
                                                         "height": "683",
-                                                        "src": "https://yourcnastory.org/wp-content/uploads/2023/09/toolkit-newamericans-1024x683.jpg",
+                                                        "src": "/images/content/spanish-new-americans-toolkit-cover.png",
                                                         "alt": "Kit de herramientas - Cómo convertirse en CNA para los nuevos estadounidenses",
-                                                        "srcset": "https://yourcnastory.org/wp-content/uploads/2023/09/toolkit-newamericans-1024x683.jpg 1024w, https://yourcnastory.org/wp-content/uploads/2023/09/toolkit-newamericans-18x12.jpg 18w, https://yourcnastory.org/wp-content/uploads/2023/09/toolkit-newamericans-300x200.jpg 300w, https://yourcnastory.org/wp-content/uploads/2023/09/toolkit-newamericans-768x512.jpg 768w, https://yourcnastory.org/wp-content/uploads/2023/09/toolkit-newamericans.jpg 1080w",
                                                         "sizes": "(max-width: 1024px) 100vw, 1024px"
                                                       },
                                                       "children": [],
@@ -1931,7 +1930,7 @@
                                                           "type": "element",
                                                           "tag": "a",
                                                           "attrs": {
-                                                            "href": "https://drive.google.com/file/d/114OUsMQ6hWJjK9dYjgDSrZjI7I_wzzaa/view?usp=drive_link",
+                                                            "href": "https://drive.google.com/file/d/1P6Srr1oBXeeAM034cER6kEKhmNdc7l7Z/view?usp=drive_link",
                                                             "target": "_blank"
                                                           },
                                                           "children": [
@@ -4317,7 +4316,8 @@
     "snapshotHash": "3736fbd0b57a11c0edd40aeed62de7c6e92d0e90097787892ff449dd7b23dd62",
     "authority": "rendered-live-copy; owner approved 2026-11-07",
     "normalization": "DOM-decoded text; source text-node characters retained",
-    "textCharactersHash": "45f033baec0c4120db04cf3b9678c9f4991a0a854a8f411f2dab83d578496846"
+    "textCharactersHash": "45f033baec0c4120db04cf3b9678c9f4991a0a854a8f411f2dab83d578496846",
+    "visibleTextCharactersHash": "45f033baec0c4120db04cf3b9678c9f4991a0a854a8f411f2dab83d578496846"
   },
   "inventory": {
     "text": "Recursos para Asistentes de Enfermería Certificados (CNA) Proveedores de Capacitación para Asistentes de Enfermería CNA en California Programas de Capacitación para Asistentes de Enfermería (en línea) Programas de Capacitación para Asistentes de Enfermería Certificados (Escuelas) Programas de Capacitación en Residencias (Centros de Enfermería Especializada) Socios Earn and Learn CNAP *Esto no incluye todos los programas de Earn and Learn del estado de California y puede cambiar esporádicamente. Contacta directamente a CNAP para ser incluido en esta lista. Ditch the Workforce Join the CareForce (CNAs cuentan sus experiencias) Este video (en inglés) ofrece una visión directa del cuidado dedicado y compasivo que brindan los Asistentes de Enfermería Certificados (CNAs). Aprende de los consejos valiosos de CNAs que saben lo que implica marcar la diferencia en el cuidado de la salud. Descubre el Rol de los CNAs en el Entorno de Atención a Largo Plazo Describe un día típico en la vida de un CNA Explorar oportunidades de crecimiento profesional Descargar Kit Conviértete en un CNA Este kit fue creado por el Comité Internacional de Rescate para guiar a los aspirantes a Asistentes de Enfermería Certificados, (CNAs) resaltando el impactante papel que desempeñan en la vida de los residentes. Está diseñado para ayudar a los futuros CNAs a navegar en su camino hacia una carrera satisfactoria en el cuidado de la salud. Kit de Herramientas de CNA (inglés) Kit de Herramientas de CNA (español) Kit de Herramientas de CNA (árabe) Kit de Herramientas de CNA (dari) Kit de Herramientas de CNA (suajili) Tu Gran Historia Sé el protagonista de tu gran historia profesional como Asistente de Enfermería Certificado. Tu Vocación Utiliza tu don de ayudar para construir una carrera significativa y marcar la diferencia como Asistente de Enfermería Certificado. Examen de Práctica de CNA Prepárate para el éxito como CNA probando tus conocimientos y habilidades. Tomar Examen de Práctica de CNA (en inglés) ¡Hola! ¡Pregúntame lo que quieras! × 1",
@@ -4339,7 +4339,7 @@
         "text": "  Socios Earn and Learn CNAP "
       },
       {
-        "href": "https://drive.google.com/file/d/114OUsMQ6hWJjK9dYjgDSrZjI7I_wzzaa/view?usp=drive_link",
+        "href": "https://drive.google.com/file/d/1P6Srr1oBXeeAM034cER6kEKhmNdc7l7Z/view?usp=drive_link",
         "text": "  Descargar Kit  "
       },
       {
@@ -4377,7 +4377,7 @@
         "alt": ""
       },
       {
-        "src": "https://yourcnastory.org/wp-content/uploads/2023/09/toolkit-newamericans-1024x683.jpg",
+        "src": "/images/content/spanish-new-americans-toolkit-cover.png",
         "alt": "Kit de herramientas - Cómo convertirse en CNA para los nuevos estadounidenses"
       },
       {

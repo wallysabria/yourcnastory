@@ -9,13 +9,13 @@
     "path": "/careerpaths/careers-in-nursing/",
     "file": "content/pages/careerpaths--careers-in-nursing.json",
     "locale": "en",
-    "sha256": "c7c105aef2f78e63e6662f268adbb37df3bc653f434c7b05a8bcf73a87f6a0c9"
+    "sha256": "602468aaee3b498aab6f481759466c5d9ef7d5814617ea14f1896464e75b4881"
   },
   {
     "path": "/careerpaths/careers-in-support-services/",
     "file": "content/pages/careerpaths--careers-in-support-services.json",
     "locale": "en",
-    "sha256": "bb963e66d2bac899c9b4efcb14ee4bac2db73e40f317aecf3dc0c0f763e1bc3f"
+    "sha256": "165442d3f5ef62c0a9edf58cfc48fccc6fd4fbfb4cf19811bf962a428d374198"
   },
   {
     "path": "/careerpaths/careers-in-therapy/",
@@ -33,13 +33,13 @@
     "path": "/careerpaths/careers-in-social-services/",
     "file": "content/pages/careerpaths--careers-in-social-services.json",
     "locale": "en",
-    "sha256": "47cfeda5ca74028a84b042182df11c4347ce06a6de35d62e0e5b969b2f3e9719"
+    "sha256": "09275dd51943e688a5ae77c397fd889e4b3e9daea369ff3590ebc1f14bd205fa"
   },
   {
     "path": "/careerpaths/careers-in-activities/",
     "file": "content/pages/careerpaths--careers-in-activities.json",
     "locale": "en",
-    "sha256": "2f90cf1543cc89c4f0cc8eeae35878d44e8a1db4e1a35b605de57d2555a367af"
+    "sha256": "8054cc033da4d991a933643ae30aa177c8f03dda34930f8f27fcfed8c228db62"
   },
   {
     "path": "/careerpaths/careers-in-administration/",
@@ -51,25 +51,25 @@
     "path": "/",
     "file": "content/pages/home.json",
     "locale": "en",
-    "sha256": "67fe7a7ad9aa6b76bd421da6e3146875790d29a9d137288ea003d753a0ce6316"
+    "sha256": "6a49878c32dca8d80863aaf5b7500729700e902189c1927c52a35c3e7db1170f"
   },
   {
     "path": "/career-seekers/",
     "file": "content/pages/career-seekers.json",
     "locale": "en",
-    "sha256": "b58020d27fe1e3880050a526c81b1e2f20e1d025f7af79a7a933a05c27f701da"
+    "sha256": "4853186a4ca7868b968389c856a0b668aad1048c12d07a30b83feb47073cf8fd"
   },
   {
     "path": "/career-paths-in-long-term-care/",
     "file": "content/pages/career-paths-in-long-term-care.json",
     "locale": "en",
-    "sha256": "15a3d1a07f3b68cb84f2fbf296c5cdfe745dab5902839f5083837ed6a9b7bbce"
+    "sha256": "9d9a9bd6dcd82cda7c0afe5039aaf6409a332f3e69f3e02d23fe491d5683a727"
   },
   {
     "path": "/community-resources/",
     "file": "content/pages/community-resources.json",
     "locale": "en",
-    "sha256": "7b1ca8f8f3c7163626761aa51f82067835c1debd1244dc28eb2de8aa56fdf975"
+    "sha256": "312aba893e01925e55513ca1572811f34d159f02d47f12d7841063ca3c5fb6a5"
   },
   {
     "path": "/privacy-policy/",
@@ -81,7 +81,7 @@
     "path": "/certified-nurse-assistant-program/",
     "file": "content/pages/certified-nurse-assistant-program.json",
     "locale": "en",
-    "sha256": "fc8dff917f8bdf9b8ff22b09be3be02fb05013206b57e2ed8b8ccfde127c609d"
+    "sha256": "d1abf7aef1704fe4f5aa36ec76746394f02603542fa8288f812b1346b4465c21"
   },
   {
     "path": "/cna-training-providers/",
@@ -93,19 +93,19 @@
     "path": "/what-is-long-term-care/",
     "file": "content/pages/what-is-long-term-care.json",
     "locale": "en",
-    "sha256": "00447ee652d427cee3edb1c05a1066cff1b6b96fca4085f18467071448049d5d"
+    "sha256": "1672806d6141c53ee4177e2399aefd794de24f3c45e85626690ef4eb106178da"
   },
   {
     "path": "/career-advancement/",
     "file": "content/pages/career-advancement.json",
     "locale": "en",
-    "sha256": "02956615eff33a4bb2584cb741239e0526f0cc03d767d8f08b9e14c19af90d0b"
+    "sha256": "4e1bb64661ec5c370f0ed06bfc652d312dd199f465aa6cb4a4c2412658b3ef57"
   },
   {
     "path": "/frequently-asked-questions/",
     "file": "content/pages/frequently-asked-questions.json",
     "locale": "en",
-    "sha256": "5ca8e1e130245b84f5ca1bfa42c1f2e545ef1b3b341b6c57cfef4881aaf1925d"
+    "sha256": "a6b743cf87786be3570d4a55c342210663e7aa6e582452b614b95f78994b5888"
   },
   {
     "path": "/earn-and-learn/",
@@ -117,19 +117,19 @@
     "path": "/es/",
     "file": "content/pages/es.json",
     "locale": "es",
-    "sha256": "266a48578c5cfc6991337bf472d1f077148fa5a2801ac7b31cb9c4286a7b9217"
+    "sha256": "05757587e3327ca65dcaf7663814e807510a790428a55914968d2f77b5aad448"
   },
   {
     "path": "/es/que-es-cuidar-a-largo-plazo/",
     "file": "content/pages/es--que-es-cuidar-a-largo-plazo.json",
     "locale": "es",
-    "sha256": "8a222cc4aa2afcf17250a50be8590a4573a57882b70893645e5a5d33ff0a8060"
+    "sha256": "53444a08d1e9294e7c9b7f6866b4219b449be0202bb6a934bdd175b30ccace2f"
   },
   {
     "path": "/es/recursos-comunitarios/",
     "file": "content/pages/es--recursos-comunitarios.json",
     "locale": "es",
-    "sha256": "203b43c62b7b2f8c8accd818ccbe10d57cfcf01b9cf533d35aa4bfcce09c468e"
+    "sha256": "846e58bf93a8ff978c04aa6c6f2182d1e6c9f4f80b12daf7dc3ed87e584ad8d8"
   },
   {
     "path": "/es/caminos-profesionales-en-el-cuidado-a-largo-plazo/",
@@ -141,13 +141,13 @@
     "path": "/es/programa-cna/",
     "file": "content/pages/es--programa-cna.json",
     "locale": "es",
-    "sha256": "5c1942d1aeac1200841a5e0d85df6b8ef963689657f85d6e7efda3840d3d0679"
+    "sha256": "9bba2391412d7d8a5e5f634a9de76027fcb9a7d5fd9a87c4ae7b8d38fa763678"
   },
   {
     "path": "/es/aspirantes/",
     "file": "content/pages/es--aspirantes.json",
     "locale": "es",
-    "sha256": "d36aa288e0adcc0ed45f88d4d757198a93adebb4b853c2fa5608557bd0409235"
+    "sha256": "83bb2356f5112d4a72939c0c2e518db5ba706cda49bdf7ad9cb7bf38f8a83104"
   },
   {
     "path": "/es/programa-cna-2/",
@@ -159,19 +159,19 @@
     "path": "/es/preguntas-frecuentes/",
     "file": "content/pages/es--preguntas-frecuentes.json",
     "locale": "es",
-    "sha256": "2f80f0438d9c6ecc7014262fb3008bdd82706bb6114167d0a1aaf8680cd5ba2f"
+    "sha256": "cdf6d87654eb821f516c91b0ed41173135c69dbc0b31e08a853570d6b4aff387"
   },
   {
     "path": "/es/carreras/carreras-en-asistente-de-enfermeria-certificado/",
     "file": "content/pages/es--carreras--carreras-en-asistente-de-enfermeria-certificado.json",
     "locale": "es",
-    "sha256": "e2923c806816d1a3cfe962fad9e16b35b04048f28266d43ea02e01e9fe3bec6a"
+    "sha256": "322eee1a0d6000838c445a75365e4cce9fd8650bd3ca0fb268ff4879f7780156"
   },
   {
     "path": "/es/carreras/carreras-en-enfermeria/",
     "file": "content/pages/es--carreras--carreras-en-enfermeria.json",
     "locale": "es",
-    "sha256": "fca9f9783124c8e8ee12737ccbe1ce43613cad219a06401e147340a5b0dde336"
+    "sha256": "f455e59c57a534169cbe96001d1685737652cdd6c30d7711586d61c8046fbe2d"
   },
   {
     "path": "/es/carreras/carreras-en-servicios-de-apoyo/",
@@ -183,13 +183,13 @@
     "path": "/es/carreras/carreras-en-terapia/",
     "file": "content/pages/es--carreras--carreras-en-terapia.json",
     "locale": "es",
-    "sha256": "41e422b27cfb9edcd1943e7ae9e829a1ebe916bb4b153f23f69fee19bc2de528"
+    "sha256": "17a2042b7a5dfea2d4d0eebcbca71ee1618ac263c5ee950c3a107a252f3f540f"
   },
   {
     "path": "/es/carreras/carreras-en-coordinacion-de-cuidados/",
     "file": "content/pages/es--carreras--carreras-en-coordinacion-de-cuidados.json",
     "locale": "es",
-    "sha256": "1e21c3878bef3e0291ee4533f4bddfcf7ba04d7fed247ee624b180b71a06cfbc"
+    "sha256": "2665cbc29c5ce08c90ec02a6a7f245e29483092d58ddafaec6f1fbef212faecb"
   },
   {
     "path": "/es/carreras/carreras-en-servicios-sociales/",
@@ -237,25 +237,19 @@
     "path": "/employer-resources/",
     "file": "content/pages/employer-resources.json",
     "locale": "en",
-    "sha256": "e6032fc2a48ddc78553fca3bd25b215c3e9162f2ca9fb9cb6097a10cca5738ce"
-  },
-  {
-    "path": "/cnap-employer-signup/",
-    "file": "content/pages/cnap-employer-signup.json",
-    "locale": "en",
-    "sha256": "f93a4640474fc920af0ca2c0bc2155762cb304cd6fd1a0f6a7a5c836f6f2297f"
+    "sha256": "865aaa84a0c845eff7d34e0a43c9729ae501cbb70e4e29d247fd669c275edf5a"
   },
   {
     "path": "/cnap-awards/",
     "file": "content/pages/cnap-awards.json",
     "locale": "en",
-    "sha256": "dcea8a054e72f75b03e544583c571c46129e297767c67384c58fc81b870c9487"
+    "sha256": "ec9aede0bc9a1e898971b17d409098eee6f4b0afeb32709df357b7b73af2fb6f"
   },
   {
     "path": "/faqs/",
     "file": "content/pages/faqs.json",
     "locale": "en",
-    "sha256": "72f4c515954dab813aa3e36c81f86cfcaaf5def000edbe3f984daad40cf68c60"
+    "sha256": "0f217745c8501bc292645c821a483468de476442d259be46b50bd2e35de1686d"
   },
   {
     "path": "/cusp-upskilling/",
@@ -267,13 +261,13 @@
     "path": "/employers/",
     "file": "content/pages/employers.json",
     "locale": "en",
-    "sha256": "577dc0bff49905d882be61854a8e22d438708a6dd99aca738be39eae417331e0"
+    "sha256": "cdfa3f8ddc4a92d3c4de59b0dcdb6dd41a614e58fe5b36ad294047c142a79885"
   },
   {
     "path": "/train-and-gain/",
     "file": "content/pages/train-and-gain.json",
     "locale": "en",
-    "sha256": "f698c321e5f4dbb8907adc05e4258ff5234e5dce8dd65ff259aa9fb795dd8d59"
+    "sha256": "ed6e59a0e9308810d8f0c558743efca9b17e7586419d803653fd5784d14f5fa9"
   },
   {
     "path": "/advocate/",
@@ -292,5 +286,35 @@
     "file": "content/pages/es--encuentra-un-centro-de-capacitacion.json",
     "locale": "es",
     "sha256": "743ae0f6ebdf5b55423dc905a7103ae3fc9a5c01f2e7cb9aa66021c612a1a94d"
+  },
+  {
+    "path": "/in-demand/",
+    "file": "content/pages/in-demand.json",
+    "locale": "en",
+    "sha256": "b43a440ed76d6e548178aeef0e09a52a7fbd7016ccbdb0f77ecaea510d66aba1"
+  },
+  {
+    "path": "/purpose/",
+    "file": "content/pages/purpose.json",
+    "locale": "en",
+    "sha256": "3245fea26ee5eb5ea86796149353de4085cecff2525404c80d170d0717e20973"
+  },
+  {
+    "path": "/es/carreras-en-demanda/",
+    "file": "content/pages/es--carreras-en-demanda.json",
+    "locale": "es",
+    "sha256": "61147f6d949776e16fc0fcd72f8ad55312c173dbf4b88fd297d2d7c36039cf1e"
+  },
+  {
+    "path": "/es/vocacion/",
+    "file": "content/pages/es--vocacion.json",
+    "locale": "es",
+    "sha256": "07422ae2cbe0949d9a7a9385aff890a5ce5d29cf09722af29b1de254873be701"
+  },
+  {
+    "path": "/contact-us/",
+    "file": "content/pages/contact-us.json",
+    "locale": "en",
+    "sha256": "e63325b4c5b9f292f8a200f7b7a01b3a947931b604e50e78f880c923273b83ea"
   }
 ]

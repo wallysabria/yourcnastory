@@ -399,7 +399,19 @@ export function VideoTrigger({
           {playing && (
             <iframe
               title={t.video}
-              src={url}
+              src={(() => {
+                const playback = new URL(url);
+                if (
+                  [
+                    'www.youtube.com',
+                    'www.youtube-nocookie.com',
+                    'player.vimeo.com',
+                    'play.vidyard.com',
+                  ].includes(playback.hostname)
+                )
+                  playback.searchParams.set('autoplay', '1');
+                return playback.href;
+              })()}
               allow="autoplay; fullscreen; picture-in-picture"
               allowFullScreen
             />

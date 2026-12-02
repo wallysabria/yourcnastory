@@ -978,6 +978,36 @@
                                                         "widget": "",
                                                         "classes": "the7-box-grid-wrapper the7-elementor-widget loading-effect-none the7_icon_box_grid_widget-8df5e33"
                                                       }
+                                                    },
+                                                    {
+                                                      "type": "element",
+                                                      "tag": "p",
+                                                      "attrs": {},
+                                                      "children": [
+                                                        {
+                                                          "type": "element",
+                                                          "tag": "a",
+                                                          "attrs": {
+                                                            "href": "/find-a-training-facility/"
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "type": "text",
+                                                              "value": "Find a Training Facility Near You"
+                                                            }
+                                                          ],
+                                                          "source": {
+                                                            "elementorId": "",
+                                                            "widget": "",
+                                                            "classes": ""
+                                                          }
+                                                        }
+                                                      ],
+                                                      "source": {
+                                                        "elementorId": "",
+                                                        "widget": "",
+                                                        "classes": ""
+                                                      }
                                                     }
                                                   ],
                                                   "source": {
@@ -1902,105 +1932,6 @@
                                                 "elementorId": "8d64383",
                                                 "widget": "spacer.default",
                                                 "classes": "elementor-element elementor-element-8d64383 elementor-widget elementor-widget-spacer"
-                                              }
-                                            },
-                                            {
-                                              "type": "element",
-                                              "tag": "div",
-                                              "attrs": {},
-                                              "children": [
-                                                {
-                                                  "type": "element",
-                                                  "tag": "div",
-                                                  "attrs": {},
-                                                  "children": [
-                                                    {
-                                                      "type": "element",
-                                                      "tag": "div",
-                                                      "attrs": {},
-                                                      "children": [
-                                                        {
-                                                          "type": "text",
-                                                          "value": " "
-                                                        },
-                                                        {
-                                                          "type": "element",
-                                                          "tag": "a",
-                                                          "attrs": {
-                                                            "href": "https://drive.google.com/file/d/114OUsMQ6hWJjK9dYjgDSrZjI7I_wzzaa/view?usp=drive_link",
-                                                            "target": "_blank"
-                                                          },
-                                                          "children": [
-                                                            {
-                                                              "type": "text",
-                                                              "value": " "
-                                                            },
-                                                            {
-                                                              "type": "element",
-                                                              "tag": "span",
-                                                              "attrs": {},
-                                                              "children": [
-                                                                {
-                                                                  "type": "text",
-                                                                  "value": " "
-                                                                },
-                                                                {
-                                                                  "type": "element",
-                                                                  "tag": "span",
-                                                                  "attrs": {},
-                                                                  "children": [
-                                                                    {
-                                                                      "type": "text",
-                                                                      "value": "Download Toolkit"
-                                                                    }
-                                                                  ],
-                                                                  "source": {
-                                                                    "elementorId": "",
-                                                                    "widget": "",
-                                                                    "classes": "elementor-button-text"
-                                                                  }
-                                                                },
-                                                                {
-                                                                  "type": "text",
-                                                                  "value": " "
-                                                                }
-                                                              ],
-                                                              "source": {
-                                                                "elementorId": "",
-                                                                "widget": "",
-                                                                "classes": "elementor-button-content-wrapper"
-                                                              }
-                                                            },
-                                                            {
-                                                              "type": "text",
-                                                              "value": " "
-                                                            }
-                                                          ],
-                                                          "source": {
-                                                            "elementorId": "",
-                                                            "widget": "",
-                                                            "classes": "elementor-button elementor-button-link elementor-size-sm"
-                                                          }
-                                                        }
-                                                      ],
-                                                      "source": {
-                                                        "elementorId": "",
-                                                        "widget": "",
-                                                        "classes": "elementor-button-wrapper"
-                                                      }
-                                                    }
-                                                  ],
-                                                  "source": {
-                                                    "elementorId": "",
-                                                    "widget": "",
-                                                    "classes": "elementor-widget-container"
-                                                  }
-                                                }
-                                              ],
-                                              "source": {
-                                                "elementorId": "67cb7b7",
-                                                "widget": "button.default",
-                                                "classes": "elementor-element elementor-element-67cb7b7 elementor-widget elementor-widget-button"
                                               }
                                             }
                                           ],
@@ -4309,10 +4240,11 @@
     "snapshotHash": "3a3e015e121439fbd18d8e2dab555d8c116a978de571094f4658c12b9dc6b051",
     "authority": "rendered-live-copy; owner approved 2026-11-07",
     "normalization": "DOM-decoded text; source text-node characters retained",
-    "textCharactersHash": "057b027b66eb8c4c2c865c2f5585ebad3e1568bcf8a6fd687593c1345c542e6d"
+    "textCharactersHash": "a96b6c85df10f67e2c57b225ac06af60163fd7695e5920e066302977cbba6c20",
+    "visibleTextCharactersHash": "a96b6c85df10f67e2c57b225ac06af60163fd7695e5920e066302977cbba6c20"
   },
   "inventory": {
-    "text": "CNA Resources Nurse Assistant Training Providers (CNA Training Providers) in California Nurse Assistant Training Providers (Online Schools) Certified Nurse Assistant (CNA) Training Programs (Schools) Facility-based Nurse Assistant Training Programs (Skilled Nursing Facilities) CNAP Earn and Learn Partners* *This is not inclusive of all CA state Earn and Learn programs, and may sporadically change. Contact CNAP directly for inclusion on this list. Ditch the Workforce Join the CareForce (CNAs share their experiences) This video shows firsthand insights into the dedicated and compassionate care Certified Nursing Assistants (CNAs) deliver. Discover the valuable advice from CNAs who understand what it takes to make a difference in healthcare. Define the Role of CNAs in the Long-Term Care Setting Describe a Day in the Life of a CNA Explore Potential Growth Opportunities Download Toolkit Becoming a CNA This toolkit was created by the International Rescue Committee to guide aspiring Certified Nursing Assistants (CNAs) by highlighting the impactful role they play in patients’ lives. It is designed to help navigate prospective CNAs on their path to a fulfilling career in healthcare. CNA Toolkit (English) CNA Toolkit (Spanish) CNA Toolkit (Arabic) CNA Toolkit (Dari) CNA Toolkit (Swahili) Your Epic Story Be the main character of your epic career story. Create your own Certified Nurse Assistant Story. Special Gift Use your gifts to build a meaningful career and make a difference as a Certified Nurse Assistant. CNA Practice Exam Prepare for success as a CNA by testing your knowledge and skills. Take CNA Practice Exam Hey there! Ask me anything! × 1",
+    "text": "CNA Resources Nurse Assistant Training Providers (CNA Training Providers) in California Nurse Assistant Training Providers (Online Schools) Certified Nurse Assistant (CNA) Training Programs (Schools) Facility-based Nurse Assistant Training Programs (Skilled Nursing Facilities) CNAP Earn and Learn Partners* Find a Training Facility Near You *This is not inclusive of all CA state Earn and Learn programs, and may sporadically change. Contact CNAP directly for inclusion on this list. Ditch the Workforce Join the CareForce (CNAs share their experiences) This video shows firsthand insights into the dedicated and compassionate care Certified Nursing Assistants (CNAs) deliver. Discover the valuable advice from CNAs who understand what it takes to make a difference in healthcare. Define the Role of CNAs in the Long-Term Care Setting Describe a Day in the Life of a CNA Explore Potential Growth Opportunities Becoming a CNA This toolkit was created by the International Rescue Committee to guide aspiring Certified Nursing Assistants (CNAs) by highlighting the impactful role they play in patients’ lives. It is designed to help navigate prospective CNAs on their path to a fulfilling career in healthcare. CNA Toolkit (English) CNA Toolkit (Spanish) CNA Toolkit (Arabic) CNA Toolkit (Dari) CNA Toolkit (Swahili) Your Epic Story Be the main character of your epic career story. Create your own Certified Nurse Assistant Story. Special Gift Use your gifts to build a meaningful career and make a difference as a Certified Nurse Assistant. CNA Practice Exam Prepare for success as a CNA by testing your knowledge and skills. Take CNA Practice Exam Hey there! Ask me anything! × 1",
     "links": [
       {
         "href": "https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/Online-CNA-Training-Providers.aspx",
@@ -4331,8 +4263,8 @@
         "text": "  CNAP Earn and Learn Partners* "
       },
       {
-        "href": "https://drive.google.com/file/d/114OUsMQ6hWJjK9dYjgDSrZjI7I_wzzaa/view?usp=drive_link",
-        "text": "  Download Toolkit  "
+        "href": "/find-a-training-facility/",
+        "text": "Find a Training Facility Near You"
       },
       {
         "href": "https://drive.google.com/file/d/114OUsMQ6hWJjK9dYjgDSrZjI7I_wzzaa/view?usp=drive_link",

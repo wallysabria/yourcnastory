@@ -168,7 +168,11 @@ test('all active spreadsheet links are replaced by internal finder URLs in the p
     expect($('a[href*="' + paths.legacySpreadsheetId + '"]'), route.path).toHaveLength(0);
     const links = $('a[href="' + paths[route.locale] + '"]');
     if (links.length && ![paths.en, paths.es].includes(route.path)) linkedPages++;
-    links.each((_, link) => expect($(link).attr('target'), route.path).not.toBe('_blank'));
+    links.each((_, link) => {
+      if ($(link).closest('.elementor-tab-content,.the7-e-tab-text-content,[role=tabpanel]').length)
+        expect($(link).attr('target'), route.path).toBe('_blank');
+      else expect($(link).attr('target'), route.path).not.toBe('_blank');
+    });
   }
   expect(linkedPages).toBeGreaterThanOrEqual(9);
 });

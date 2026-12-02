@@ -14,7 +14,7 @@ export default defineConfig({
     {
       name: 'chromium',
       testMatch:
-        /(?:layout|interactions|consent|seo|addon|employers|cusp-refresh|awards-refresh|gsc-cleanup|training-finder|carousel-motion)\.spec\.ts/,
+        /(?:qa-feedback|layout|interactions|consent|seo|addon|employers|cusp-refresh|awards-refresh|gsc-cleanup|training-finder|carousel-motion)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 1000 } },
     },
   ],

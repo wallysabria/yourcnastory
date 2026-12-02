@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-01",
+  "contentParity": {
+    "pages": 53,
+    "passed": 53
+  },
+  "lint": "passed",
+  "build": "passed",
+  "fullRun": {
+    "startTime": "2026-12-02T02:14:16.521Z",
+    "duration": 78905.75899999999,
+    "expected": 175,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0,
+    "note": "One benefits-layout failure repaired afterward."
+  },
+  "finalAffectedRun": {
+    "startTime": "2026-12-02T02:16:41.094Z",
+    "duration": 18054.862,
+    "expected": 39,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "note": "All 39 affected Employer and QA checks passed, including the repaired layout."
+  }
+}

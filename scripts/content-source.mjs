@@ -1,3 +1,4 @@
+import { applyQaFeedback } from './qa-feedback-policy.mjs';
 import finderCtas from '../content/migration/training-finder-ctas.json' with { type: 'json' };
 import finderPages from '../content/training/page-paths.json' with { type: 'json' };
 import svgTextCleanup from '../content/migration/svg-text-cleanup.json' with { type: 'json' };
@@ -57,6 +58,9 @@ export function sourceDocument(html, url, { removeJobboard = false } = {}) {
     };
     clean(main[0]);
   }
+  applyQaFeedback($, main, currentPath);
+  if (['/in-demand/', '/purpose/', '/es/carreras-en-demanda/', '/es/vocacion/'].includes(currentPath))
+    $('meta[name="robots"]').attr('content', 'noindex, follow');
   const removals = [];
   if (removeJobboard) {
     main.find('a[href*="jobboard.yourcnastory.org"]').each((_, e) => {

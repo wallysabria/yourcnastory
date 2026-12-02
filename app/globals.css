@@ -728,3 +728,112 @@
 .elementor-94350 .elementor-element-b3f0881 .elementor-button-wrapper {
   text-align: center;
 }
+
+/* Approved QA: simple contact page, consistent linked titles and compact play controls. */
+.contact-hero {
+  background: linear-gradient(110deg, #063c88, #005cce);
+  color: white;
+  text-align: center;
+  padding: 100px 24px 80px;
+}
+.contact-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: inherit;
+}
+.contact-details {
+  max-width: 1200px;
+  margin: auto;
+  padding: 64px 24px;
+  min-height: 300px;
+}
+.contact-details a {
+  color: #005cce;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.page-content .native-video-trigger .play-icon {
+  border-radius: 50%;
+}
+.page-content .the7-image-box-grid h3 a,
+.page-content .the7-image-box-grid h4 a {
+  color: #005cce;
+}
+.page-content .the7-image-box-grid p {
+  text-wrap: pretty;
+}
+.awards-refresh .elementor-widget-heading h6 {
+  text-transform: uppercase;
+}
+
+/* QA-approved play-button consistency and balanced Employer benefits. */
+.page-content .native-video-play {
+  width: 56px;
+  height: 56px;
+  left: calc(50% - 28px);
+  top: calc(50% - 28px);
+  border-radius: 50%;
+}
+@media (min-width: 1024px) {
+  .source-document
+    .page-content.page-id-94860
+    #main
+    .the7_icon_box_grid_widget-adb07a1
+    > .dt-css-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .source-document
+    .page-content.page-id-94860
+    #main
+    .the7_icon_box_grid_widget-8a0a680
+    > .dt-css-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  .source-document
+    .page-content.page-id-94860
+    #main
+    :is(.the7_icon_box_grid_widget-adb07a1, .the7_icon_box_grid_widget-8a0a680)
+    > .dt-css-grid
+    > .wf-cell {
+    grid-column: auto !important;
+    width: auto !important;
+    min-width: 0;
+  }
+}
+.page-content .the7-icon-box-grid .box-heading a {
+  color: #005cce;
+}
+.page-content .the7-icon-box-grid .box-description {
+  text-wrap: pretty;
+}
+.page-content .native-video-trigger .dt-icon-play {
+  border-radius: 50%;
+}
+
+.page-content .native-video-trigger.elementor-button:has(.fa-play) {
+  width: 56px !important;
+  height: 56px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-grid !important;
+  place-items: center;
+}
+.page-content .native-video-trigger.elementor-button .elementor-button-icon {
+  margin: 0 !important;
+}
+.page-content .native-video-trigger.elementor-button .fa-play {
+  font-size: 18px;
+}
+.page-content [data-qa-benefits] .box-heading {
+  text-decoration: none !important;
+}
+.page-content [data-qa-benefits] .box-heading:hover {
+  text-decoration: none !important;
+}
+
+.page-content .box-heading:not(:has(a)):hover {
+  text-decoration: none !important;
+}
+.page-content :is(.post-entry-title, .box-heading) a,
+.page-content .the7-icon-box-grid a .box-heading {
+  color: #005cce;
+}
