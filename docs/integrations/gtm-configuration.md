@@ -80,3 +80,10 @@ Ready events precede the relevant page-view event. Optional parameters reset to 
 ### Still pending at SiteGround
 
 Obtain exact MNTN pixel and rules; inspect linked Google destinations including GT-NB3VX8H; disable duplicate GA4 enhanced measurement as appropriate; verify Clarity masking and query-string/session-replay behavior and each advertising SDK's own automatic data collection. Sanitized site events alone do not prove vendor auto-collection is sanitized. Check consent regrant, cross-category requests, client navigation and conversion attribution in the live acceptance matrix before setting any verification/approval gate. No live tracking is enabled by this PR.
+
+
+## MNTN owner snippet reconciled — 2026-12-02
+
+MNTN account 37458 / version 4.0.0 is now configured in workspace 17, using the all-advertising-page-view trigger (saved trigger 38, tag 39). All renderable EN/ES and Employer pages participate after advertising consent. The endpoint and vendor keys match the owner snippet; URL fields use the sanitized site event values, and the example term=value placeholder is omitted. The pixel runs once per permitted route event, not on both ready and page-view events. All three advertising signals, exact hostname and nextjs platform are required. The workspace is now 36 changes, 13 tags and six triggers. Earlier MNTN-source-pending entries above describe the prior state; the source gate is resolved. Live SDK behavior / attribution / data collection checks remain pending until SiteGround.
+
+The MNTN entities were saved directly in the editor because the browser upload stalled. The JSON is an aligned import specification; import is not needed again for the already-saved workspace. Do not publish GTM as part of a Vercel code deployment.

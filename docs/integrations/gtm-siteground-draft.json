@@ -1094,6 +1094,50 @@
             ]
           }
         }
+      },
+      {
+        "accountId": "6360176489",
+        "containerId": "255106295",
+        "tagId": "51",
+        "name": "MNTN — All advertising page views",
+        "type": "html",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "html",
+            "value": "<script>\n(function () {\n  \"use strict\";\n  // Owner-supplied MNTN account/version. Use the site's sanitized URL fields.\n  var page = \"{{Migration — page_location}}\";\n  var referrer = \"{{Migration — page_referrer}}\";\n  var pixel = document.createElement(\"script\");\n  pixel.type = \"text/javascript\";\n  pixel.async = true;\n  pixel.src = \"https://dx.mountain.com/spx?dxver=4.0.0&shaid=37458\" +\n    \"&tdr=\" + encodeURIComponent(referrer) +\n    \"&plh=\" + encodeURIComponent(page) +\n    \"&cb=\" + Math.floor(Math.random() * 1e17);\n  document.head.appendChild(pixel);\n})();\n</script>"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "supportDocumentWrite",
+            "value": "false"
+          }
+        ],
+        "firingTriggerId": ["50"],
+        "tagFiringOption": "ONCE_PER_EVENT",
+        "monitoringMetadata": {
+          "type": "MAP"
+        },
+        "consentSettings": {
+          "consentStatus": "NEEDED",
+          "consentType": {
+            "type": "LIST",
+            "list": [
+              {
+                "type": "TEMPLATE",
+                "value": "ad_storage"
+              },
+              {
+                "type": "TEMPLATE",
+                "value": "ad_user_data"
+              },
+              {
+                "type": "TEMPLATE",
+                "value": "ad_personalization"
+              }
+            ]
+          }
+        }
       }
     ],
     "trigger": [
@@ -1370,6 +1414,62 @@
                 "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "^(page_view|generate_lead|outbound_click|file_download|site_search|search_result_click|scroll)$"
+              }
+            ]
+          }
+        ],
+        "filter": [
+          {
+            "type": "MATCH_REGEX",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{Page Hostname}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "^(www[.])?yourcnastory[.]org$"
+              }
+            ]
+          },
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{Migration — site_platform}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "nextjs"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "6360176489",
+        "containerId": "255106295",
+        "triggerId": "50",
+        "name": "Migration — All advertising page views",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{_event}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "ycna_ad_page_view"
               }
             ]
           }

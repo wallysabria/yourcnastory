@@ -78,15 +78,20 @@ test('advertising-only choice retains vendor mocks but sends no analytics; survi
   const panel = page.locator('.privacy-dialog');
   await panel.getByRole('checkbox').nth(2).check();
   await panel.locator('.privacy-dialog-actions button').first().click();
-  await expect.poll(async () => (await records(page)).length).toBe(3);
-  expect((await records(page)).map((r) => r.vendor).sort()).toEqual([
-    'floodlight',
-    'google_ads',
-    'mntn',
-  ]);
+  await expect
+    .poll(async () => (await records(page)).filter((r) => r.action === 'eligible').length)
+    .toBe(3);
+  expect(
+    (await records(page))
+      .filter((r) => r.action === 'eligible')
+      .map((r) => r.vendor)
+      .sort(),
+  ).toEqual(['floodlight', 'google_ads', 'mntn']);
   await page.goto('/es/');
   await expect(banner(page)).toBeHidden();
-  await expect.poll(async () => (await records(page)).length).toBe(3);
+  await expect
+    .poll(async () => (await records(page)).filter((r) => r.action === 'eligible').length)
+    .toBe(3);
   expect((await records(page)).some((r) => r.vendor === 'ga4' || r.vendor === 'clarity')).toBe(
     false,
   );
@@ -285,7 +290,11 @@ test('advertising views survive client navigation and regrant without analytics 
   await page.locator('.desktop-nav > .nav-group').nth(1).locator('.nav-label').click();
   await expect(page).toHaveURL(/career-seekers\/$/);
   await expect
-    .poll(async () => (await records(page)).filter((r) => r.event === 'ycna_ad_page_view').length)
+    .poll(
+      async () =>
+        (await records(page)).filter((r) => r.event === 'ycna_ad_page_view' && r.vendor !== 'mntn')
+          .length,
+    )
     .toBe(3);
   expect(
     (await records(page))
@@ -295,14 +304,20 @@ test('advertising views survive client navigation and regrant without analytics 
   expect(JSON.stringify(await records(page))).not.toContain('never-send-this');
   await page.locator('.search-toggle').click();
   await page.keyboard.press('Escape');
-  expect((await records(page)).filter((r) => r.event === 'ycna_ad_page_view')).toHaveLength(3);
+  expect(
+    (await records(page)).filter((r) => r.event === 'ycna_ad_page_view' && r.vendor !== 'mntn'),
+  ).toHaveLength(3);
   await page.locator('.privacy-choices-button').click();
   await panel.locator('.privacy-dialog-actions button').nth(1).click();
   await page.locator('.privacy-choices-button').click();
   await panel.getByRole('checkbox').nth(2).check();
   await panel.locator('.privacy-dialog-actions button').first().click();
   await expect
-    .poll(async () => (await records(page)).filter((r) => r.event === 'ycna_ad_page_view').length)
+    .poll(
+      async () =>
+        (await records(page)).filter((r) => r.event === 'ycna_ad_page_view' && r.vendor !== 'mntn')
+          .length,
+    )
     .toBe(6);
   await expect(
     page.locator('script[src*="googletagmanager.com"],script[src*="clarity.ms"]'),
@@ -318,10 +333,15 @@ test('Employer Train and Gain retains its own advertising mapping and analytics 
   await panel.getByRole('checkbox').nth(2).check();
   await panel.locator('.privacy-dialog-actions button').first().click();
   await expect
-    .poll(async () => (await records(page)).filter((r) => r.event === 'ycna_ad_page_view').length)
+    .poll(
+      async () =>
+        (await records(page)).filter((r) => r.event === 'ycna_ad_page_view' && r.vendor !== 'mntn')
+          .length,
+    )
     .toBe(1);
   expect(
-    (await records(page)).find((r) => r.event === 'ycna_ad_page_view')?.parameters?.destination_id,
+    (await records(page)).find((r) => r.event === 'ycna_ad_page_view' && r.vendor !== 'mntn')
+      ?.parameters?.destination_id,
   ).toBe('DC-14019833');
   expect((await records(page)).some((r) => r.vendor === 'ga4')).toBe(false);
   await page.locator('.privacy-choices-button').click();
@@ -331,4 +351,47 @@ test('Employer Train and Gain retains its own advertising mapping and analytics 
     .poll(async () => (await records(page)).filter((r) => r.event === 'page_view').length)
     .toBe(1);
   expect(JSON.stringify(await records(page))).not.toContain('never-send-this');
+});
+
+test('MNTN all-page mocks respect consent, route changes and withdrawal without live requests', async ({
+  page,
+}) => {
+  const remote: string[] = [];
+  page.on('request', (r) => {
+    if (/mountain[.]com/.test(r.url())) remote.push(r.url());
+  });
+  await page.goto('/?private_query=never-send-this');
+  expect((await records(page)).filter((r) => r.vendor === 'mntn')).toEqual([]);
+  const panel = await preferences(page);
+  await panel.getByRole('checkbox').nth(1).check();
+  await panel.locator('.privacy-dialog-actions button').first().click();
+  expect((await records(page)).filter((r) => r.vendor === 'mntn')).toEqual([]);
+  await preferences(page);
+  await panel.getByRole('checkbox').nth(2).check();
+  await panel.locator('.privacy-dialog-actions button').first().click();
+  await expect
+    .poll(
+      async () =>
+        (await records(page)).filter((r) => r.vendor === 'mntn' && r.action === 'event').length,
+    )
+    .toBe(1);
+  await page.locator('.desktop-nav > .nav-group').nth(1).locator('.nav-label').click();
+  await expect(page).toHaveURL(/career-seekers\/$/);
+  await expect
+    .poll(
+      async () =>
+        (await records(page)).filter((r) => r.vendor === 'mntn' && r.action === 'event').length,
+    )
+    .toBe(2);
+  expect(
+    (await records(page))
+      .filter((r) => r.vendor === 'mntn' && r.action === 'event')
+      .every((r) => r.parameters?.destination_id === '37458'),
+  ).toBe(true);
+  expect(JSON.stringify(await records(page))).not.toContain('never-send-this');
+  await preferences(page);
+  await panel.locator('.privacy-dialog-actions button').nth(1).click();
+  await page.goto('/es/');
+  expect((await records(page)).filter((r) => r.vendor === 'mntn')).toEqual([]);
+  expect(remote).toEqual([]);
 });

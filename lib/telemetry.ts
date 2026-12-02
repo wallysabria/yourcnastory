@@ -238,6 +238,12 @@ function advertisingPageView() {
         parameters: { ...parameters, destination_id: mapping.destination },
       });
     }
+    record({
+      vendor: 'mntn',
+      action: 'event',
+      event: 'ycna_ad_page_view',
+      parameters: { ...parameters, destination_id: campaignMappings.mntn.accountId },
+    });
   } else queueMigrationEvent('ycna_ad_page_view', parameters);
 }
 export function setTrackingRoute(path: string) {

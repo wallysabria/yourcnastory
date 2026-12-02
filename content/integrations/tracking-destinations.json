@@ -29,7 +29,8 @@
   ],
   "mntn": {
     "hosts": ["dx.mountain.com", "gs.mountain.com", "px.mountain.com"],
-    "mappingStatus": "owner-export-required"
+    "mappingStatus": "owner-snippet-reconciled; pending live verification",
+    "accountId": "37458"
   },
   "productionHosts": ["yourcnastory.org", "www.yourcnastory.org"],
   "liveVerification": "pending-siteground",

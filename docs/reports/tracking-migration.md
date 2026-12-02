@@ -43,3 +43,14 @@ No merge, site publication, GTM publication, WordPress edit or DNS change was pe
 - [Google consent](https://developers.google.com/tag-platform/security/concepts/consent-mode)
 - [Clarity setup](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-setup)
 - [Clarity ConsentV2](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-consent-api-v2)
+
+
+## MNTN update — 2026-12-02
+
+Owner supplied MNTN account 37458, pixel version 4.0.0, for all site pages and approved proceeding with the draft plus site merge/publication. The draft now has **36 changes: 11 modified, 25 added, zero deleted**, with 13 tags, six custom triggers and the same 17 user variables. MNTN trigger 38 and tag 39 were saved directly in workspace 17 after the browser file uploader repeatedly stalled. Both were reopened and inspected: event ycna_ad_page_view, exact production hostname, nextjs platform, all three advertising consent checks, once per event. No GTM publication or live vendor call was performed.
+
+The adapter preserves dx.mountain.com/spx, dxver=4.0.0, shaid=37458 and a numeric cache buster. It uses the approved page URL without query/fragment and referrer origin in plh/tdr instead of the supplied snippet's raw top/parent URLs. The example `additional="term=value"` is omitted: it is placeholder text, appended without a separator in the supplied snippet, and does not identify a real campaign mapping. MNTN must confirm delivery/attribution and its returned script's own data collection at SiteGround. Offline execution tests create no network request; browser mocks cover both site sections, client navigation, separate consent and withdrawal.
+
+The separately supplied SNF audience text file is the already-preserved Floodlight DC-14019833/rt6kc0/retar0+unique activity. It does not establish an MNTN mapping or a new page scope; Train and Gain remains its existing scope.
+
+Validation after this update: lint and production build passed. Full run passed 173 cases with two configuration-test encoding failures; those labels/import references were corrected and all five privacy/configuration tests then passed. Remote CI will rerun the complete 175-case suite before merge. Vercel remains mock/off; GTM publication and live verification remain pending for SiteGround.

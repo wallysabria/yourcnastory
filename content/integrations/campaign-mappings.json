@@ -34,6 +34,12 @@
     }
   ],
   "mntn": {
-    "status": "pending source pixel and rules; no conversion invented"
+    "accountId": "37458",
+    "version": "4.0.0",
+    "host": "dx.mountain.com",
+    "path": "/spx",
+    "scope": "all renderable pages, EN and ES, after advertising consent",
+    "source": "Owner supplied snippet in chat 2026-12-02",
+    "status": "mapped; pending SiteGround live verification"
   }
 }
