@@ -273,3 +273,62 @@ test('privacy choices returns focus when pointer activation does not focus butto
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
 });
+
+test('advertising views survive client navigation and regrant without analytics or duplicate route counts', async ({
+  page,
+}) => {
+  await page.goto('/?tracking_private=never-send-this');
+  await banner(page).locator('.privacy-manage').click();
+  const panel = page.locator('.privacy-dialog');
+  await panel.getByRole('checkbox').nth(2).check();
+  await panel.locator('.privacy-dialog-actions button').first().click();
+  await page.locator('.desktop-nav > .nav-group').nth(1).locator('.nav-label').click();
+  await expect(page).toHaveURL(/career-seekers\/$/);
+  await expect
+    .poll(async () => (await records(page)).filter((r) => r.event === 'ycna_ad_page_view').length)
+    .toBe(3);
+  expect(
+    (await records(page))
+      .filter((r) => r.action === 'event')
+      .every((r) => r.vendor !== 'ga4' && r.vendor !== 'clarity'),
+  ).toBe(true);
+  expect(JSON.stringify(await records(page))).not.toContain('never-send-this');
+  await page.locator('.search-toggle').click();
+  await page.keyboard.press('Escape');
+  expect((await records(page)).filter((r) => r.event === 'ycna_ad_page_view')).toHaveLength(3);
+  await page.locator('.privacy-choices-button').click();
+  await panel.locator('.privacy-dialog-actions button').nth(1).click();
+  await page.locator('.privacy-choices-button').click();
+  await panel.getByRole('checkbox').nth(2).check();
+  await panel.locator('.privacy-dialog-actions button').first().click();
+  await expect
+    .poll(async () => (await records(page)).filter((r) => r.event === 'ycna_ad_page_view').length)
+    .toBe(6);
+  await expect(
+    page.locator('script[src*="googletagmanager.com"],script[src*="clarity.ms"]'),
+  ).toHaveCount(0);
+});
+
+test('Employer Train and Gain retains its own advertising mapping and analytics follows separate consent', async ({
+  page,
+}) => {
+  await page.goto('/train-and-gain/?tracking_private=never-send-this');
+  await banner(page).locator('.privacy-manage').click();
+  const panel = page.locator('.privacy-dialog');
+  await panel.getByRole('checkbox').nth(2).check();
+  await panel.locator('.privacy-dialog-actions button').first().click();
+  await expect
+    .poll(async () => (await records(page)).filter((r) => r.event === 'ycna_ad_page_view').length)
+    .toBe(1);
+  expect(
+    (await records(page)).find((r) => r.event === 'ycna_ad_page_view')?.parameters?.destination_id,
+  ).toBe('DC-14019833');
+  expect((await records(page)).some((r) => r.vendor === 'ga4')).toBe(false);
+  await page.locator('.privacy-choices-button').click();
+  await panel.getByRole('checkbox').nth(1).check();
+  await panel.locator('.privacy-dialog-actions button').first().click();
+  await expect
+    .poll(async () => (await records(page)).filter((r) => r.event === 'page_view').length)
+    .toBe(1);
+  expect(JSON.stringify(await records(page))).not.toContain('never-send-this');
+});

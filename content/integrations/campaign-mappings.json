@@ -1,0 +1,39 @@
+{
+  "source": "Owner GTM-TLC2T6FQ_v15.json; published v15 confirmed in GTM UI",
+  "workspace": "17",
+  "liveVerification": "pending until SiteGround",
+  "originalLandingPattern": "^/(career-seekers|career-advancement|earn-and-learn|carreras-en-demanda|purpose|avance-profesional|aspirantes|teamwork|vocacion|affordable-career|in-demand)(/|$)",
+  "conversions": [
+    {
+      "vendor": "google_ads",
+      "destination": "AW-11464482635",
+      "conversionLabel": "Y7RiCInC6YcZEMu-2Noq",
+      "pathPattern": "^/(?:career-seekers|career-advancement|earn-and-learn|carreras-en-demanda|purpose|avance-profesional|aspirantes|teamwork|vocacion|affordable-career|in-demand|es/(?:aspirantes|avance-profesional|earn-and-learn|carreras-en-demanda|vocacion))(/|$)"
+    },
+    {
+      "vendor": "google_ads",
+      "destination": "AW-18269807080",
+      "conversionLabel": "OZghCJn68MQcEOjD3IdE",
+      "pathPattern": "^/(?:career-seekers|career-advancement|earn-and-learn|carreras-en-demanda|purpose|avance-profesional|aspirantes|teamwork|vocacion|affordable-career|in-demand|es/(?:aspirantes|avance-profesional|earn-and-learn|carreras-en-demanda|vocacion))(/|$)"
+    },
+    {
+      "vendor": "floodlight",
+      "destination": "DC-14063874",
+      "group": "leadc0",
+      "activity": "pagev0",
+      "counting": "UNIQUE",
+      "pathPattern": "^/(?:career-seekers|career-advancement|earn-and-learn|carreras-en-demanda|purpose|avance-profesional|aspirantes|teamwork|vocacion|affordable-career|in-demand|es/(?:aspirantes|avance-profesional|earn-and-learn|carreras-en-demanda|vocacion))(/|$)"
+    },
+    {
+      "vendor": "floodlight",
+      "destination": "DC-14019833",
+      "group": "rt6kc0",
+      "activity": "retar0",
+      "counting": "UNIQUE",
+      "pathPattern": "^/train-and-gain/$"
+    }
+  ],
+  "mntn": {
+    "status": "pending source pixel and rules; no conversion invented"
+  }
+}

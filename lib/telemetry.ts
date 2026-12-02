@@ -1,4 +1,5 @@
-import { routeAt } from './routing';
+import { routeAt, canRender } from './routing';
+import campaignMappings from '@/content/integrations/campaign-mappings.json';
 import { consentSignals, type OptionalConsent, type TrackingConfig } from './privacy-policy';
 import { effectiveConsent, subscribePrivacy } from './privacy-store';
 import links from '@/content/integrations/tracking-links.json';
@@ -28,6 +29,7 @@ declare global {
 let config: TrackingConfig = { mode: 'off', containerId: '', allowedHosts: [] };
 let currentPath = '',
   lastPage = '',
+  lastAdPage = '',
   scrollDone = false,
   previous: OptionalConsent = { analytics: false, advertising: false },
   liveLoaded = false;
@@ -117,12 +119,8 @@ export function emitSiteEvent(event: SiteEvent) {
     return;
   if (!currentPath) return;
   const route = routeAt(currentPath);
-  if (!route || route.section === 'employers') return;
-  const parameters: Record<string, string | number> = {
-    page_path: route.path,
-    language: route.locale,
-    template: route.template,
-  };
+  if (!route || !canRender(route)) return;
+  const parameters = routeParameters(route);
   switch (event.name) {
     case 'generate_lead':
       parameters.form_key = 'career-signup';
@@ -148,7 +146,7 @@ export function emitSiteEvent(event: SiteEvent) {
       break;
     case 'search_result_click': {
       const result = routeAt(event.resultPath);
-      if (!result || result.section === 'employers' || result.locale !== route.locale) return;
+      if (!result || !canRender(result) || result.locale !== route.locale) return;
       parameters.result_path = result.path;
       parameters.result_position = bounded(event.position, 48);
       break;
@@ -157,21 +155,13 @@ export function emitSiteEvent(event: SiteEvent) {
       parameters.percent_scrolled = 90;
       break;
     case 'page_view':
-      parameters.page_title = route.metadata?.title || route.heading || route.path;
-      parameters.page_location = location.origin + route.path;
-      try {
-        const ref = new URL(document.referrer);
-        parameters.page_referrer = ref.origin;
-      } catch {
-        parameters.page_referrer = '';
-      }
       break;
     default:
       return;
   }
   if (config.mode === 'mock')
     record({ vendor: 'ga4', action: 'event', event: event.name, parameters });
-  else (window.dataLayer ||= []).push({ event: event.name, ...parameters });
+  else queueMigrationEvent(event.name, parameters);
 }
 function pageView() {
   if (effectiveConsent().analytics && lastPage !== currentPath) {
@@ -179,13 +169,85 @@ function pageView() {
     emitSiteEvent({ name: 'page_view' });
   }
 }
+function routeParameters(
+  route: NonNullable<ReturnType<typeof routeAt>>,
+): Record<string, string | number> {
+  let referrer = '';
+  try {
+    referrer = new URL(document.referrer).origin;
+  } catch {
+    /* No usable referrer. */
+  }
+  return {
+    page_path: route.path,
+    language: route.locale,
+    template: route.template,
+    page_title: route.metadata?.title || route.heading || route.path,
+    page_location: location.origin + route.path,
+    page_referrer: referrer,
+  };
+}
+function readyEvent(event: string) {
+  const route = routeAt(currentPath);
+  if (route && canRender(route)) queueMigrationEvent(event, routeParameters(route));
+}
+const resetEventParameters = {
+  page_title: null,
+  page_location: null,
+  page_referrer: null,
+  form_key: null,
+  link_key: null,
+  destination_host: null,
+  document_key: null,
+  file_extension: null,
+  query_length: null,
+  result_count: null,
+  result_path: null,
+  result_position: null,
+  percent_scrolled: null,
+};
+function queueMigrationEvent(event: string, parameters: Record<string, string | number> = {}) {
+  if (!liveAllowed()) return;
+  (window.dataLayer ||= []).push({
+    ...resetEventParameters,
+    event,
+    ...parameters,
+    site_platform: 'nextjs',
+  });
+}
+function advertisingPageView() {
+  if (
+    !effectiveConsent().advertising ||
+    !currentPath ||
+    lastAdPage === currentPath ||
+    config.mode === 'off'
+  )
+    return;
+  if (config.mode === 'production' && !liveAllowed()) return;
+  const route = routeAt(currentPath);
+  if (!route || !canRender(route)) return;
+  lastAdPage = currentPath;
+  const parameters = routeParameters(route);
+  if (config.mode === 'mock') {
+    for (const mapping of campaignMappings.conversions) {
+      if (!new RegExp(mapping.pathPattern).test(route.path)) continue;
+      record({
+        vendor: mapping.vendor as 'google_ads' | 'floodlight',
+        action: 'event',
+        event: 'ycna_ad_page_view',
+        parameters: { ...parameters, destination_id: mapping.destination },
+      });
+    }
+  } else queueMigrationEvent('ycna_ad_page_view', parameters);
+}
 export function setTrackingRoute(path: string) {
   const route = routeAt(path);
-  const next = route?.section === 'employers' ? '' : route?.path || '';
+  const next = route && canRender(route) ? route.path : '';
   if (next !== currentPath) {
     currentPath = next;
     scrollDone = false;
     pageView();
+    advertisingPageView();
   }
 }
 function applyConsent() {
@@ -194,13 +256,18 @@ function applyConsent() {
   updateClarity(next);
   if ((next.analytics || next.advertising) && liveAllowed()) loadContainer();
   if (next.analytics && !previous.analytics) {
+    readyEvent('ycna_analytics_ready');
     record({ vendor: 'ga4', action: 'eligible' });
     record({ vendor: 'clarity', action: 'eligible' });
     pageView();
   }
-  if (next.advertising && !previous.advertising)
+  if (next.advertising && !previous.advertising) {
+    readyEvent('ycna_advertising_ready');
     for (const vendor of ['google_ads', 'floodlight', 'mntn'] as const)
       record({ vendor, action: 'eligible' });
+    advertisingPageView();
+  }
+  if (!next.advertising) lastAdPage = '';
   if (!next.analytics) {
     lastPage = '';
     scrollDone = false;
@@ -216,8 +283,10 @@ function applyConsent() {
 export function startTelemetry(value: TrackingConfig) {
   config = value;
   previous = { analytics: false, advertising: false };
-  currentPath = routeAt(location.pathname)?.path || '';
+  const initialRoute = routeAt(location.pathname);
+  currentPath = initialRoute && canRender(initialRoute) ? initialRoute.path : '';
   lastPage = '';
+  lastAdPage = '';
   scrollDone = false;
   liveLoaded = false;
   googleConsent('default', { analytics: false, advertising: false });
