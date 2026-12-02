@@ -37,7 +37,7 @@ Row numbers refer to Excel worksheet rows, not sequential issue numbers.
 - Exact content/media verification: 53/53 pages passed (`scripts/verify-content.mjs`).
 - Lint and production build passed.
 - Complete regression run: 175 passed, one benefits-layout check failed. After fixing that layout, all 39 affected Employer/QA checks passed. No unresolved test failures; see `qa-feedback-round-01/verification.json`.
-- Preview URL: awaiting branch deployment.
+- Preview URL: https://yourcnastory-git-codex-qa-feedback-cae251-wallysabrias-projects.vercel.app (PR #33).
 - Six desktop/mobile screenshots: `qa-feedback-round-01/images/`; viewport checks are recorded in `qa-feedback-round-01/screenshots.json`.
 - D-004 remains applicable: inherited contrast and the two source-style Awards inline-link cues are reported in the full axe attachments, not represented as a clean WCAG pass. New functional/layout checks must pass.
 

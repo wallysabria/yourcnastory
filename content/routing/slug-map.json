@@ -5127,11 +5127,7 @@
       "ogImage": "https://yourcnastory.org/wp-content/uploads/2025/06/nurse-helping-elderly.jpg"
     },
     "heading": "Find a Training Facility",
-    "anchors": [
-      "main",
-      "content",
-      "training-finder"
-    ]
+    "anchors": ["main", "content", "training-finder"]
   },
   {
     "id": "/find-a-training-facility/",
@@ -5150,11 +5146,7 @@
       "ogImage": "https://yourcnastory.org/wp-content/uploads/2025/06/nurse-helping-elderly.jpg"
     },
     "heading": "Encuentra un centro de capacitación",
-    "anchors": [
-      "main",
-      "content",
-      "training-finder"
-    ]
+    "anchors": ["main", "content", "training-finder"]
   },
   {
     "id": "/in-demand/",
@@ -5249,8 +5241,6 @@
       "ogImage": ""
     },
     "heading": "Contact Us",
-    "anchors": [
-      "main"
-    ]
+    "anchors": ["main"]
   }
 ]

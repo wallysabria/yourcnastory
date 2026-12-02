@@ -3393,10 +3393,7 @@
         "alt": "Servicios de Apoyo"
       }
     ],
-    "anchors": [
-      "main",
-      "content"
-    ]
+    "anchors": ["main", "content"]
   },
   "kind": "careerpath",
   "collectionOrder": 0

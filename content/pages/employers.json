@@ -7255,9 +7255,6 @@
         "alt": "Financial Awards"
       }
     ],
-    "anchors": [
-      "main",
-      "content"
-    ]
+    "anchors": ["main", "content"]
   }
 }

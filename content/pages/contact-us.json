@@ -156,8 +156,6 @@
       }
     ],
     "images": [],
-    "anchors": [
-      "main"
-    ]
+    "anchors": ["main"]
   }
 }

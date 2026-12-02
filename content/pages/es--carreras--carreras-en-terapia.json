@@ -6062,12 +6062,7 @@
         "alt": "Servicios de Apoyo"
       }
     ],
-    "anchors": [
-      "main",
-      "content",
-      "restorative-aide",
-      "director-rehabilitation-services"
-    ]
+    "anchors": ["main", "content", "restorative-aide", "director-rehabilitation-services"]
   },
   "kind": "careerpath",
   "collectionOrder": 4

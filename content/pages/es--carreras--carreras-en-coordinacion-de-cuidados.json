@@ -4868,11 +4868,7 @@
         "alt": "Servicios de Apoyo"
       }
     ],
-    "anchors": [
-      "main",
-      "content",
-      "admissions-director"
-    ]
+    "anchors": ["main", "content", "admissions-director"]
   },
   "kind": "careerpath",
   "collectionOrder": 5

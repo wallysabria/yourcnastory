@@ -5909,10 +5909,6 @@
         "alt": ""
       }
     ],
-    "anchors": [
-      "main",
-      "content",
-      "partnerships"
-    ]
+    "anchors": ["main", "content", "partnerships"]
   }
 }
