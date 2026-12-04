@@ -196,3 +196,8 @@ Owner supplied 2026QCHF_New_Logo_White.png and requested replacing the QCHF logo
 ## D-034 — QA feedback workbook round 1 (approved, 2026-12-01)
 
 Owner approved implementation of the remaining internal QA tracker, with clarification decisions in decisions-needed.md. Benefit: clearer navigation, consistent video activation, fewer empty information cells, and more accurate resources. Apply balanced Employer benefits (three then four at desktop), visibly linked career headings, consistent round play controls, all videos click-to-load in full-screen lightboxes, updated CUSP timeline, Spanish toolkit cover, and a simple English Contact Us page. Preserve mobile responsiveness and the published carousel behavior. Source-style contrast/color-only-link exceptions under D-004 remain reported, not silently recolored.
+
+
+## QA tracker round 2 — approved 2026-12-04
+
+QA tracker round 2: approved play-control proportions, natural career-card wrapping, removal of misleading hover decoration from nonlinked Spanish headings, and removal of the two explicitly named Employer Resources blocks and their directory carousel entry. Other Employer videos and Spanish carousel arrows remain on hold.

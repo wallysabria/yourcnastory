@@ -60,3 +60,25 @@ for (const row of index) {
 write('content/pages/index.json', index);
 write('content/layout/pages.json', layouts);
 console.log({ changed });
+
+// Keep FAQ structured data aligned with owner-approved visible corrections.
+const seoFile = 'content/seo/pages.json';
+const seo = JSON.parse(fs.readFileSync(seoFile));
+for (const row of index) {
+  if (!seo[row.path]?.questions.length) continue;
+  const page = JSON.parse(fs.readFileSync(row.file));
+  const $ = load(
+    page.blocks
+      .flatMap((b) => b.nodes || [])
+      .map((n, i) => rich(n, String(i)))
+      .join(''),
+  );
+  const normalized = (node) => $(node).text().replace(/\s+/g, ' ').trim();
+  seo[row.path].questions = $('.elementor-accordion-item')
+    .map((_, item) => ({
+      question: normalized($(item).find('.elementor-tab-title')),
+      answer: normalized($(item).find('.elementor-tab-content')),
+    }))
+    .get();
+}
+write(seoFile, seo);

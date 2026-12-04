@@ -309,3 +309,8 @@ New interface strings, native review pending: “Pausar las diapositivas automá
 ## QA tracker corrections approved — 2026-12-01
 
 Owner authorized the remaining workbook corrections: “¿Por qué elegir? Earn and Learn” → “¿Por qué elegir Earn and Learn?”; “Gana y Aprende” → “Earn and Learn”; retain Spanish certification labels as plain text without the unavailable Spanish page links. Spanish nursing FAQ links now point to the correct existing LVN/RN sections, and long-term-care cards deep-link to their matching headings. Existing “Contacto” is reused for the English contact-page destination; no new translation invented. Spanish campaign pages retain captured public copy. Toolkit preview/download now use the already-listed Spanish toolkit.
+
+
+## QA tracker round 2 — approved 2026-12-04
+
+Owner-approved tracker round 2, Spanish tab row 21: replace linked labels Enfermero Vocacional with Enfermera Vocacional con Licencia, and Enfermero Registrado with Enfermera Registrada. Rows 20/22/23: remove timeline download control and route campaign provider buttons to the existing Spanish finder. Row 8 arrow change remains on hold.

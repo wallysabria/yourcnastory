@@ -45,7 +45,7 @@ test('Employer FAQ reveals actual answer and restores collapsed state', async ({
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 });
 test('external embeds load original URLs only after activation', async ({ page }) => {
-  for (const [path, button, host] of [['/employer-resources/', 'Play video', 'player.vimeo.com']]) {
+  for (const [path, button, host] of [['/employer-resources/', 'Play video', 'play.vidyard.com']]) {
     await page.route('**/*', (r) => (r.request().url().includes(host) ? r.abort() : r.continue()));
     await page.goto(path);
     await expect(page.locator('iframe')).toHaveCount(0);

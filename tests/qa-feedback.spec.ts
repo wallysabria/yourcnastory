@@ -69,3 +69,104 @@ test('Employer benefits show three cards above four on desktop', async ({ page }
   expect(Math.max(...second) - Math.min(...second)).toBeLessThan(2);
   expect(Math.min(...second)).toBeGreaterThan(Math.max(...first));
 });
+
+test('round 2 campaign buttons lead to each language finder and English typo is corrected', async ({
+  page,
+}) => {
+  for (const path of campaigns) {
+    await page.goto(path);
+    const es = path.startsWith('/es/');
+    const buttons = page.locator('#main a').filter({
+      hasText: es ? /Programa de Capacitaci|proveedor de capacitaci/ : /Training Provider/,
+    });
+    expect(await buttons.count()).toBeGreaterThanOrEqual(2);
+    for (const a of await buttons.all())
+      await expect(a).toHaveAttribute(
+        'href',
+        es ? '/es/encuentra-un-centro-de-capacitacion/' : '/find-a-training-facility/',
+      );
+    if (path === '/in-demand/') {
+      await expect(page.locator('#main')).not.toContainText('traning');
+      await expect(page.locator('#main')).toContainText('I am looking for CNA training.');
+    }
+  }
+});
+test('round 2 removes only named Employer Resources blocks and preserves deep-link anchors', async ({
+  page,
+}) => {
+  await page.goto('/employer-resources/');
+  await expect(page.locator('#main')).not.toContainText('CNAP: Who, What, Where and Why');
+  await expect(page.locator('#main')).not.toContainText(
+    'Nurse Assistant Training Programs (CNA Training Providers) in California',
+  );
+  for (const id of ['directory-natps', 'webinar-facility-natps'])
+    await expect(page.locator('#' + id)).toHaveCount(1);
+  await expect(
+    page.getByRole('heading', {
+      name: 'Development and Approval of a Facility Based NATP Application',
+      exact: true,
+    }),
+  ).toHaveCount(1);
+  await page.goto('/cnap-awards/');
+  await expect(page.locator('#main a', { hasText: 'Contact CNAP Administrator.' })).toHaveCount(2);
+  for (const a of await page.locator('#main a', { hasText: 'Contact CNAP Administrator.' }).all())
+    await expect(a).toHaveAttribute('href', '/train-and-gain/#contact_form');
+  await expect(page.locator('.awards-jump')).toContainText('Earn and Learn');
+  await expect(page.locator('#main .native-carousel a[href*="directory-natps"]')).toHaveCount(0);
+});
+for (const width of [390, 1440])
+  test('round 2 play controls are circular at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ['/career-seekers/', '/purpose/']) {
+      await page.goto(path);
+      const play = page.locator('.native-video-trigger.elementor-button:has(.fa-play)').first();
+      await expect(play).toBeVisible();
+      const box = await play.boundingBox();
+      expect(box).toBeTruthy();
+      expect(Math.abs(box!.width - box!.height)).toBeLessThan(1);
+      expect(box!.width).toBeGreaterThanOrEqual(44);
+    }
+  });
+test('round 2 timeline images remain without download controls in either language', async ({
+  page,
+}) => {
+  for (const path of ['/certified-nurse-assistant-program/', '/es/programa-cna/']) {
+    await page.goto(path);
+    await expect(
+      page
+        .locator('#main a')
+        .filter({ hasText: /Download the CNA Upskilling Timeline|Descarga el cronograma/ }),
+    ).toHaveCount(0);
+    const image = page.locator('#main img[alt*="CUSP"]');
+    expect(await image.count()).toBeGreaterThan(0);
+    await expect(page.locator('#main a:has(img[alt*="CUSP"])')).toHaveCount(0);
+  }
+});
+
+test('round 2 nonlinked Spanish headings do not imitate links and career titles show link color', async ({
+  page,
+}) => {
+  await page.goto('/es/programa-cna/');
+  const heading = page
+    .getByRole('heading', { name: 'Iniciar tu Carrera', exact: true })
+    .locator('a');
+  await heading.hover();
+  expect(await heading.evaluate((e) => getComputedStyle(e).textDecorationLine)).toBe('none');
+  await page.goto('/es/caminos-profesionales-en-el-cuidado-a-largo-plazo/');
+  const link = page.locator('.e-loop-item h3 a').first();
+  await expect(link).toHaveCSS('color', 'rgb(0, 92, 206)');
+});
+test('round 2 Awards has no empty list box or doubled example parenthesis', async ({ page }) => {
+  await page.goto('/cnap-awards/');
+  expect(
+    await page
+      .locator('[data-award-card] ul')
+      .evaluateAll((es) => es.some((e) => !e.textContent?.trim())),
+  ).toBe(false);
+  await expect(page.locator('#main')).not.toContainText('((see example)');
+  const title = page.locator('.elementor-element-6baacc9 .award-title');
+  const lines = await title.evaluate(
+    (e) => e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight),
+  );
+  expect(lines).toBeLessThanOrEqual(2.1);
+});

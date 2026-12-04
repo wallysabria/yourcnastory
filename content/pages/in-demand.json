@@ -374,7 +374,7 @@
                                                           "type": "element",
                                                           "tag": "a",
                                                           "attrs": {
-                                                            "href": "https://yourcnastory.org/cna-training-providers/"
+                                                            "href": "/find-a-training-facility/"
                                                           },
                                                           "children": [
                                                             {
@@ -1360,7 +1360,7 @@
                                                                       "children": [
                                                                         {
                                                                           "type": "text",
-                                                                          "value": "I am looking for a CNA traning"
+                                                                          "value": "I am looking for CNA training."
                                                                         }
                                                                       ],
                                                                       "source": {
@@ -1453,7 +1453,7 @@
                                                                           "type": "element",
                                                                           "tag": "a",
                                                                           "attrs": {
-                                                                            "href": "https://yourcnastory.org/cna-training-providers/"
+                                                                            "href": "/find-a-training-facility/"
                                                                           },
                                                                           "children": [
                                                                             {
@@ -4008,11 +4008,7 @@
                                                         },
                                                         {
                                                           "type": "text",
-                                                          "value": " "
-                                                        },
-                                                        {
-                                                          "type": "text",
-                                                          "value": " "
+                                                          "value": "  "
                                                         }
                                                       ],
                                                       "source": {
@@ -4023,11 +4019,7 @@
                                                     },
                                                     {
                                                       "type": "text",
-                                                      "value": " "
-                                                    },
-                                                    {
-                                                      "type": "text",
-                                                      "value": " "
+                                                      "value": "  "
                                                     }
                                                   ],
                                                   "source": {
@@ -7864,18 +7856,18 @@
     "snapshotHash": "a54842407c9a9c4987f12dedce2c7e778641b9279c2f21a0fd92859e2559ee97",
     "authority": "rendered-live-copy; owner approved QA tracker 2026-12-01",
     "normalization": "DOM-decoded text; source text-node characters retained",
-    "textCharactersHash": "e919116607c771e0c5b242fecebf43e1eebd6cd3d9039727de30aa47f58d081e",
-    "visibleTextCharactersHash": "e919116607c771e0c5b242fecebf43e1eebd6cd3d9039727de30aa47f58d081e"
+    "textCharactersHash": "d2b80a8240cf58a1bfc989f0d0ed914d5a52bd15b350158083201818e6a08335",
+    "visibleTextCharactersHash": "d2b80a8240cf58a1bfc989f0d0ed914d5a52bd15b350158083201818e6a08335"
   },
   "inventory": {
-    "text": "Career Seekers Create Your Own Story as a Certified Nurse Assistant It's an exciting career opportunity with real job security, steady demand, and room to grow. As a CNA you'll have real job security, a steady income, and benefits in a role that is always in demand. Start Your New Career Find a Training Provider Where are you in your career journey? I am considering a new career in healthcare Learn About CNAs and Long-Term Care I am looking for a CNA traning Find a Training Provider Near You I am looking to earn a wage while I train Learn About the Earn and Learn Program Certified Nurse Assistant Create your own CNA story: Take the first step in a rewarding career in healthcare As a Certified Nurse Assistant (CNA), you provide compassionate care to seniors and people with disabilities in skilled nursing facilities across California. Becoming a CNA can be your first step in a rewarding career in healthcare . America's population is aging rapidly Long-term care facilities in the US currently serve over 8.3 million residents Learn More By 2030, the number of nursing home residents in the US is expected to double Learn More With the Certified Nurse Assistant Program (CNAP), candidates can Earn and Learn -- meaning you can start working immediately while you obtain your certification. Learn More About Long-Term Care Subscribe * indicates required First Name * Last Name * Zip Code * Email Address * SMS Phone Number Your CNA Story - By providing your phone number, you agree to receive promotional and marketing messages, notifications, and customer service communications from Your CNA Story. Message and data rates may apply. Consent is not a condition of purchase. Message frequency varies. Text HELP for help. Text STOP to cancel. See terms . Language Preference * English Español Tiếng Việt 简体中文 Select the language you prefer to be contacted in. SIGN UP TODAY Interested in learning more? Sign up here to receive information and guidance on how to create your own CNA story — via email and/or text message. What is long-term Care? CNAs work in different healthcare settings. Becoming a CNA gives you career flexibility and opportunities in various healthcare environments. Skilled Nursing Be part of a team providing 24/7 nursing care in licensed healthcare facilities Learn More Short Stay Rehab Help people in their therapy journey after recovering from a surgery, illness or accident. Learn More Memory Care Care for seniors with Alzheimer’s, dementia, and other types of memory problems. Learn More Certified Nurse Assistant The Certified Nurse Assistant (CNA) role is a vital part of senior living communities. CNAs provide hands-on compassionate care, ensuring the well-being of residents. CNAs are essential in healthcare and have opportunities for growth. Nursing Licensed Practical Nurses (LPNs) and Registered Nurses (RNs) provide professional medical care to residents with a personalized approach. Both require professional degrees. Administration Administrators in senior living communities are responsible for overseeing the daily operations of the facility and ensuring all state and federal regulations are met. Social Services Social services personnel work with healthcare professionals to advocate for patients, support new residents in adjusting, and provide counseling. Therapy Therapists and related staff members work one-on-one with residents to improve mobility and strength. Care Coordination Care coordination staff work with new residents and their families. Their duties include admissions and customer service. Activities Activities directors and staff add a little fun to residential life. They plan and lead fun events to keep residents engaged. Support Services It takes many hands to ensure life runs smoothly in a senior care community. Laundry, maintenance, housekeeping and dietary staff members all play vital roles. Across California, CNAs are in high demand CNAP has designed a comprehensive program tailored specifically to CNA career seekers like you. With CNAP you can create your CNA story with confidence, unlocking a world of opportunities, and paving your way to success in the healthcare industry. Becoming a CNA is easier than you think. Follow the Earn and Learn path or the traditional path to your new career. Career Seekers Quick Links What is Long-Term Care? Learn about the various environments where CNAs care for seniors Learn more Career Paths in Long-Term Care Explore the diverse career opportunities in the dynamic field of long-term care. Learn more Resources Find valuable resources and information for career seekers interested in a career as a CNA Learn more Hey there! Ask me anything! × 1",
+    "text": "Career Seekers Create Your Own Story as a Certified Nurse Assistant It's an exciting career opportunity with real job security, steady demand, and room to grow. As a CNA you'll have real job security, a steady income, and benefits in a role that is always in demand. Start Your New Career Find a Training Provider Where are you in your career journey? I am considering a new career in healthcare Learn About CNAs and Long-Term Care I am looking for CNA training. Find a Training Provider Near You I am looking to earn a wage while I train Learn About the Earn and Learn Program Certified Nurse Assistant Create your own CNA story: Take the first step in a rewarding career in healthcare As a Certified Nurse Assistant (CNA), you provide compassionate care to seniors and people with disabilities in skilled nursing facilities across California. Becoming a CNA can be your first step in a rewarding career in healthcare . America's population is aging rapidly Long-term care facilities in the US currently serve over 8.3 million residents Learn More By 2030, the number of nursing home residents in the US is expected to double Learn More With the Certified Nurse Assistant Program (CNAP), candidates can Earn and Learn -- meaning you can start working immediately while you obtain your certification. Learn More About Long-Term Care Subscribe * indicates required First Name * Last Name * Zip Code * Email Address * SMS Phone Number Your CNA Story - By providing your phone number, you agree to receive promotional and marketing messages, notifications, and customer service communications from Your CNA Story. Message and data rates may apply. Consent is not a condition of purchase. Message frequency varies. Text HELP for help. Text STOP to cancel. See terms . Language Preference * English Español Tiếng Việt 简体中文 Select the language you prefer to be contacted in. SIGN UP TODAY Interested in learning more? Sign up here to receive information and guidance on how to create your own CNA story — via email and/or text message. What is long-term Care? CNAs work in different healthcare settings. Becoming a CNA gives you career flexibility and opportunities in various healthcare environments. Skilled Nursing Be part of a team providing 24/7 nursing care in licensed healthcare facilities Learn More Short Stay Rehab Help people in their therapy journey after recovering from a surgery, illness or accident. Learn More Memory Care Care for seniors with Alzheimer’s, dementia, and other types of memory problems. Learn More Certified Nurse Assistant The Certified Nurse Assistant (CNA) role is a vital part of senior living communities. CNAs provide hands-on compassionate care, ensuring the well-being of residents. CNAs are essential in healthcare and have opportunities for growth. Nursing Licensed Practical Nurses (LPNs) and Registered Nurses (RNs) provide professional medical care to residents with a personalized approach. Both require professional degrees. Administration Administrators in senior living communities are responsible for overseeing the daily operations of the facility and ensuring all state and federal regulations are met. Social Services Social services personnel work with healthcare professionals to advocate for patients, support new residents in adjusting, and provide counseling. Therapy Therapists and related staff members work one-on-one with residents to improve mobility and strength. Care Coordination Care coordination staff work with new residents and their families. Their duties include admissions and customer service. Activities Activities directors and staff add a little fun to residential life. They plan and lead fun events to keep residents engaged. Support Services It takes many hands to ensure life runs smoothly in a senior care community. Laundry, maintenance, housekeeping and dietary staff members all play vital roles. Across California, CNAs are in high demand CNAP has designed a comprehensive program tailored specifically to CNA career seekers like you. With CNAP you can create your CNA story with confidence, unlocking a world of opportunities, and paving your way to success in the healthcare industry. Becoming a CNA is easier than you think. Follow the Earn and Learn path or the traditional path to your new career. Career Seekers Quick Links What is Long-Term Care? Learn about the various environments where CNAs care for seniors Learn more Career Paths in Long-Term Care Explore the diverse career opportunities in the dynamic field of long-term care. Learn more Resources Find valuable resources and information for career seekers interested in a career as a CNA Learn more Hey there! Ask me anything! × 1",
     "links": [
       {
         "href": "https://yourcnastory.org/certified-nurse-assistant-program/",
         "text": "Start Your New Career"
       },
       {
-        "href": "https://yourcnastory.org/cna-training-providers/",
+        "href": "/find-a-training-facility/",
         "text": "Find a Training Provider"
       },
       {
@@ -7887,7 +7879,7 @@
         "text": "  Learn About CNAs and Long-Term Care  "
       },
       {
-        "href": "https://yourcnastory.org/cna-training-providers/",
+        "href": "/find-a-training-facility/",
         "text": "  Find a Training Provider Near You  "
       },
       {
