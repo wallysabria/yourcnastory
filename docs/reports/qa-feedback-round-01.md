@@ -46,3 +46,9 @@ Row numbers refer to Excel worksheet rows, not sequential issue numbers.
 - Owner-specified Social Services Designee Certification replacement URL.
 - Live Mailchimp/final Employer form testing, separately pending integration setup.
 - Merge/publication approval after preview review. No WordPress, DNS, account settings or live tracking changes were made.
+
+## Publication approval and combined verification — 2026-12-03
+
+Owner approved lint, merge and publication after reviewing the workbook/publication reconciliation. Merged current main (including tracking PR #34 and MNTN mock coverage) into this QA branch without conflicts. Lint and production build passed; the complete combined suite passed **181/181** locally. Build/search includes 53 pages. Unrelated checklist edits, chatbot drafts and inventory reports remain outside this PR.
+
+The application retirement, contact page, four campaign pages and the implemented workbook corrections are approved for Vercel publication. The existing Social Services replacement URL and live final form testing remain pending. No GTM publication, live analytics activation, live form submission, WordPress edit or DNS change is included. Final public-alias checks follow the merge/deployment.
