@@ -706,5 +706,65 @@
       "logo": "/images/brand/cnap-logo-color.webp",
       "mainWidth": 390
     }
+  },
+  "/contact-us/": {
+    "desktop": {
+      "headerSpace": 0,
+      "logo": "/images/brand/cnap-logo-color.webp",
+      "mainWidth": 1440
+    },
+    "mobile": {
+      "headerSpace": 0,
+      "logo": "/images/brand/cnap-logo-color.webp",
+      "mainWidth": 390
+    }
+  },
+  "/in-demand/": {
+    "desktop": {
+      "headerSpace": 0,
+      "logo": "https://yourcnastory.org/wp-content/uploads/2023/01/cnap-white-reversed-logo-v2.webp",
+      "mainWidth": 1440
+    },
+    "mobile": {
+      "headerSpace": 95,
+      "logo": "https://yourcnastory.org/wp-content/uploads/2023/09/cnap-transparent-logo-v2.webp",
+      "mainWidth": 390
+    }
+  },
+  "/purpose/": {
+    "desktop": {
+      "headerSpace": 0,
+      "logo": "https://yourcnastory.org/wp-content/uploads/2023/01/cnap-white-reversed-logo-v2.webp",
+      "mainWidth": 1440
+    },
+    "mobile": {
+      "headerSpace": 95,
+      "logo": "https://yourcnastory.org/wp-content/uploads/2023/09/cnap-transparent-logo-v2.webp",
+      "mainWidth": 390
+    }
+  },
+  "/es/carreras-en-demanda/": {
+    "desktop": {
+      "headerSpace": 0,
+      "logo": "https://yourcnastory.org/wp-content/uploads/2023/01/cnap-white-reversed-logo-v2.webp",
+      "mainWidth": 1440
+    },
+    "mobile": {
+      "headerSpace": 95,
+      "logo": "https://yourcnastory.org/wp-content/uploads/2023/09/cnap-transparent-logo-v2.webp",
+      "mainWidth": 390
+    }
+  },
+  "/es/vocacion/": {
+    "desktop": {
+      "headerSpace": 0,
+      "logo": "https://yourcnastory.org/wp-content/uploads/2023/01/cnap-white-reversed-logo-v2.webp",
+      "mainWidth": 1440
+    },
+    "mobile": {
+      "headerSpace": 95,
+      "logo": "https://yourcnastory.org/wp-content/uploads/2023/09/cnap-transparent-logo-v2.webp",
+      "mainWidth": 390
+    }
   }
 }

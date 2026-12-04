@@ -1428,25 +1428,6 @@
     "anchors": []
   },
   {
-    "id": "/cnap-employer-signup/",
-    "path": "/cnap-employer-signup/",
-    "locale": "en",
-    "section": "employers",
-    "counterpart": "/es/inscripcion-de-empresarios-a-la-cnap/",
-    "template": "standard-content-or-legacy",
-    "metadata": {
-      "title": "CNAP Employer Signup - Certified Nurse Assistant Program (CNAP) Quality Care Health Foundation",
-      "description": "",
-      "canonical": "https://yourcnastory.org/cnap-employer-signup/",
-      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-      "ogTitle": "CNAP Employer Signup",
-      "ogDescription": "CNAP Application Join CNAP and Help Grow a Thriving CNA Workforce in California ﻿",
-      "ogImage": ""
-    },
-    "heading": null,
-    "anchors": []
-  },
-  {
     "id": "/career-paths-in-long-term-care/",
     "path": "/career-paths-in-long-term-care/",
     "locale": "en",
@@ -5166,5 +5147,100 @@
     },
     "heading": "Encuentra un centro de capacitación",
     "anchors": ["main", "content", "training-finder"]
+  },
+  {
+    "id": "/in-demand/",
+    "path": "/in-demand/",
+    "locale": "en",
+    "section": "career-seekers",
+    "counterpart": "/es/carreras-en-demanda/",
+    "template": "standard-content-or-legacy",
+    "heading": "",
+    "anchors": [],
+    "metadata": {
+      "title": "CNA Career Seekers - In Demand - Certified Nurse Assistant Program (CNAP) Quality Care Health Foundation",
+      "description": "Launch a career in healthcare as a Certified Nurse Assistant (CNA)",
+      "canonical": "",
+      "robots": "noindex, follow",
+      "ogTitle": "Write Your CNA Story - Consider a Career as a Certified Nurse Assistant (CNA)",
+      "ogDescription": "Becoming a Certified Nurse Assistant (CNA) can be your first step in a rewarding career in healthcare.",
+      "ogImage": "https://yourcnastory.org/wp-content/uploads/2023/09/qchf-header-insert-8.jpg"
+    }
+  },
+  {
+    "id": "/purpose/",
+    "path": "/purpose/",
+    "locale": "en",
+    "section": "career-seekers",
+    "counterpart": "/es/vocacion/",
+    "template": "standard-content-or-legacy",
+    "heading": "",
+    "anchors": [],
+    "metadata": {
+      "title": "Identity and Pride - Certified Nurse Assistant Program (CNAP) Quality Care Health Foundation",
+      "description": "Write Your CNA Story - Becoming a Certified Nurse Assistant (CNA) could be your first step in a rewarding career in healthcare.",
+      "canonical": "https://yourcnastory.org/purpose/",
+      "robots": "noindex, follow",
+      "ogTitle": "Write Your CNA Story - Consider a Career as a Certified Nurse Assistant (CNA)",
+      "ogDescription": "Becoming a Certified Nurse Assistant (CNA) can be your first step in a rewarding career in healthcare.",
+      "ogImage": "https://yourcnastory.org/wp-content/uploads/2023/09/qchf-header-insert-8.jpg"
+    }
+  },
+  {
+    "id": "/in-demand/",
+    "path": "/es/carreras-en-demanda/",
+    "locale": "es",
+    "section": "career-seekers",
+    "counterpart": "/in-demand/",
+    "template": "standard-content-or-legacy",
+    "heading": "",
+    "anchors": [],
+    "metadata": {
+      "title": "Carreras en Demanda - Programa de Asistente de Enfermería Certificado (CNA) - Quality Care Health Foundation",
+      "description": "Gana un salario mientras te capacitas para convertirte en Asistente de Enfermería Certificado (CNA). La capacitación incluye práctica presencial y clases teóricas en un centro participante en tu área.",
+      "canonical": "",
+      "robots": "noindex, follow",
+      "ogTitle": "Programas Earn and Learn en el Norte de California - Programa de Asistente de Enfermería Certificado (CNA) - Quality Care Health Foundation",
+      "ogDescription": "Gana un salario mientras te capacitas para convertirte en Asistente de Enfermería Certificado (CNA). La capacitación incluye práctica presencial y clases teóricas en un centro participante en tu área.",
+      "ogImage": "https://yourcnastory.org/wp-content/uploads/2023/09/qchf-header-insert-8.jpg"
+    }
+  },
+  {
+    "id": "/purpose/",
+    "path": "/es/vocacion/",
+    "locale": "es",
+    "section": "career-seekers",
+    "counterpart": "/purpose/",
+    "template": "standard-content-or-legacy",
+    "heading": "",
+    "anchors": [],
+    "metadata": {
+      "title": "La compasión como habilidad - Programa de Auxiliares de Enfermería Certificados (CNAP) - Fundación Quality Care Health",
+      "description": "Siempre has valorado las relaciones personales. Ahora puedes construir tu carrera profesional basada en dichas relaciones trabajando como Asistente de Enfermería Certificado al cuidado de adultos mayores.",
+      "canonical": "https://yourcnastory.org/es/vocacion/",
+      "robots": "noindex, follow",
+      "ogTitle": "Programas Earn and Learn en el Norte de California - Programa de Asistente de Enfermería Certificado (CNA) - Quality Care Health Foundation",
+      "ogDescription": "Gana un salario mientras te capacitas para convertirte en Asistente de Enfermería Certificado (CNA). La capacitación incluye práctica presencial y clases teóricas en un centro participante en tu área.",
+      "ogImage": "https://yourcnastory.org/wp-content/uploads/2023/09/qchf-header-insert-8.jpg"
+    }
+  },
+  {
+    "id": "/contact-us/",
+    "path": "/contact-us/",
+    "locale": "en",
+    "section": "employers",
+    "counterpart": null,
+    "template": "standard-content-or-legacy",
+    "metadata": {
+      "title": "Contact Us - Your CNA Story",
+      "description": "Contact the CNAP team.",
+      "canonical": "https://yourcnastory.org/contact-us/",
+      "robots": "index, follow",
+      "ogTitle": "Contact Us",
+      "ogDescription": "Contact the CNAP team.",
+      "ogImage": ""
+    },
+    "heading": "Contact Us",
+    "anchors": ["main"]
   }
 ]

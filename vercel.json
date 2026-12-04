@@ -5,6 +5,16 @@
   "buildCommand": "npm run build",
   "redirects": [
     {
+      "source": "/cnap-employer-signup",
+      "destination": "/train-and-gain/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cnap-employer-signup/",
+      "destination": "/train-and-gain/",
+      "statusCode": 301
+    },
+    {
       "source": "/zh/earn-and-learn-san-diego",
       "destination": "/earn-and-learn/",
       "statusCode": 301
@@ -355,11 +365,6 @@
       "statusCode": 301
     },
     {
-      "source": "/cnap-employer-signup",
-      "destination": "/cnap-employer-signup/",
-      "statusCode": 301
-    },
-    {
       "source": "/career-paths-in-long-term-care",
       "destination": "/career-paths-in-long-term-care/",
       "statusCode": 301
@@ -476,22 +481,22 @@
     },
     {
       "source": "/vi/cnap-employer-signup/",
-      "destination": "/cnap-employer-signup/",
+      "destination": "/train-and-gain/",
       "statusCode": 301
     },
     {
       "source": "/vi/cnap-employer-signup",
-      "destination": "/cnap-employer-signup/",
+      "destination": "/train-and-gain/",
       "statusCode": 301
     },
     {
       "source": "/zh/cnap-employer-signup/",
-      "destination": "/cnap-employer-signup/",
+      "destination": "/train-and-gain/",
       "statusCode": 301
     },
     {
       "source": "/zh/cnap-employer-signup",
-      "destination": "/cnap-employer-signup/",
+      "destination": "/train-and-gain/",
       "statusCode": 301
     },
     {

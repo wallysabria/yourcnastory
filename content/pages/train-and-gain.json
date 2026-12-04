@@ -389,8 +389,7 @@
                                                           "type": "element",
                                                           "tag": "a",
                                                           "attrs": {
-                                                            "href": "#contact_form",
-                                                            "target": "_blank"
+                                                            "href": "#contact_form"
                                                           },
                                                           "children": [
                                                             {

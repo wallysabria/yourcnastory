@@ -48,10 +48,6 @@ export interface GlobalContent {
 export function globalContent(locale: Locale): GlobalContent {
   const content = globalSettingsSchema.parse(locale === 'es' ? es : en);
   const employer = globalSettingsSchema.parse(en).nav.find((group) => group.employer)!;
-  if (locale === 'es')
-    content.nav = content.nav.map((group) =>
-      group.employer ? { ...group, href: employer.href, columns: employer.columns } : group,
-    );
   content.mobile = content.mobile.map((item) =>
     item.employer
       ? {

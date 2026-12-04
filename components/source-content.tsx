@@ -7,7 +7,6 @@ import { youtubeVideoId } from '@/lib/youtube';
 import { EmployerTabs } from './employer-tabs';
 import { ExternalFrame } from './external-frame';
 import { externalLinkAttributes, secureNewTabRel } from '@/lib/external-links';
-import { InlineVideo } from './inline-video';
 import videoPosters from '@/content/integrations/external-video-posters.json';
 import { isLegacyChat } from '@/lib/legacy-ui';
 import { createElement, type ReactNode } from 'react';
@@ -41,6 +40,7 @@ export type PageLayout = {
 };
 type Context = {
   trainingProviderPage?: boolean;
+  inFaqAnswer?: boolean;
   locale: Locale;
   layout: PageLayout;
   widgetSettings?: Record<string, unknown>;
@@ -106,6 +106,26 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
   if (node.tag === 'iframe') {
     try {
       const url = new URL(node.attrs.src);
+      if (url.hostname === 'player.vimeo.com' && url.protocol === 'https:')
+        return (
+          <VideoTrigger
+            key={key}
+            locale={ctx.locale}
+            url={url.href}
+            className="native-video-poster"
+          >
+            <Image
+              src="/images/content/employer-resources-vimeo.jpg"
+              alt=""
+              width={640}
+              height={360}
+              sizes="(max-width: 767px) 100vw, 640px"
+            />
+            <span className="native-video-play" aria-hidden="true">
+              ▶
+            </span>
+          </VideoTrigger>
+        );
       if (
         url.protocol === 'https:' &&
         ['forms.office.com', 'player.vimeo.com'].includes(url.hostname)
@@ -286,7 +306,12 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
               title: texts(title),
               titleId: title.attrs.id,
               panelId: panel.attrs.id,
-              body: panel.children.map((c, i) => renderSourceNode(c, panelKey + '.' + i, context)),
+              body: panel.children.map((c, i) =>
+                renderSourceNode(c, panelKey + '.' + i, {
+                  ...context,
+                  inFaqAnswer: ctx.layout.template === 'faq-accordion',
+                }),
+              ),
             },
           ];
         })}
@@ -294,21 +319,56 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
     );
   }
   if (has(node, 'elementor-background-video-container')) return null;
-  if (tag === 'img' && raw['data-uuid'])
+  if (
+    tag === 'img' &&
+    ctx.layout.bodyClasses.includes('page-id-101518') &&
+    (node.attrs.src || '').includes('director-of-nursing-')
+  )
     return (
-      <InlineVideo
+      <VideoTrigger
         key={key}
         locale={ctx.locale}
-        src={'https://play.vidyard.com/' + encodeURIComponent(raw['data-uuid']) + '.html'}
-        poster={localAsset(
-          node.attrs.src || 'https://play.vidyard.com/' + raw['data-uuid'] + '.jpg',
-        )}
-      />
+        url="https://www.youtube.com/embed/FzwwEP8ancI?rel=0"
+        className="native-video-poster"
+      >
+        <Image
+          src="/images/content/train-and-gain-matt-youtube.jpg"
+          alt=""
+          width={1280}
+          height={720}
+          sizes="(max-width: 767px) 100vw, 480px"
+        />
+        <span className="native-video-play" aria-hidden="true">
+          ▶
+        </span>
+      </VideoTrigger>
+    );
+  if (tag === 'img' && raw['data-uuid'])
+    return (
+      <VideoTrigger
+        key={key}
+        locale={ctx.locale}
+        url={'https://play.vidyard.com/' + encodeURIComponent(raw['data-uuid']) + '.html'}
+        className="native-video-poster"
+      >
+        <Image
+          src={localAsset(
+            node.attrs.src || 'https://play.vidyard.com/' + raw['data-uuid'] + '.jpg',
+          )}
+          alt=""
+          width={640}
+          height={360}
+          sizes="(max-width: 767px) 100vw, 640px"
+        />
+        <span className="native-video-play" aria-hidden="true">
+          ▶
+        </span>
+      </VideoTrigger>
     );
   if (has(node, 'elementor-video') && widgetSettings?.video_type === 'youtube') {
     const id = youtubeVideoId(String(widgetSettings.youtube_url));
     const poster = videoPosters.find((item) => item.videoId === id);
-    if (poster?.mode === 'lightbox')
+    if (poster)
       return (
         <VideoTrigger
           key={key}
@@ -327,15 +387,6 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
             ▶
           </span>
         </VideoTrigger>
-      );
-    if (poster)
-      return (
-        <InlineVideo
-          key={key}
-          locale={ctx.locale}
-          src={'https://www.youtube.com/embed/' + id}
-          poster={poster.path}
-        />
       );
     return null;
   }
@@ -374,7 +425,10 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
           )}
         >
           {panel.children.map((n, i) =>
-            renderSourceNode(n, key + '.' + node.children.indexOf(panel) + '.' + i, context),
+            renderSourceNode(n, key + '.' + node.children.indexOf(panel) + '.' + i, {
+              ...context,
+              inFaqAnswer: true,
+            }),
           )}
         </AccordionItem>
       );
@@ -546,6 +600,10 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
       delete props.role;
     } else {
       props.href = href;
+      if (ctx.inFaqAnswer) {
+        props.target = '_blank';
+        props.rel = secureNewTabRel(props.rel as string | undefined);
+      }
       Object.assign(props, externalLinkAttributes(href, props.rel as string | undefined));
       if (props.target === '_blank') props.rel = secureNewTabRel(props.rel as string | undefined);
       if (

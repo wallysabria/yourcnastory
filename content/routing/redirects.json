@@ -1,5 +1,17 @@
 [
   {
+    "from": "/cnap-employer-signup",
+    "to": "/train-and-gain/",
+    "status": 301,
+    "policy": "owner-approved-application-retirement"
+  },
+  {
+    "from": "/cnap-employer-signup/",
+    "to": "/train-and-gain/",
+    "status": 301,
+    "policy": "owner-approved-application-retirement"
+  },
+  {
     "from": "/zh/earn-and-learn-san-diego",
     "to": "/earn-and-learn/",
     "status": 301,
@@ -420,12 +432,6 @@
     "policy": "trailing-slash"
   },
   {
-    "from": "/cnap-employer-signup",
-    "to": "/cnap-employer-signup/",
-    "status": 301,
-    "policy": "trailing-slash"
-  },
-  {
     "from": "/career-paths-in-long-term-care",
     "to": "/career-paths-in-long-term-care/",
     "status": 301,
@@ -565,25 +571,25 @@
   },
   {
     "from": "/vi/cnap-employer-signup/",
-    "to": "/cnap-employer-signup/",
+    "to": "/train-and-gain/",
     "status": 301,
     "policy": "retired-language"
   },
   {
     "from": "/vi/cnap-employer-signup",
-    "to": "/cnap-employer-signup/",
+    "to": "/train-and-gain/",
     "status": 301,
     "policy": "retired-language"
   },
   {
     "from": "/zh/cnap-employer-signup/",
-    "to": "/cnap-employer-signup/",
+    "to": "/train-and-gain/",
     "status": 301,
     "policy": "retired-language"
   },
   {
     "from": "/zh/cnap-employer-signup",
-    "to": "/cnap-employer-signup/",
+    "to": "/train-and-gain/",
     "status": 301,
     "policy": "retired-language"
   },

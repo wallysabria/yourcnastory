@@ -150,6 +150,7 @@ test('language sitemap/index and llms links exclude Employers, retired languages
             '/employers/',
             '/train-and-gain/',
             '/advocate/',
+            '/contact-us/',
           ].some((p) => $(e).find('loc').text().endsWith(p))
           ? 3
           : 2,

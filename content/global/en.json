@@ -88,8 +88,8 @@
           "title": "CONTACT",
           "items": [
             {
-              "label": "CNAP AWARD APPLICATION",
-              "href": "/cnap-employer-signup/",
+              "label": "Contact Us",
+              "href": "/contact-us/",
               "employer": true
             }
           ]
@@ -226,12 +226,6 @@
               "href": "/community-resources/#practice-exam",
               "employer": false,
               "nested": true
-            },
-            {
-              "label": "CNA Flyer",
-              "href": "/community-resources/#cnap-flyer",
-              "employer": false,
-              "nested": true
             }
           ]
         }
@@ -294,8 +288,8 @@
           "employer": true,
           "children": [
             {
-              "label": "CNAP Employer Signup",
-              "href": "/cnap-employer-signup/",
+              "label": "Contact Us",
+              "href": "/contact-us/",
               "employer": true,
               "children": []
             }
@@ -455,8 +449,8 @@
             "employer": true
           },
           {
-            "label": "Award Application",
-            "href": "/cnap-employer-signup/",
+            "label": "Contact Us",
+            "href": "/contact-us/",
             "employer": true
           }
         ]
@@ -485,7 +479,7 @@
       },
       {
         "title": "Contact Us",
-        "href": "/career-seekers/",
+        "href": "/contact-us/",
         "employer": false,
         "items": [
           {

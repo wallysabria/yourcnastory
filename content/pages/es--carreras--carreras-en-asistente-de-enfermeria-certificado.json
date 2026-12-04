@@ -789,11 +789,7 @@
                                                                                       "children": [
                                                                                         {
                                                                                           "type": "text",
-                                                                                          "value": "Programas de Capacitación de CNA en Residencias "
-                                                                                        },
-                                                                                        {
-                                                                                          "type": "text",
-                                                                                          "value": " "
+                                                                                          "value": "Programas de Capacitación de CNA en Residencias  "
                                                                                         }
                                                                                       ],
                                                                                       "source": {
@@ -816,11 +812,7 @@
                                                                                       "children": [
                                                                                         {
                                                                                           "type": "text",
-                                                                                          "value": "Programas Comunitarios de Capacitación de CNA "
-                                                                                        },
-                                                                                        {
-                                                                                          "type": "text",
-                                                                                          "value": " "
+                                                                                          "value": "Programas Comunitarios de Capacitación de CNA  "
                                                                                         }
                                                                                       ],
                                                                                       "source": {
@@ -843,11 +835,7 @@
                                                                                       "children": [
                                                                                         {
                                                                                           "type": "text",
-                                                                                          "value": "Proveedores de Programas de Capacitación de CNA en Línea "
-                                                                                        },
-                                                                                        {
-                                                                                          "type": "text",
-                                                                                          "value": " "
+                                                                                          "value": "Proveedores de Programas de Capacitación de CNA en Línea  "
                                                                                         }
                                                                                       ],
                                                                                       "source": {
@@ -1207,66 +1195,24 @@
                                                                                                                   "value": " "
                                                                                                                 },
                                                                                                                 {
-                                                                                                                  "type": "element",
-                                                                                                                  "tag": "a",
-                                                                                                                  "attrs": {
-                                                                                                                    "href": "https://yourcnastory.org/es/certificaciones-cna/#cna-ii-certified-preceptor"
-                                                                                                                  },
-                                                                                                                  "children": [
-                                                                                                                    {
-                                                                                                                      "type": "text",
-                                                                                                                      "value": "CNA II (Certified Perceptor)\n "
-                                                                                                                    }
-                                                                                                                  ],
-                                                                                                                  "source": {
-                                                                                                                    "elementorId": "",
-                                                                                                                    "widget": "",
-                                                                                                                    "classes": ""
-                                                                                                                  }
+                                                                                                                  "type": "text",
+                                                                                                                  "value": "CNA II (Certified Perceptor)\n "
                                                                                                                 },
                                                                                                                 {
                                                                                                                   "type": "text",
                                                                                                                   "value": " "
                                                                                                                 },
                                                                                                                 {
-                                                                                                                  "type": "element",
-                                                                                                                  "tag": "a",
-                                                                                                                  "attrs": {
-                                                                                                                    "href": "https://yourcnastory.org/es/certificaciones-cna/#cna-iii-restorative-nurse-assistant"
-                                                                                                                  },
-                                                                                                                  "children": [
-                                                                                                                    {
-                                                                                                                      "type": "text",
-                                                                                                                      "value": "CNA III (Restorative Nurse Assistant)\n "
-                                                                                                                    }
-                                                                                                                  ],
-                                                                                                                  "source": {
-                                                                                                                    "elementorId": "",
-                                                                                                                    "widget": "",
-                                                                                                                    "classes": ""
-                                                                                                                  }
+                                                                                                                  "type": "text",
+                                                                                                                  "value": "CNA III (Restorative Nurse Assistant)\n "
                                                                                                                 },
                                                                                                                 {
                                                                                                                   "type": "text",
                                                                                                                   "value": " "
                                                                                                                 },
                                                                                                                 {
-                                                                                                                  "type": "element",
-                                                                                                                  "tag": "a",
-                                                                                                                  "attrs": {
-                                                                                                                    "href": "https://yourcnastory.org/es/certificaciones-cna/#cna-iv-dementia-behavioral-health-specialty"
-                                                                                                                  },
-                                                                                                                  "children": [
-                                                                                                                    {
-                                                                                                                      "type": "text",
-                                                                                                                      "value": "CNA IV (Behavioral Health, Dementia Care)\n "
-                                                                                                                    }
-                                                                                                                  ],
-                                                                                                                  "source": {
-                                                                                                                    "elementorId": "",
-                                                                                                                    "widget": "",
-                                                                                                                    "classes": ""
-                                                                                                                  }
+                                                                                                                  "type": "text",
+                                                                                                                  "value": "CNA IV (Behavioral Health, Dementia Care)\n "
                                                                                                                 }
                                                                                                               ],
                                                                                                               "source": {
@@ -3322,7 +3268,8 @@
     "snapshotHash": "f7d121e1f9e82a618458ac915c4ba336298414396d64c0fa16d22aecfa605546",
     "authority": "rendered-live-copy; owner approved 2026-11-07",
     "normalization": "DOM-decoded text; source text-node characters retained",
-    "textCharactersHash": "5f14b3cbcff976ab4fd8b65a5216e010180327cf2ef66c6dda0a805f9f13b99d"
+    "textCharactersHash": "5f14b3cbcff976ab4fd8b65a5216e010180327cf2ef66c6dda0a805f9f13b99d",
+    "visibleTextCharactersHash": "5f14b3cbcff976ab4fd8b65a5216e010180327cf2ef66c6dda0a805f9f13b99d"
   },
   "inventory": {
     "text": "Una Gratificante Carrera En Asistente de enfermería certificado La función de asistente de enfermería certificado (CNA) es una parte vital de las comunidades de personas mayores. Los CNA brindan atención práctica y compasiva, garantizando el bienestar de los residentes. Los CNA son esenciales en la atención médica y tienen oportunidades de crecimiento. Asistente de enfermería certificado Los Asistentes de Enfermería Certificados (CNA) brindan o asisten en la atención básica de los pacientes dirigida a la seguridad, comodidad, higiene personal y protección de personas mayores, discapacitadas o lesionadas. Bajo la dirección del personal de enfermería con licencia en el lugar, el papel de un CNA es extremadamente esencial en el cuidado a largo plazo. Se necesitan individuos compasivos con un profundo deseo de cuidar a los demás para ocupar estos puestos. EDUCACIÓN Y EXPERIENCIA Un candidato debe tener 16 años cumplidos, pasar un examen físico (de salud) y una verificación de antecedentes, y completar al menos 60 horas de teoría en el aula y 100 horas clínicas aprobadas por el Departamento de Salud Pública de California. Finalmente, el candidato debe aprobar el Examen de Evaluación de Competencia que evalúa los conocimientos y habilidades del candidato relacionadas con los servicios básicos de atención al residente. Programas de Capacitación de CNA en Residencias Programas Comunitarios de Capacitación de CNA Proveedores de Programas de Capacitación de CNA en Línea Después de convertirte en Asistente de Enfermería Certificado (CNA), debes completar 48 horas de educación continua cada 2 años. Salario Promedio Los auxiliares de enfermería (CNA) tienen un salario medio anual que oscila entre 14 350 y 14 425 dólares en el estado, dependiendo de la ubicación geográfica, la experiencia, la formación y las certificaciones. Certificaciones CUSP CNA II (Certified Perceptor) CNA III (Restorative Nurse Assistant) CNA IV (Behavioral Health, Dementia Care) Educación Continua Cursos aprobados por el Departamento de Salud Pública de California (CDPH), Unidad de Revisión de Programas de Capacitación (TPRU): Online Continuing Education Providers Continuing Education Units Providers (CEU) Caminos Profesionales Restorative Aide Licensed Vocational Nurse (LVN) Social Services Activities Professional Explora las diversas oportunidades profesionales en el cuidado a largo plazo Descubre tu camino hacia la realización personal y profesional en este gratificante sector. Asistente de Enfermería Certificado Enfermería Administración Servicios Sociales Rehabilitación Coordinación de Cuidados Actividades Servicios de Atención",
@@ -3346,18 +3293,6 @@
       {
         "href": "https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/Online-CNA-Training-Providers.aspx",
         "text": "Proveedores de Programas de Capacitación de CNA en Línea  "
-      },
-      {
-        "href": "https://yourcnastory.org/es/certificaciones-cna/#cna-ii-certified-preceptor",
-        "text": "CNA II (Certified Perceptor)\n "
-      },
-      {
-        "href": "https://yourcnastory.org/es/certificaciones-cna/#cna-iii-restorative-nurse-assistant",
-        "text": "CNA III (Restorative Nurse Assistant)\n "
-      },
-      {
-        "href": "https://yourcnastory.org/es/certificaciones-cna/#cna-iv-dementia-behavioral-health-specialty",
-        "text": "CNA IV (Behavioral Health, Dementia Care)\n "
       },
       {
         "href": "https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/Online-Continuing-Education-Providers.aspx",

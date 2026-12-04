@@ -14,6 +14,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const path of ['/', '/es/']) {
+  const careerIndex = path === '/es/' ? 0 : 1;
   test('App Router icon head and dimensions ' + path, async ({ request }) => {
     const r = await request.get(path);
     const $ = load(await r.text());
@@ -57,35 +58,37 @@ for (const path of ['/', '/es/']) {
     await page.locator('.privacy-banner .privacy-action').nth(1).click();
     await page
       .locator('.nav-label')
-      .nth(1)
+      .nth(careerIndex)
       .evaluate((e) =>
         document.fonts.load('600 16px ' + getComputedStyle(e).fontFamily).catch(() => []),
       );
     await page.clock.install({ time: new Date('2026-11-08T12:00:00Z') });
     await page.clock.pauseAt(new Date('2026-11-08T12:00:01Z'));
-    const career = page.locator('.nav-label').nth(1),
+    const career = page.locator('.nav-label').nth(careerIndex),
       employer = page.locator('.nav-label').nth(0);
     await career.hover();
-    await expect(page.locator('#mega-1')).toBeHidden();
+    await expect(page.locator(`#mega-${careerIndex}`)).toBeHidden();
     await page.clock.fastForward(megaMenuTiming.openDelayMs - 1);
-    await expect(page.locator('#mega-1')).toBeHidden();
+    await expect(page.locator(`#mega-${careerIndex}`)).toBeHidden();
     await page.clock.fastForward(1);
-    await expect(page.locator('#mega-1')).toBeVisible();
+    await expect(page.locator(`#mega-${careerIndex}`)).toBeVisible();
     const label = await career.boundingBox(),
-      panel = await page.locator('#mega-1').boundingBox();
+      panel = await page.locator(`#mega-${careerIndex}`).boundingBox();
     expect(label).not.toBeNull();
     expect(panel).not.toBeNull();
     await page.mouse.move(label!.x + label!.width / 2, label!.y + label!.height - 1);
     await page.mouse.move(label!.x + label!.width / 2, (label!.y + label!.height + panel!.y) / 2);
     await page.clock.fastForward(megaMenuTiming.closeDelayMs + 1);
-    await expect(page.locator('#mega-1')).toBeVisible();
+    await expect(page.locator(`#mega-${careerIndex}`)).toBeVisible();
     await page.mouse.move(panel!.x + panel!.width / 2, panel!.y + 25, { steps: 8 });
-    await expect(page.locator('#mega-1')).toBeVisible();
-    await employer.hover();
-    await expect(page.locator('#mega-0')).toBeVisible();
-    await expect(page.locator('#mega-1')).toBeHidden();
-    await expect(page.locator('#mega-0 a[href="/employers/"]')).toHaveCount(1);
-    await expect(page.locator('#mega-0 a[href="/faqs/"]')).toHaveCount(1);
+    await expect(page.locator(`#mega-${careerIndex}`)).toBeVisible();
+    if (careerIndex === 1) {
+      await employer.hover();
+      await expect(page.locator('#mega-0')).toBeVisible();
+      await expect(page.locator(`#mega-${careerIndex}`)).toBeHidden();
+      await expect(page.locator('#mega-0 a[href="/employers/"]')).toHaveCount(1);
+      await expect(page.locator('#mega-0 a[href="/faqs/"]')).toHaveCount(1);
+    }
     await page.mouse.move(1, 600);
     await page.clock.fastForward(megaMenuTiming.closeDelayMs - 1);
     await expect(page.locator('#mega-0')).toBeVisible();
@@ -99,16 +102,16 @@ for (const path of ['/', '/es/']) {
   test('keyboard disclosure focus exit and header axe ' + path, async ({ page }) => {
     await page.goto(path, { waitUntil: 'domcontentloaded' });
     await page.locator('.privacy-banner .privacy-action').nth(1).click();
-    const trigger = page.locator('.nav-label').nth(1);
+    const trigger = page.locator('.nav-label').nth(careerIndex);
     await trigger.focus();
     await trigger.press('Space');
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    await expect(trigger).toHaveAttribute('aria-controls', 'mega-1');
+    await expect(trigger).toHaveAttribute('aria-controls', `mega-${careerIndex}`);
     // WebKit native Tab follows platform link-focus preferences; ArrowDown explicitly enters the panel.
     if (page.context().browser()?.browserType().name() === 'webkit')
       await trigger.press('ArrowDown');
     else await page.keyboard.press('Tab');
-    await expect(page.locator('#mega-1 a[href]').first()).toBeFocused();
+    await expect(page.locator(`#mega-${careerIndex} a[href]`).first()).toBeFocused();
     const axe = await new AxeBuilder({ page })
       .include('header')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
@@ -116,13 +119,13 @@ for (const path of ['/', '/es/']) {
     expect(axe.violations).toEqual([]);
     await page.keyboard.press('Escape');
     await expect(trigger).toBeFocused();
-    await expect(page.locator('#mega-1')).toBeHidden();
+    await expect(page.locator(`#mega-${careerIndex}`)).toBeHidden();
     await trigger.press('Enter');
-    await expect(page.locator('#mega-1')).toBeVisible();
-    const last = page.locator('#mega-1 a[href]').last();
+    await expect(page.locator(`#mega-${careerIndex}`)).toBeVisible();
+    const last = page.locator(`#mega-${careerIndex} a[href]`).last();
     await last.focus();
     await page.keyboard.press('Tab');
-    await expect(page.locator('#mega-1')).toBeHidden();
+    await expect(page.locator(`#mega-${careerIndex}`)).toBeHidden();
     await page.locator('.nav-label').first().focus();
     await page.locator('.nav-label').first().press('Enter');
     expect(
@@ -160,12 +163,12 @@ for (const path of ['/', '/es/']) {
           waitUntil: 'domcontentloaded',
         });
         await page.locator('.privacy-banner .privacy-action').nth(1).tap();
-        const trigger = page.locator('.nav-label').nth(1);
+        const trigger = page.locator('.nav-label').nth(careerIndex);
         await trigger.tap();
-        await expect(page.locator('#mega-1')).toBeVisible();
+        await expect(page.locator(`#mega-${careerIndex}`)).toBeVisible();
         expect(new URL(page.url()).pathname).toBe(path);
         await page.touchscreen.tap(10, 900);
-        await expect(page.locator('#mega-1')).toBeHidden();
+        await expect(page.locator(`#mega-${careerIndex}`)).toBeHidden();
         await trigger.tap();
         await trigger.tap();
         await expect(page).toHaveURL(

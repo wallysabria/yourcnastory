@@ -29,13 +29,12 @@ test('validated route map preserves reciprocal pairs and excludes gated content'
 test('both global settings validate and Spanish copy stays source-driven', () => {
   for (const lang of ['en', 'es'] as const) {
     const content = globalContent(lang);
-    expect(content.nav).toHaveLength(2);
-    expect(content.mobile).toHaveLength(2);
+    expect(content.nav).toHaveLength(lang === 'es' ? 1 : 2);
+    expect(content.mobile).toHaveLength(lang === 'es' ? 1 : 2);
     expect(content.footer.columns).toHaveLength(3);
   }
-  expect(globalContent('es').nav[0].label).toBe('Empleadores');
-  expect(globalContent('es').nav[0].href).toBe('/employers/');
-  expect(globalContent('es').nav[0].columns).toEqual(globalContent('en').nav[0].columns);
+  expect(globalContent('es').nav.some((group) => group.employer)).toBe(false);
+  expect(globalContent('es').nav[0].href).toBe('/es/aspirantes/');
   expect(pageSchema.safeParse({ routeId: '/', locale: 'vi', blocks: [] }).success).toBe(false);
 });
 test('employer links are inert with the gate off and active with it on', () => {

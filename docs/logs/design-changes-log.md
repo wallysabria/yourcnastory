@@ -191,3 +191,8 @@ Owner requested automatic continuous looping and left/right arrows on all carous
 ## QCHF logo refresh — approved 2026-11-23
 
 Owner supplied 2026QCHF_New_Logo_White.png and requested replacing the QCHF logo wherever used. The shared footer is the only active logo placement and covers EN/ES plus English Employers. Use a lossless transparent WebP at 720×196, displayed at 240px wide with responsive containment and correct aspect ratio. Existing logo alternative text and foundation destination remain. Keep archived source assets/uploads intact. Benefit: current branding with sharper, legible footer sizing and smaller transfer size.
+
+
+## D-034 — QA feedback workbook round 1 (approved, 2026-12-01)
+
+Owner approved implementation of the remaining internal QA tracker, with clarification decisions in decisions-needed.md. Benefit: clearer navigation, consistent video activation, fewer empty information cells, and more accurate resources. Apply balanced Employer benefits (three then four at desktop), visibly linked career headings, consistent round play controls, all videos click-to-load in full-screen lightboxes, updated CUSP timeline, Spanish toolkit cover, and a simple English Contact Us page. Preserve mobile responsiveness and the published carousel behavior. Source-style contrast/color-only-link exceptions under D-004 remain reported, not silently recolored.

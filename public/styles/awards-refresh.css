@@ -116,7 +116,7 @@
   line-height: 1.4 !important;
   letter-spacing: normal !important;
   text-align: left !important;
-  text-transform: none !important;
+  text-transform: uppercase !important;
 }
 .awards-refresh #main [data-award-card] :is(p, li, .award-definitions) {
   color: var(--award-muted) !important;

@@ -234,6 +234,6 @@ This css from Shahin Date: 09/12/2024 */
 .page-content .the7-e-tab-text-content p a,.page-content .the7-e-tab-text-content p span[aria-disabled="true"],.page-content .the7-e-tab-text-content p button.native-video-trigger,.page-content .the7-e-tab-text-content li a,.page-content .the7-e-tab-text-content li span[aria-disabled="true"],.page-content .the7-e-tab-text-content li button.native-video-trigger {
  color: #18D6EC; 
 }
-.page-content .page-id-102049 header .current-language-menu-item {
+.page-content.page-id-102049 header .current-language-menu-item {
  display: none;
 } 
