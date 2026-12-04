@@ -179,4 +179,91 @@ export function applyQaFeedback($, main, path) {
         'href',
         'https://drive.google.com/file/d/1P6Srr1oBXeeAM034cER6kEKhmNdc7l7Z/view?usp=drive_link',
       );
+  // Round 2: explicit internal-team corrections approved by the owner, 2026-12-04.
+  const replaceText = (root, pairs) => {
+    const visit = (n) => {
+      if (n.type === 'text') for (const [from, to] of pairs) n.data = n.data.replaceAll(from, to);
+      else for (const child of n.children || []) visit(child);
+    };
+    root.each((_, node) => visit(node));
+  };
+  if (path === '/frequently-asked-questions/')
+    replaceText(main, [['Earn & Learn', 'Earn and Learn']]);
+  if (path === '/in-demand/')
+    replaceText(main, [['I am looking for a CNA traning', 'I am looking for CNA training.']]);
+  if (['/in-demand/', '/purpose/', '/es/carreras-en-demanda/', '/es/vocacion/'].includes(path))
+    main.find('a[href]').each((_, e) => {
+      const a = $(e);
+      if (
+        /cna-training-providers|proveedores-de-capacitacion|programa-cna/.test(a.attr('href')) &&
+        /Training Provider|Programa de Capacitaci|proveedor de capacitaci/i.test(a.text())
+      )
+        a.attr(
+          'href',
+          es ? '/es/encuentra-un-centro-de-capacitacion/' : '/find-a-training-facility/',
+        )
+          .removeAttr('target')
+          .removeAttr('rel');
+    });
+  if (path === '/es/preguntas-frecuentes/')
+    replaceText(main.find('a'), [
+      ['Enfermero Vocacional', 'Enfermera Vocacional con Licencia'],
+      ['Enfermero Registrado', 'Enfermera Registrada'],
+    ]);
+  if (['/certified-nurse-assistant-program/', '/es/programa-cna/'].includes(path)) {
+    main.find('a').each((_, e) => {
+      const a = $(e),
+        text = a.text().trim();
+      if (
+        /^(Download the CNA Upskilling Timeline|Descarga el cronograma de mejora de habilidades de CNA)$/.test(
+          text,
+        )
+      )
+        a.closest('.elementor-widget').remove();
+      else if (a.find('img').length && /CUSP|Timeline|cronograma/i.test(a.html() || ''))
+        a.replaceWith(a.contents());
+    });
+  }
+  if (path === '/cnap-awards/') {
+    replaceText(main, [
+      ['Earn & Learn', 'Earn and Learn'],
+      [
+        'Required documents for all E&L awards:',
+        'Required documents for all Earn and Learn awards:',
+      ],
+      ['Facility-based', 'Facility-Based'],
+    ]);
+    main
+      .find('ul')
+      .filter((_, e) => !$(e).text().trim())
+      .remove();
+    main.find('a').each((_, e) => {
+      if (
+        $(e).text().trim() === '(see example)' &&
+        e.prev?.type === 'text' &&
+        /\(\s*$/.test(e.prev.data)
+      )
+        e.prev.data = e.prev.data.replace(/\(\s*$/, '');
+    });
+    main.find('p').each((_, e) => {
+      const p = $(e);
+      if (
+        p.text().includes('Development and Approval of a Facility-Based NATP') &&
+        p.find('a').text().includes('Webinar')
+      )
+        p.html('<a href="/train-and-gain/#contact_form">Contact CNAP Administrator.</a>');
+    });
+  }
+  // Remove only the two named blocks. Other videos and carousel arrows are on hold.
+  if (path === '/employer-resources/') {
+    for (const id of ['directory-natps', 'webinar-facility-natps']) {
+      const section = main.find('section[id="' + id + '"]');
+      if (section.length)
+        section.replaceWith('<span id="' + id + '" data-preserved-anchor="true"></span>');
+    }
+  }
+  main.find('a[href*="employer-resources/#directory-natps"]').each((_, e) => {
+    const cell = $(e).closest('.wf-cell, .dt-owl-item-wrap');
+    if (cell.length) cell.remove();
+  });
 }

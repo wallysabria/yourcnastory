@@ -10,7 +10,7 @@ for (const width of [1440, 768, 390, 320])
     await expect(nav.locator('a')).toHaveText([
       'NATP Approval',
       'Second DSD',
-      'Earn & Learn',
+      'Earn and Learn',
       'CNA Upskilling',
       'Clinical Rotation',
     ]);
@@ -59,7 +59,7 @@ for (const width of [1440, 768, 390, 320])
 test('Awards deep link and page-only styling', async ({ page }) => {
   await page.goto('/cnap-awards/#E&Laward');
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('.awards-jump [aria-current]')).toHaveText('Earn & Learn');
+  await expect(page.locator('.awards-jump [aria-current]')).toHaveText('Earn and Learn');
   await page.goto('/cusp-upskilling/');
   await expect(page.locator('style[data-awards-refresh],.awards-jump')).toHaveCount(0);
 });

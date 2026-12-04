@@ -837,3 +837,54 @@
 .page-content .the7-icon-box-grid a .box-heading {
   color: #005cce;
 }
+
+/* Round 2: constrain imported icon wrappers as well as the clickable play control. */
+.page-content
+  .native-video-trigger.elementor-button:has(.fa-play)
+  :is(.elementor-button-content-wrapper, .elementor-button-icon) {
+  display: contents !important;
+}
+.page-content .native-video-trigger.elementor-button:has(.fa-play) {
+  min-width: 56px !important;
+  max-width: 56px !important;
+  min-height: 56px !important;
+  max-height: 56px !important;
+  flex: 0 0 56px !important;
+  box-sizing: border-box !important;
+  aspect-ratio: 1 !important;
+}
+.page-content[data-template='careerpath-index'] .e-loop-item h3.the7-heading-title a {
+  color: #005cce !important;
+}
+.page-content[data-template='careerpath-index'] .elementor-element-192b788 .the7-heading-title,
+.page-content[data-template='careerpath-index'] .elementor-element-192b788 .the7-heading-title a {
+  text-align: left !important;
+  text-wrap: wrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.page-content.page-id-94350 .the7-heading-title:not(:has(a)):hover,
+.page-content.page-id-94350 .box-heading:not(:has(a)):hover {
+  text-decoration: none !important;
+}
+
+.page-content.page-id-94350 :is(.the7-heading-title, .box-heading) a:not([href]),
+.page-content.page-id-94350 :is(.the7-heading-title, .box-heading) a:not([href]):hover {
+  text-decoration: none !important;
+  cursor: default;
+}
+.page-content.page-id-94350 :is(.the7-heading-title, .box-heading) a:not([href])::after {
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  .awards-refresh #main .elementor-element-6baacc9 .award-title {
+    font-size: 20px !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .awards-refresh #main .elementor-element-6baacc9 .award-title br {
+    display: none;
+  }
+}

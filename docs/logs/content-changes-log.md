@@ -148,3 +148,10 @@ Added Find a Training Facility / Encuentra un centro de capacitación in the Car
 ## QA tracker round 1 — owner-approved corrections, 2026-12-01
 
 Scope: workbook QCHF-Website_Migration_Feedback Tracker.xlsx and owner clarifications. Exact transformations live in scripts/qa-feedback-policy.mjs and are shared by extraction/parity verification. Correct the specified punctuation, requre/require and plural CNA's error, Spanish Earn and Learn heading/name, awards capitalization/parentheses, DSD link and Spanish nursing FAQ destinations. Remove empty career information cells and Spanish certification links while retaining their text; remove the redundant English toolkit button. Use the existing Spanish toolkit file/cover and updated source CUSP timeline. Application CTAs now lead to Train and Gain; /cnap-employer-signup/ and its slashless variant return direct 301s. Contact Us lists only the two owner-approved emails. Remove Spanish Employer header/homepage entry points, preserve footer links to English Employer pages, and remove the broken flyer menu item. Four campaign pages are migrated verbatim from captured rendered copy except the approved noindex policy and shared approved corrections. All original uploads and documents remain preserved.
+
+
+## QA tracker round 2 — approved 2026-12-04
+
+QA tracker round 2: approved official Earn and Learn naming in FAQ/Awards; campaign training typo and finder destinations; Awards Contact CNAP Administrator links to /train-and-gain/#contact_form; EN/ES timeline download controls removed while images/uploads remain. Remove only directory-natps and webinar-facility-natps blocks; preserve their anchor IDs.
+
+The remaining Employer menu CNA Training Providers link now leads to the existing finder, rather than the removed directory block. FAQ structured data is synchronized with the approved visible FAQ wording. Remove the empty Awards list box and duplicate example parenthesis identified in Employer rows 17/20.
