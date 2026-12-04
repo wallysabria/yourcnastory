@@ -57,4 +57,8 @@ Final affected-page browser run: **52/52 passed** (QA feedback, Employers, SEO).
 
 Review screenshots: [desktop play control](qa-feedback-round-02/play-1440.png), [mobile play control](qa-feedback-round-02/play-390.png), [Awards details](qa-feedback-round-02/awards-details.png), [career cards](qa-feedback-round-02/career-cards.png).
 
-Preview: pending branch deployment.
+Preview: https://yourcnastory-git-codex-qa-feedback-92cf97-wallysabrias-projects.vercel.app/
+
+Review PR: https://github.com/wallysabria/yourcnastory/pull/35
+
+Production remains unchanged; this branch is for review.
