@@ -15,16 +15,16 @@
     "deviceMotionPaused": "Automatic slides paused by device settings"
   },
   "es": {
-    "previous": "Diapositiva anterior",
-    "next": "Diapositiva siguiente",
+    "previous": "Anterior",
+    "next": "Siguiente",
     "pause": "Pausar",
     "play": "Reproducir",
-    "playVideo": "Reproducir video",
-    "closeVideo": "Cerrar video",
+    "playVideo": "Reproducir",
+    "closeVideo": "Cerrar",
     "carousel": "Carrusel",
     "video": "Video",
-    "expandContents": "Expandir tabla de contenido",
-    "collapseContents": "Contraer tabla de contenido",
+    "expandContents": "Expandir tabla",
+    "collapseContents": "Contraer tabla",
     "pauseSlides": "Pausar las diapositivas automáticas",
     "resumeSlides": "Reanudar las diapositivas automáticas",
     "deviceMotionPaused": "Diapositivas automáticas pausadas por la configuración del dispositivo"

@@ -314,3 +314,26 @@ Owner authorized the remaining workbook corrections: “¿Por qué elegir? Earn 
 ## QA tracker round 2 — approved 2026-12-04
 
 Owner-approved tracker round 2, Spanish tab row 21: replace linked labels Enfermero Vocacional with Enfermera Vocacional con Licencia, and Enfermero Registrado with Enfermera Registrada. Rows 20/22/23: remove timeline download control and route campaign provider buttons to the existing Spanish finder. Row 8 arrow change remains on hold.
+
+
+## Spanish interface review 3 — owner-approved 2026-12-07
+
+Owner approved all 15 supplied wording edits and authorized lint, merge and publication. Source: QCHF Content and Privacy Review and Approval-3.docx. Privacy strings and all unedited strings remain unchanged.
+
+| Group | Key | Previous | Approved |
+|---|---|---|---|
+| Signup messages | accepted | Se recibió el envío de prueba. No se creó ninguna suscripción. | Envío de prueba recibido. No se creó ninguna suscripción. |
+| Signup messages | name | Escribe tu nombre. | Ingresa tu nombre. |
+| Signup messages | zip | Escribe un código postal válido. | Ingresa un código postal válido. |
+| Signup messages | email | Escribe una dirección de correo electrónico válida. | Ingresa un correo electrónico válido. |
+| Signup messages | phone | Escribe un número de teléfono válido con el código del país. | Ingresa un teléfono válido con el código del país. |
+| Signup messages | required | Este campo es obligatorio. | Campo obligatorio. |
+| Search messages | unavailable | La búsqueda no está disponible. Inténtalo de nuevo. | Búsqueda no disponible. Inténtalo de nuevo. |
+| Video and page controls | previous | Diapositiva anterior | Anterior |
+| Video and page controls | next | Diapositiva siguiente | Siguiente |
+| Video and page controls | playVideo | Reproducir video | Reproducir |
+| Video and page controls | closeVideo | Cerrar video | Cerrar |
+| Video and page controls | expandContents | Expandir tabla de contenido | Expandir tabla |
+| Video and page controls | collapseContents | Contraer tabla de contenido | Contraer tabla |
+| Menu and navigation controls | closeMenu | Cerrar menú | Cerrar |
+| Menu and navigation controls | openMenu | Abrir menú | Abrir |
