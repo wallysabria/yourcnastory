@@ -34,7 +34,7 @@ test('language switcher goes to the actual translated counterpart', async ({ pag
 test('mobile menu opens, expands and restores focus on Escape', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/es/');
-  const open = page.getByRole('button', { name: 'Abrir menú' });
+  const open = page.getByRole('button', { name: 'Abrir', exact: true });
   await open.click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();

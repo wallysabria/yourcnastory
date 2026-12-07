@@ -349,8 +349,8 @@
   },
   "ui": {
     "menu": "Menú",
-    "closeMenu": "Cerrar menú",
-    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar",
+    "openMenu": "Abrir",
     "navigation": "Navegación principal",
     "languages": "Idioma",
     "search": "Buscar",
