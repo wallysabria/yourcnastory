@@ -100,3 +100,8 @@ Live Upstash verification passed on commit 4292254, deployment https://vercel.co
 First preview attempt failed before any database call because the older MockLedger helper used a TypeScript parameter property unsupported by Node strip-only loading. Replaced it with an equivalent explicit field/constructor and added a native-import regression check. Lint/build and all 14 chatbot tests then passed; the earlier whole-site run passed 201/201. Production dependency audit reports zero vulnerabilities. The installer separately reports development-tool advisories, not resolved by that production-only audit.
 
 Storage connection/safeguard step is verified in the private preview, not an approval to activate public chat or a claim of full Phase 6 completion. OpenAI account/model, actual spending limits, history-based and real-model evaluation, protected durable review/reporting, alerts, signup/disclosure and the Free-tier long-term retention operating plan remain pending.
+
+
+## Anthropic approval — 2026-12-09
+
+Owner approved Claude Sonnet 5.5 (`claude-sonnet-5-5`). The sole spending ceiling is USD 150 per UTC calendar month, shared by testing and visitor requests. The initially proposed USD 25 testing allowance was explicitly removed before implementation. Private alerts: wsabria@theaxisagency.com; public handoff: info@yourcnastory.org. Provider credentials were saved by the owner in the branch-scoped Vercel preview, not supplied in chat. Public activation remains off. Alerts are configured recipients only; email delivery is not yet connected.
