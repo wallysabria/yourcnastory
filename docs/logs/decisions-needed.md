@@ -218,3 +218,10 @@ Owner approved all Spanish interface wording previously provided as-is. Existing
 ## Campaign landing-page indexing — owner clarified 2026-12-01
 
 Owner explained that /in-demand/, /purpose/, /es/carreras-en-demanda/ and /es/vocacion/ are campaign-specific landing pages intended for paid media and related direct links. Apply noindex to all four and exclude them from the XML sitemap, while preserving direct access and existing campaign URLs. This supersedes the current source index directive on /purpose/ and /es/vocacion/. The Vercel review site remains blocked from indexing independently. Implementation and verification are pending within the approved QA work.
+
+
+## Chatbot storage — owner-approved update 2026-12-09
+
+Supabase runtime storage is superseded by agency-account Upstash Redis Free, qchf-chatbot, Northern California/us-west-1. Database ID 9901900c-6754-4264-bb7d-a539f737b553. TLS enabled; eviction disabled; no payment method/paid upgrade. Owner approved replacing the unused Virginia database and storing the new URL/token as Vercel secrets for Preview branch phase-06-chatbot only. Production authorization is not implied. Old Supabase SQL/setup guides remain historical and are not executed.
+
+Owner approved wiring/testing the adapter next. Live preview verification uses only synthetic expiring data, no provider/model calls. Free-tier inactivity/availability means the eventual production retention commitment still requires an agreed operating plan. Model/account, actual spend caps, review access, real-model evaluation, signup and final disclosure remain pending.

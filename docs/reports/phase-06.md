@@ -82,3 +82,14 @@ Supabase warning clarification: replaced dynamic-loop RLS/grant statements with 
 
 
 Owner reported successful foundation execution and budget_periods=0. Other grants/RLS results remain unconfirmed. Schema-access verification query updated to an explicit VALUES relation with a named role_name column after owner reported SQLSTATE 42703. This changes read-only verification only; no migration rerun is needed.
+
+
+## Storage implementation resumed — 2026-12-09
+
+Owner replaced Supabase with Upstash Redis Free in Northern California. Credentials are stored as branch-scoped Vercel secrets, never in this report. Added a server-only adapter with redacted turn storage, absolute calendar retention on records/indexes, atomic rate counters, atomic daily/monthly budget reservation/settlement, generic fail-closed errors and preview-build synthetic verification. No live model, public launcher, production connection or paid upgrade. Details: docs/integrations/chatbot-upstash.md.
+
+The old mock branch is now merged with current main, including the latest 15 approved Spanish interface changes and training finder. Knowledge rebuilt to 42 in-scope EN/ES records (100,382 characters), zero Employer sources. This does not establish PDF coverage, full provider-directory grounding or model context fit.
+
+Local lint/build/format passed before the final test-only timing adjustment. Full regression and live preview checks pending below.
+
+Local verification, 2026-12-09: lint, production build, typecheck and formatting passed; all 201 Playwright unit/content/browser tests passed; 53/53 content parity passed. Browser static bundles contain neither Upstash environment-variable identifier. Live Upstash checks remain pending deployment; local checks do not establish remote storage success.

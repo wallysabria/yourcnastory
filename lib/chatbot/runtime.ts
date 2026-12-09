@@ -1,3 +1,4 @@
+import { chatStorage } from './storage-server';
 import { z } from 'zod';
 import { timingSafeEqual, createHmac, randomUUID } from 'node:crypto';
 import config from '@/content/chatbot/config.json';
@@ -55,6 +56,7 @@ type Row = {
   mock: true;
 };
 type Session = {
+  startedAt: number;
   expires: number;
   turns: number;
   hour: number;
@@ -98,6 +100,7 @@ export function sessionFor(cookie: string | null) {
   if (store.sessions.size >= 100) throw Error('Mock capacity');
   const next = randomUUID();
   store.sessions.set(next, {
+    startedAt: Date.now(),
     expires: Date.now() + 86400000,
     turns: 0,
     hour: Date.now(),
@@ -125,6 +128,11 @@ export async function mockChat(
   s.turns++;
   const at = Date.now();
   try {
+    const durable = chatStorage();
+    if (durable) {
+      const limit = await durable.consumeRateLimit(signature(id), config.requestsPerHour);
+      if (!limit.allowed) throw Error('Mock request limit');
+    }
     const question = redact(input.message);
     const sources = knowledge.sources as Source[];
     const reply = checkedAnswer(
@@ -137,6 +145,19 @@ export async function mockChat(
       input.locale,
       sources,
     );
+    if (durable)
+      await durable.saveTurn({
+        id: randomUUID(),
+        sessionId: id,
+        sessionStartedAt: s.startedAt,
+        locale: input.locale,
+        page: route.path,
+        question,
+        answer: reply.paragraphs.join('\n\n'),
+        sourceIds: reply.sourceIds,
+        outcome: reply.outcome,
+        mock: true,
+      });
     s.history.push(
       { role: 'user', text: question },
       { role: 'assistant', text: reply.paragraphs.join('\n\n') },

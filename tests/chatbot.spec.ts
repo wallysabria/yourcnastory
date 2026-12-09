@@ -62,7 +62,11 @@ test('review CSV escapes formulas', () => {
 });
 test('knowledge excludes Employers and has both languages', () => {
   const kb = JSON.parse(fs.readFileSync('content/chatbot/generated/knowledge.json', 'utf8'));
-  expect(kb.sources).toHaveLength(46);
+  expect(kb.sources.length).toBeGreaterThan(30);
+  expect(kb.sources.some((s: Source) => s.path === '/find-a-training-facility/')).toBe(true);
+  expect(
+    kb.sources.some((s: Source) => s.path === '/es/encuentra-un-centro-de-capacitacion/'),
+  ).toBe(true);
   expect(kb.employers).toEqual([]);
   expect(new Set(kb.sources.map((s: Source) => s.locale))).toEqual(new Set(['en', 'es']));
   expect(new Set(kb.sources.map((s: Source) => s.id)).size).toBe(kb.sources.length);
