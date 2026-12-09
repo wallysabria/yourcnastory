@@ -93,3 +93,10 @@ The old mock branch is now merged with current main, including the latest 15 app
 Local lint/build/format passed before the final test-only timing adjustment. Full regression and live preview checks pending below.
 
 Local verification, 2026-12-09: lint, production build, typecheck and formatting passed; all 201 Playwright unit/content/browser tests passed; 53/53 content parity passed. Browser static bundles contain neither Upstash environment-variable identifier. Live Upstash checks remain pending deployment; local checks do not establish remote storage success.
+
+
+Live Upstash verification passed on commit 4292254, deployment https://vercel.com/wallysabrias-projects/yourcnastory/347iQCru8zQPhBkojP4TsEkMog54. Observed eight passing synthetic checks in the Vercel build log: authenticated ping, redacted write/read, calendar/index retention, actual key expiration, thirty normal questions, concurrent rate limit, atomic budget settlement/double-refund prevention and independent monthly cap. All test data expires within 90 seconds; zero model calls. Evidence: docs/evidence/phase-06/upstash-live-checks.json.
+
+First preview attempt failed before any database call because the older MockLedger helper used a TypeScript parameter property unsupported by Node strip-only loading. Replaced it with an equivalent explicit field/constructor and added a native-import regression check. Lint/build and all 14 chatbot tests then passed; the earlier whole-site run passed 201/201. Production dependency audit reports zero vulnerabilities. The installer separately reports development-tool advisories, not resolved by that production-only audit.
+
+Storage connection/safeguard step is verified in the private preview, not an approval to activate public chat or a claim of full Phase 6 completion. OpenAI account/model, actual spending limits, history-based and real-model evaluation, protected durable review/reporting, alerts, signup/disclosure and the Free-tier long-term retention operating plan remain pending.
