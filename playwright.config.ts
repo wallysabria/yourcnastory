@@ -13,7 +13,7 @@ export default defineConfig({
     {
       name: 'unit',
       testMatch:
-        /(?:routing|signup|privacy|chatbot|chatbot-storage|training-finder-unit)\.spec\.ts/,
+        /(?:routing|signup|privacy|chatbot|chatbot-storage|chatbot-anthropic|training-finder-unit)\.spec\.ts/,
     },
     {
       name: 'chromium',

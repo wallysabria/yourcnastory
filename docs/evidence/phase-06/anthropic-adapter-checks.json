@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-09",
+  "model": "claude-sonnet-5-5",
+  "monthlyUsd": 150,
+  "separateTestingAllowance": false,
+  "lint": "passed",
+  "build": "passed",
+  "syntheticTests": {
+    "passed": 20,
+    "failed": 0
+  },
+  "realModelCalls": 0,
+  "realModelEvaluation": "pending",
+  "publicChatEnabled": false,
+  "budgetNotifications": "provider-native setup pending"
+}

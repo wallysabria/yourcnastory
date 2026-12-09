@@ -56,8 +56,8 @@ export const mockProvider: Provider = {
 };
 export const providers: Record<string, Provider> = {
   mock: mockProvider,
-  openai: {
-    name: 'openai',
+  anthropic: {
+    name: 'anthropic',
     async generate() {
       throw Error(
         'Live adapter is gated pending account, model, budgets, durable storage and approved evaluation.',

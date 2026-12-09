@@ -24,9 +24,9 @@ export function liveReadiness() {
   return {
     ready: false,
     missing: [
-      'OpenAI account/model approval',
-      'spend cap and prices',
-      'durable storage connection',
+      'real-model evaluation approval',
+      'budget alert delivery connection',
+      'production storage and retention operating plan',
       'private history test fixtures and real-model evaluation',
       'review access',
       'crisis resource approval',

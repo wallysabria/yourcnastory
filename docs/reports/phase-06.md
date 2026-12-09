@@ -105,3 +105,18 @@ Storage connection/safeguard step is verified in the private preview, not an app
 ## Anthropic approval — 2026-12-09
 
 Owner approved Claude Sonnet 5.5 (`claude-sonnet-5-5`). The sole spending ceiling is USD 150 per UTC calendar month, shared by testing and visitor requests. The initially proposed USD 25 testing allowance was explicitly removed before implementation. Private alerts: wsabria@theaxisagency.com; public handoff: info@yourcnastory.org. Provider credentials were saved by the owner in the branch-scoped Vercel preview, not supplied in chat. Public activation remains off. Alerts are configured recipients only; email delivery is not yet connected.
+
+
+## Claude adapter progress — 2026-12-09
+
+Implemented a server-only factory for private evaluation, using the configured approved Sonnet model. Public `/api/chat` still selects no live provider. No paid calls have been made, and the owner's Vercel secret has not yet been tested against Anthropic.
+
+The adapter sends redacted conversation input and same-language approved source records, places a five-minute cache breakpoint on the stable knowledge prefix, requests structured JSON, and validates citations, language field and length with the existing answer gate. The language field check is structural, not a semantic language or correctness score. Domain correctness, safety and bilingual quality remain pending real-model evaluation.
+
+Before every paid request it reserves a conservative maximum in the existing durable monthly ledger; returned input/output/cache usage settles the reservation even if the answer is rejected. Unknown costs remain reserved. There are no retries, fast-mode charges, tools, separate daily allowance or separate test allowance. The ledger's daily field equals the monthly cap and adds no tighter limit. Current preview and future production must use the same billing namespace before activation; production is currently blocked. Account activity outside this adapter is not counted by this application ledger, so configure the provider-level limit as a second boundary.
+
+Validation: `npm run lint` and `npm run build` passed. `npx playwright test tests/chatbot-anthropic.spec.ts tests/chatbot.spec.ts tests/chatbot-storage.spec.ts --project=unit`: 20/20 passed. These are synthetic transport/safeguard checks, not real-model acceptance tests.
+
+Owner has no agency email service and prefers no additional account. Anthropic's built-in workspace spend notifications are the proposed alternative: https://platform.claude.com/spending/spend-limits . Suggested thresholds USD 120 and USD 150; destination must be verified in Console. No outbound email has been sent or configured, and application-specific usage-spike alerts remain pending.
+
+Historical workbook inventory confirmed 799 user sessions, 1,328 user messages, 1,302 bot responses, and exactly 196 responses flagged `No answer` (15.05%). The separate unanswered sheet lists the 196 questions. All four team feedback worksheets were inspected structurally. Raw personal data stays outside Git. A small nonpersonal historical question sample is being presented in chat for approval before historical fixtures are committed. Remaining extraction must include all feedback scenarios and a topic/language-balanced sample of 100 other questions.

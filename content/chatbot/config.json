@@ -15,10 +15,7 @@
     "careerSeekers": {
       "enabled": false,
       "sourceSection": "career-seekers",
-      "homepageSectionIds": [
-        "ee5cbe5",
-        "87e31bc"
-      ],
+      "homepageSectionIds": ["ee5cbe5", "87e31bc"],
       "sources": [],
       "suggestedQuestionSet": "careerSeekers"
     },
