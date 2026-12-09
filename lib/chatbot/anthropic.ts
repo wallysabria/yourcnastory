@@ -13,8 +13,10 @@ type Ledger = {
   settleBudget(reservation: Reservation, actual: number): Promise<void>;
 };
 export class ChatProviderError extends Error {
-  constructor() {
+  readonly code: string;
+  constructor(code = 'provider_unavailable') {
     super('Chat is temporarily unavailable.');
+    this.code = code;
   }
 }
 const count = z.number().int().nonnegative().max(2_000_000);
@@ -124,7 +126,7 @@ export function createAnthropicProvider(options: {
           },
           body: encoded,
         });
-        if (!response.ok) throw new ChatProviderError();
+        if (!response.ok) throw new ChatProviderError('provider_http_' + response.status);
         const raw = z
           .object({
             model: z.literal(options.modelId),
@@ -139,9 +141,9 @@ export function createAnthropicProvider(options: {
         const texts = raw.content.filter((c) => c.type === 'text');
         if (texts.length !== 1 || !texts[0].text) throw new ChatProviderError();
         return checkedAnswer(JSON.parse(texts[0].text), input.locale, sources);
-      } catch {
+      } catch (error) {
         // No provider error body, credential or visitor content in logs/errors.
-        throw new ChatProviderError();
+        throw error instanceof ChatProviderError ? error : new ChatProviderError();
       }
     },
   };
