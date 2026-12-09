@@ -42,7 +42,7 @@
             },
             {
               "label": "CNA Training Providers",
-              "href": "/employer-resources/#directory-natps",
+              "href": "/find-a-training-facility/",
               "employer": true,
               "nested": true
             },
@@ -88,8 +88,8 @@
           "title": "CONTACT",
           "items": [
             {
-              "label": "CNAP AWARD APPLICATION",
-              "href": "/cnap-employer-signup/",
+              "label": "Contact Us",
+              "href": "/contact-us/",
               "employer": true
             }
           ]
@@ -198,6 +198,12 @@
               "employer": false
             },
             {
+              "label": "Find a Training Facility",
+              "href": "/find-a-training-facility/",
+              "employer": false,
+              "nested": true
+            },
+            {
               "label": "CNA Training Providers",
               "href": "/community-resources/#online-natps",
               "employer": false,
@@ -218,12 +224,6 @@
             {
               "label": "CNA Practice Exam",
               "href": "/community-resources/#practice-exam",
-              "employer": false,
-              "nested": true
-            },
-            {
-              "label": "CNA Flyer",
-              "href": "/community-resources/#cnap-flyer",
               "employer": false,
               "nested": true
             }
@@ -288,8 +288,8 @@
           "employer": true,
           "children": [
             {
-              "label": "CNAP Employer Signup",
-              "href": "/cnap-employer-signup/",
+              "label": "Contact Us",
+              "href": "/contact-us/",
               "employer": true,
               "children": []
             }
@@ -399,6 +399,12 @@
               "href": "/community-resources/",
               "employer": false,
               "children": []
+            },
+            {
+              "label": "Find a Training Facility",
+              "href": "/find-a-training-facility/",
+              "employer": false,
+              "children": []
             }
           ]
         },
@@ -443,8 +449,8 @@
             "employer": true
           },
           {
-            "label": "Award Application",
-            "href": "/cnap-employer-signup/",
+            "label": "Contact Us",
+            "href": "/contact-us/",
             "employer": true
           }
         ]
@@ -473,7 +479,7 @@
       },
       {
         "title": "Contact Us",
-        "href": "/career-seekers/",
+        "href": "/contact-us/",
         "employer": false,
         "items": [
           {

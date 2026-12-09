@@ -233,20 +233,6 @@
     ],
     "questions": []
   },
-  "/earn-and-learn-la/": {
-    "name": "Your CNA Story Begins Here in Southern California",
-    "breadcrumbs": [
-      {
-        "name": "CNAP",
-        "path": "/"
-      },
-      {
-        "name": "Your CNA Story Begins Here in Southern California",
-        "path": "/earn-and-learn-la/"
-      }
-    ],
-    "questions": []
-  },
   "/frequently-asked-questions/": {
     "name": "Career Seekers Frequently Asked Questions (FAQs)",
     "breadcrumbs": [
@@ -278,11 +264,11 @@
       },
       {
         "question": "How does the role of a CNA involve communication with residents, families, and healthcare teams?",
-        "answer": "Communication helps CNA’s foster relationships with residents, families, and the healthcare teams to achieve individualized care plan targets and goals."
+        "answer": "Communication helps CNAs foster relationships with residents, families, and the healthcare teams to achieve individualized care plan targets and goals."
       },
       {
         "question": "What is the first step in becoming a CNA?",
-        "answer": "Finding the right training path is the first step to becoming a CNA. Exploring and choosing between Earn & Learn programs or a Self-funded training program will help get you started."
+        "answer": "Finding the right training path is the first step to becoming a CNA. Exploring and choosing between Earn and Learn programs or a Self-funded training program will help get you started."
       },
       {
         "question": "Do CNAs build meaningful relationships with residents in long-term care settings?",
@@ -305,62 +291,6 @@
         "answer": "Employers recognize and reward CNAs in a variety of ways including incremental wage increases, increased responsibilities, and by providing opportunities to advance to LVN or RN."
       }
     ]
-  },
-  "/earn-and-learn-cvalley/": {
-    "name": "Your CNA Story Begins Here in the Central Valley",
-    "breadcrumbs": [
-      {
-        "name": "CNAP",
-        "path": "/"
-      },
-      {
-        "name": "Your CNA Story Begins Here in the Central Valley",
-        "path": "/earn-and-learn-cvalley/"
-      }
-    ],
-    "questions": []
-  },
-  "/earn-and-learn-bayarea/": {
-    "name": "Your CNA Story Begins Here in the Bay Area",
-    "breadcrumbs": [
-      {
-        "name": "CNAP",
-        "path": "/"
-      },
-      {
-        "name": "Your CNA Story Begins Here in the Bay Area",
-        "path": "/earn-and-learn-bayarea/"
-      }
-    ],
-    "questions": []
-  },
-  "/earn-and-learn-norcal/": {
-    "name": "Your CNA Story Begins Here in Northern California",
-    "breadcrumbs": [
-      {
-        "name": "CNAP",
-        "path": "/"
-      },
-      {
-        "name": "Your CNA Story Begins Here in Northern California",
-        "path": "/earn-and-learn-norcal/"
-      }
-    ],
-    "questions": []
-  },
-  "/earn-and-learn-san-diego/": {
-    "name": "Your CNA Story Begins Here in San Diego",
-    "breadcrumbs": [
-      {
-        "name": "CNAP",
-        "path": "/"
-      },
-      {
-        "name": "Your CNA Story Begins Here in San Diego",
-        "path": "/earn-and-learn-san-diego/"
-      }
-    ],
-    "questions": []
   },
   "/earn-and-learn/": {
     "name": "Earn and Learn: Your CNA Story Begins Here",
@@ -485,7 +415,7 @@
     "questions": [
       {
         "question": "¿Dónde puedo encontrar centros de capacitación en mi área?",
-        "answer": "Existen diferentes tipos de rutas de capacitación: \"Gana y Aprende\" y autofinanciada. Explora cuál es la mejor opción para ti y encuentra centros de capacitación en tu área."
+        "answer": "Existen diferentes tipos de rutas de capacitación: \"Earn and Learn\" y autofinanciada. Explora cuál es la mejor opción para ti y encuentra centros de capacitación en tu área."
       },
       {
         "question": "¿Cómo me ayudará convertirme en un CNA en mi trayectoria profesional en el sector de la salud?",
@@ -505,7 +435,7 @@
       },
       {
         "question": "¿Cuál es el primer paso para convertirse en CNA?",
-        "answer": "Encontrar la ruta de capacitación adecuada es el primer paso para convertirse en CNA. Explorar y elegir entre programas de \"Gana y Aprende\" o un programa de capacitación autofinanciado te ayudará a comenzar."
+        "answer": "Encontrar la ruta de capacitación adecuada es el primer paso para convertirse en CNA. Explorar y elegir entre programas de \"Earn and Learn\" o un programa de capacitación autofinanciado te ayudará a comenzar."
       },
       {
         "question": "¿Los CNAs construyen relaciones significativas con los residentes en los asilos?",
@@ -513,7 +443,7 @@
       },
       {
         "question": "¿Qué caminos profesionales pueden abrirse para los CNAs dentro de la enfermería especializada y el cuidado geriátrico?",
-        "answer": "A medida que los CNAs adquieren experiencia en enfermería especializada y cuidados geriátricos, pueden abrirse varios caminos profesionales, incluyendo:Asistente Preceptor de Enfermería: Los CNAs sirven como maestros, mentores y entrenadores para los miembros más nuevos del equipo. Este curso adicional de certificación está diseñado para proporcionar a los CNAs las herramientas necesarias para servir como un puente que ayude a los nuevos empleados a manejar la curva de aprendizaje. También pueden ayudar a los estudiantes que realizan rotaciones clínicas.Asistente de Enfermería Restaurativa: Un asistente de enfermería restaurativa certificado (CNA) tiene entrenamiento adicional y especializado en cuidados de enfermería restaurativos. Ellos ayudan a los residentes con ejercicios diseñados por el personal de enfermería o rehabilitación para ayudarles a mejorar el uso de las extremidades y funciones corporales. Las funciones de un asistente restaurativo pueden incluir ayudar a los residentes a caminar, entrenamiento de fuerza y ejercicios de movilidad, vestirse y aseo.Especialidad en Demencia o Salud Mental: Estas certificaciones proporcionan a los CNAs habilidades para identificar y responder a problemas relacionados con la demencia y la salud mental del residente, que son críticos tanto para la calidad de la atención como para la seguridad del personal. Con este conjunto de habilidades, los CNAs podrán identificar y responder a problemas y comportamientos que pudieran resultar en problemas, así como desescalar apropiadamente situaciones.Enfermero Vocacional o Enfermero Registrado: La experiencia de CNA proporciona una base sólida que te puede hacer un candidato potencial para escuelas de LVN o RN. Esto abre oportunidades para mejorar tus habilidades y progresar en la industria de la atención médica con más responsabilidades."
+        "answer": "A medida que los CNAs adquieren experiencia en enfermería especializada y cuidados geriátricos, pueden abrirse varios caminos profesionales, incluyendo:Asistente Preceptor de Enfermería: Los CNAs sirven como maestros, mentores y entrenadores para los miembros más nuevos del equipo. Este curso adicional de certificación está diseñado para proporcionar a los CNAs las herramientas necesarias para servir como un puente que ayude a los nuevos empleados a manejar la curva de aprendizaje. También pueden ayudar a los estudiantes que realizan rotaciones clínicas.Asistente de Enfermería Restaurativa: Un asistente de enfermería restaurativa certificado (CNA) tiene entrenamiento adicional y especializado en cuidados de enfermería restaurativos. Ellos ayudan a los residentes con ejercicios diseñados por el personal de enfermería o rehabilitación para ayudarles a mejorar el uso de las extremidades y funciones corporales. Las funciones de un asistente restaurativo pueden incluir ayudar a los residentes a caminar, entrenamiento de fuerza y ejercicios de movilidad, vestirse y aseo.Especialidad en Demencia o Salud Mental: Estas certificaciones proporcionan a los CNAs habilidades para identificar y responder a problemas relacionados con la demencia y la salud mental del residente, que son críticos tanto para la calidad de la atención como para la seguridad del personal. Con este conjunto de habilidades, los CNAs podrán identificar y responder a problemas y comportamientos que pudieran resultar en problemas, así como desescalar apropiadamente situaciones.Enfermera Vocacional con Licencia o Enfermera Registrada: La experiencia de CNA proporciona una base sólida que te puede hacer un candidato potencial para escuelas de LVN o RN. Esto abre oportunidades para mejorar tus habilidades y progresar en la industria de la atención médica con más responsabilidades."
       },
       {
         "question": "¿Cómo contribuye la educación y formación continua al crecimiento profesional de los CNAs en los cuidados a largo plazo?",
@@ -669,76 +599,6 @@
     ],
     "questions": []
   },
-  "/es/ganar-y-aprender-la/": {
-    "name": "Tu historia como CNA comienza aquí en el sur de California.",
-    "breadcrumbs": [
-      {
-        "name": "CNAP",
-        "path": "/es/"
-      },
-      {
-        "name": "Tu historia como CNA comienza aquí en el sur de California.",
-        "path": "/es/ganar-y-aprender-la/"
-      }
-    ],
-    "questions": []
-  },
-  "/es/gana-y-aprende-cvalley/": {
-    "name": "Tu historia como CNA comienza aquí en el Valle Central.",
-    "breadcrumbs": [
-      {
-        "name": "CNAP",
-        "path": "/es/"
-      },
-      {
-        "name": "Tu historia como CNA comienza aquí en el Valle Central.",
-        "path": "/es/gana-y-aprende-cvalley/"
-      }
-    ],
-    "questions": []
-  },
-  "/es/gana-y-aprende-bayarea/": {
-    "name": "Tu historia como CNA comienza aquí en el Área de la Bahía.",
-    "breadcrumbs": [
-      {
-        "name": "CNAP",
-        "path": "/es/"
-      },
-      {
-        "name": "Tu historia como CNA comienza aquí en el Área de la Bahía.",
-        "path": "/es/gana-y-aprende-bayarea/"
-      }
-    ],
-    "questions": []
-  },
-  "/es/earn-and-learn-norcal/": {
-    "name": "Tu historia como CNA comienza aquí en el norte de California.",
-    "breadcrumbs": [
-      {
-        "name": "CNAP",
-        "path": "/es/"
-      },
-      {
-        "name": "Tu historia como CNA comienza aquí en el norte de California.",
-        "path": "/es/earn-and-learn-norcal/"
-      }
-    ],
-    "questions": []
-  },
-  "/es/gana-y-aprende-san-diego/": {
-    "name": "Tu historia como CNA comienza aquí en San Diego.",
-    "breadcrumbs": [
-      {
-        "name": "CNAP",
-        "path": "/es/"
-      },
-      {
-        "name": "Tu historia como CNA comienza aquí en San Diego.",
-        "path": "/es/gana-y-aprende-san-diego/"
-      }
-    ],
-    "questions": []
-  },
   "/es/earn-and-learn/": {
     "name": "Earn and Learn: tu historia como CNA comienza aquí",
     "breadcrumbs": [
@@ -749,6 +609,373 @@
       {
         "name": "Earn and Learn: tu historia como CNA comienza aquí",
         "path": "/es/earn-and-learn/"
+      }
+    ],
+    "questions": []
+  },
+  "/cna-certifications/": {
+    "name": "CNA Upskilling Program (CUSP) Certifications",
+    "breadcrumbs": [
+      {
+        "name": "CNAP",
+        "path": "/"
+      },
+      {
+        "name": "CNA Upskilling Program (CUSP) Certifications",
+        "path": "/cna-certifications/"
+      }
+    ],
+    "questions": []
+  },
+  "/employer-resources/": {
+    "name": "Employer Resources",
+    "breadcrumbs": [
+      {
+        "name": "CNAP",
+        "path": "/"
+      },
+      {
+        "name": "Employer Resources",
+        "path": "/employer-resources/"
+      }
+    ],
+    "questions": []
+  },
+  "/cnap-awards/": {
+    "name": "CNAP Financial Awards",
+    "breadcrumbs": [
+      {
+        "name": "CNAP",
+        "path": "/"
+      },
+      {
+        "name": "CNAP Financial Awards",
+        "path": "/cnap-awards/"
+      }
+    ],
+    "questions": []
+  },
+  "/faqs/": {
+    "name": "Employers Frequently Asked Questions (FAQs)",
+    "breadcrumbs": [
+      {
+        "name": "CNAP",
+        "path": "/"
+      },
+      {
+        "name": "Employers Frequently Asked Questions (FAQs)",
+        "path": "/faqs/"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is a Facility NATP?",
+        "answer": "A facility that has obtained an accredited California Nurse Assistant Training Program (NATP) through the California Department of Public Health (CDPH). This is reflected via a 280A form designation that the facility is NATP accredited to train CNA’s."
+      },
+      {
+        "question": "Am I eligible for the Facility-based NATP Approval award?",
+        "answer": "You are eligible for the NATP award if CDPH approved or renewed your facility’s NATP (Facility-Based or Alternative Online) in 2023 or later."
+      },
+      {
+        "question": "What would be the steps to have our facility approved as a facility-based NATP?",
+        "answer": "To help with the process of establishing a facility-based NATP, we recommend accessing our website’s Employer Resources page: https://yourcnastory.org/employer-resources/, which hosts a detailed webinar titled, “Development and Approval of a Facility-based NATP Application,” led by our expert vendor, Ken Merchant. This resource provides a guide on establishing a nurse assistant training program within your facility. There are additional valuable resources for your reference on our site as well."
+      },
+      {
+        "question": "What is a Community NATP?",
+        "answer": "A school, academy, ROP, etc. that has obtained an accredited California Nurse Assistant Training Program (NATP) through the California Department of Public Health (CDPH). The community based NATP offers theory and clinical training to students and partners with skilled nursing facilities to provide students with the training required for CNA certification."
+      },
+      {
+        "question": "What is an Alternative Online NATP?",
+        "answer": "A skilled nursing facility (or Intermediate Care Facility) can secure an agreement with an existing CDPH-approved online NATP for theory instruction and conduct the clinical portion themselves, using the same clinical instruction materials and schedule from the contracted online NATP or develop their own. Alternative Online NATPs are responsible for all student training records, statistics, and must be able to demonstrate their compliance with all applicable NATP regulations at any time."
+      },
+      {
+        "question": "What is an Online NATP?",
+        "answer": "An Online NATP is considered a community based NATP. A community based NATP offers theory and clinical training to students and partners with skilled nursing facilities to provide students with the clinical training required for CNA certification. Engaging in a community based NATP Earn and Learn program involves your facility collaborating with an approved school (reflected on your 280A form or executed and approved 278C AND 278SC forms). All aspects of the CNA training take place outside of your facility."
+      },
+      {
+        "question": "What is the difference between Alternative Online NATP versus an Online NATP?",
+        "answer": "An Online Alternative nurse assistant training program is considered a facility based NATP because the facility holds CDPH approval as a facility based NATP, granting the facility the ability to conduct CNA clinical training “on-site” utilizing facility staff, while partnered with an approved online NATP to complete the CNA’s theory training. There are two options for an Alternative NATP: Type I: Your facility chooses to develop the CNA clinical curriculum itself while the online NATP you’ve partnered with provides the theory instruction OR Type II: Your facility chooses to utilize the clinical curriculum provided by the NATP for both the theory and clinical component of the CNA training. An Online NATP is considered a community based NATP. Engaging in a community based NATP Earn and Learn program involves your facility collaborating with an approved community based NATP school (reflected on your 280A form OR your executed and approved 278C AND 278SC forms). All aspects of the CNA training take place outside of your facility."
+      },
+      {
+        "question": "What is an Earn and Learn Program?",
+        "answer": "An Earn and Learn program is the establishment of a CNA training program, either facility based, or community based, that allows individuals with no prior experience to start their CNA journey while being employed and compensated by the facility throughout the course of their training."
+      },
+      {
+        "question": "Can I enroll part-time employees in Earn and Learn?",
+        "answer": "Yes, if they are your employees and are paid their hourly wages while they’re in school."
+      },
+      {
+        "question": "What makes me a facility based Earn & Learn Program?",
+        "answer": "Engaging in a facility based NATP Earn and Learn program means that your facility is NATP accredited by CDPH to train new CNA’s (reflected on your 280A form), granting you the ability to conduct new CNA theory and clinical training at your facility. Students must be hired and compensated by your facility throughout the course of their training. Once the student completes their training program and obtains certification through CDPH, they are qualified to begin working their CNA duties at your SNF. All facility based NATPs are by regulation Earn and Learn."
+      },
+      {
+        "question": "What makes me a community based Earn & Learn Program?",
+        "answer": "Engaging in a community based Earn and Learn program involves your facility partnering with a CDPH approved community based NATP (online or brick and mortar) where the community based NATP provides CNA theory and clinical training to the individuals that you hire. Once the CNA successfully completes their training program and obtains certification through CDPH, they are qualified to begin working their CNA duties at your SNF."
+      },
+      {
+        "question": "Can an Alternative Online NATP also be an Earn & Learn Program?",
+        "answer": "Yes, participating in an Alternative Online Earn and Learn program implies that your facility holds CDPH approval as a facility based NATP, but in this arrangement, you partner with a CDPH approved online community based NATP to conduct the theory training, while your facility takes responsibility for the clinical training component."
+      },
+      {
+        "question": "Regarding the Earn and Learn Program, is this only available to facilities with their own NATP license?",
+        "answer": "No, you may partner with a community based NATP to provide the training component if you are not a facility based NATP. They will provide the training for the employees that you’ve hired who are “Earn and Learn” students."
+      },
+      {
+        "question": "How can I partner with a facility-based or community-based NATP to become eligible for the Earn and Learn Award?",
+        "answer": "To partner with a facility-based NATP “training hub,” or community-based NATP Earn and Learn Program follow these steps:Submit Required Forms: Submit both the 278C (Facility Declaration of Participation in Approved Training Contract) and 278SC (Option 2 Nurse Assistant Pre-Certification Training Contract) forms to CDPH. These forms reflect your CNA training agreement with your training site, either a regional training hub facility or a community-based NATP. MOU: It is necessary to formalize the training agreement with an MOU between the training site facility and the facility sending employees to be trained. You can refer to the provided example for reference/use. (see example)Send Forms & the MOU to CDPH: Send all forms via email to CDPH at tpru@cdph.ca.gov. In the email subject line, include the training facility’s name and their training ID number. Use “(F-)” if applicable to facility-based training or “(S-)” if applicable to facilities partnering with a school. (This takes approximately 2 weeks to hear back from CDPH.)After Approval: Once approved by CDPH, facilities that hire students and send them through training following the Earn and Learn Guidelines, qualify for CNAP Earn and Learn Awards. By following these steps, you can partner with a “training hub” facility-based Earn and Learn program or a community-based training program (community colleges or specialty schools.) Your facility may potentially qualify for CNAP Earn and Learn awards."
+      },
+      {
+        "question": "What Factors need to be considered when implementing a Facility-based NATP at your SNF to provide training for other SNFs in the local area?",
+        "answer": "Creating a facility-based NATP to provide training to your facility and other SNFs in your local area is possible. One SNF is approved by CDPH to serve as the NATP (Training SNF), and the Sister or “Other” SNFs send students there to go through their CNA Training.Here are some factors that would need to be built into the training model.The Training SNF would need to have a CDPH approved NATP.The Sister or “Other” SNFs would need to do the following:Hire Students at the start of training and pay them wages both for time spent training at the Training SNF, and for any hours they spend working at the Sister or “Other” SNF.The Training SNF and the Sister or “Other” SNFs will need to develop a contract that spells out their business relationship (MOU). This includes payments from Sister or “Other” SNFs to the Training SNF for student tuition.The Sister or “Other” SNFs will each need to submit the following documents to CDPH:CDPH Form 278C indicating that they are contracting with an outside agency to train their CNAs.CDPH Form 278SC, serving as a contract between the Training SNF and the Student SNF.An MOU/Contract spelling out additional details (see example).Students will be employees of the Sister or “Other” SNF, but will be Nurse Assistant students (NA) while they are at the Training SNF.Students may not be counted toward staffing hours by the Training SNF.Students can be counted toward 3.5 staffing requirements by the Sister or “Other” SNF if they do work there utilizing skills that they have been trained on, and signed off on by the NATP Instructor.One additional area that should be reviewed is ensuring that this training program is exempt from management by the Bureau for Private Postsecondary Education. There are at least two categories under which they would qualify for exemption."
+      },
+      {
+        "question": "What does it mean to be exempt from management by the Bureau for Private Postsecondary Education, and what is the significance of qualifying for the two categories?",
+        "answer": "The Bureau for Private Postsecondary Education (BPPE) is a component of the Department of Consumer Affairs that regulates vocational training schools. It’s intended to prevent schools from cheating students. Not all private NATPs need to be governed by BPPE, exempt schools include accredited colleges, non-profit or religious schools, or schools that are very small and charge tuition of less than $2,500 per program. All NATPs, whether facility-based or non-facility-based, are required to have their training program approved by CDPH and are required to meet the same standards. The sample application materials presented in the CNAP Webinar on NATP approval apply both to Facility based NATPs and non-facility NATPs. For non-facility based NATPs there are pros and cons for being BPPE regulated. For BPPE regulated schools they are eligible to participate in government workforce development programs. Non-BPPE regulated schools cannot participate in these programs, but are exempt from BPPE Fees ($5,000 initial, 1% of tuition received annually, $5 per student per $1,000 tuition paid for Student Tuition Recovery Fund) and BPPE paperwork (40+ pages of disclosures required prior to enrollment)."
+      },
+      {
+        "question": "If I have a training ban, can I still partner with a regional training hub as I can’t hire/train Nurse Assistants?",
+        "answer": "Yes, this is how a facility with a training ban can partner with a training entity and qualify for CNAP Earn & Learn awards: Contract with Community-Based NATP – Change of Status If your Facility 280A form states: “Hire CNA Only” and you want to train through a Community NATP you can change this status as follows: send an email to: tpru@cdph.ca.gov If a facility wishes to change their training status to provide pre-certification training to their uncertified staff through an approved nurse assistant training program (NATP), they will need to: 1) Request a 280A status change to initiate a new status “NATP Contract with Approved School” 2) Submit CDPH form 278C and check Option 2 (refer to CDPH form 278C page 2) “Skilled Nursing Facility (SNF) or Intermediate Care Facility (ICF) employees who are not eligible to be employed as aan NA may be employed in another role (e.g. activities, dietary, laundry, housekeeping), but cannot work as an NA or in an NA capacity providing direct patient care.” 3) Submit CDPH form 278SC (contract with NATP provider) 4) Submit MOU with training entity. 5) Provide Necessary information. In the body of the email, clearly confirm that you have NO intention of employing NAs, and that no employee that would be in training will work as a NA. *Specify that the employee’s job classification will not change to CNA until after they are certified. 6) Once approved, CDPH will issue an updated CDPH form 280 that reflects “Hire CNA Only” AND “NATP Contract with Approved School”."
+      },
+      {
+        "question": "When should I expect to receive my Earn and Learn Award(s)?",
+        "answer": "Earn and Learn awards will be issued “after” students have become certified. The awards will be granted for those students after documents and reporting submission to CNAP has been completed (within approximately 3 weeks). Awards are issued after you have provided CNAP with a copy of CNA students I-9’s (substantiating that the student was hired and compensated throughout the course of their training), and their certification verification via https://cvl.cdph.ca.gov/SearchPage.aspx is submitted and verified. Additionally, the Facility Reporting form reflecting the entire cohort, and the CNA demographic form for each cohort participant must be completed before disbursement (Access to these forms can be found on the MOU)."
+      },
+      {
+        "question": "What is the Facility Reporting form and the CNA Demographic form used for?",
+        "answer": "The facility reporting form and CNA demographic form are for CNAP Earn and Learn partners to report on their cohort status, such as the number of students accepted into your cohort, the number of students that completed the program, the number of students retained after their certification completion, etc... This basic reporting is required by HCAI, our grant funder. The CNA demographic form can be filled out by either you or the individual student to report on demographics, such as race and ethnicity. Access to these forms can be found on the MOU."
+      },
+      {
+        "question": "What is a training hub for sponsored students? Will my facility qualify for Earn & Learn awards for sponsoring our students to go for training at a sister SNF?",
+        "answer": "A “Training Hub” for sponsored students is when a parent organization uses one of more of their facilities as a designated training site that sister facilities send their Earn & Learn students to for CNA training. Yes, if your facility sponsors students to undergo CNA training at a sister SNF, you may qualify for Earn and Learn awards, if your facility has applied and is approved as an Earn and Learn participant of CNAP."
+      },
+      {
+        "question": "Can a facility have an E & L program (facility based OR community based) AND host clinical hours?",
+        "answer": "Yes, a facility can engage in both an Earn and Learn program (facility based OR community based) and host clinical rotations for a community NATP. Hosting clinical hours is a separate opportunity for facilities to provide training sites for students enrolled in community NATPs. However, CNAP does not provide funds for both E & L and clinical hosting for the same CNA cohort."
+      },
+      {
+        "question": "Does the Workforce Development Agency pay for the person's salary as they take the CNA class?",
+        "answer": "The Local Workforce Development Boards (“LWDBs”) in California do have funds under a program of “On the Job Training” to subsidize wages during a period of learning on the job. Availability and guidelines will vary among LWDBs, so you will need to contact your Local Board for applicable guidelines. CNAP can assist you in connecting with your Local Board. Wage subsidies are related to the costs of training and additional supervision. Levels of wage subsidies will vary but can be up to 50%-70% of wages for a training period, and up to $5000 per worker."
+      },
+      {
+        "question": "What are the AFL regulations regarding the inclusion of student nurse assistants in meeting the 2.4 and 3.5 staffing requirements?",
+        "answer": "Here is the link to the AFL that explains how to count NAs in the 2.4/3.5 Direct Care Service Hours Per Patient Day: https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/AFL-21-11.aspx"
+      },
+      {
+        "question": "Can a facility simultaneously serve as a clinical rotation host for their Earn and Learn cohort if contracted with the same community based NATP for both awards?",
+        "answer": "Yes, a facility can be the clinical hosting site for a community based NATP that the facility also contracts with for their Earn and Learn program; however, CNAP does not provide clinical rotation award funds for hosting the clinical hours of their same Earn and Learn cohort."
+      },
+      {
+        "question": "What makes my facility a clinical rotation hosting site?",
+        "answer": "Your facility becomes a clinical rotation hosting site when you partner with a community NATP to host the clinical hours for students enrolled in their program. In this role, your facility serves as the training site, while the community NATP is responsible for supplying the instructor for the clinical training sessions."
+      },
+      {
+        "question": "What is the CUSP program?",
+        "answer": "The CUSP program is an initiative that serves as a career pathway for CNAs. The goal of CUSP is to increase and retain the CNA workforce in the LTC/SNF sector by instituting professional recognition of standardized advanced education and training levels. It is designed to cultivate a supportive career advancement environment, empowering CNAs with opportunities for personal and professional growth."
+      },
+      {
+        "question": "How much do the various upskilling courses cost for both students and instructors?",
+        "answer": "Level II (Preceptor): $99 for CNAs and $99 for SupervisorsLevel III (RNA): $149 for CNAs and $99 for SupervisorsLevel IV (Dementia or Behavorial Health Speciality): $159 for CNAs and $359 for Supervisors"
+      },
+      {
+        "question": "I have three RNA’s at my facility who I would like to upskill to the CUSP level IV. Can I upskill them to level IV?",
+        "answer": "The CNAP CUSP upskilling and Registry requires that your CNA’s upskill every level through CUSP with CNAP curriculum (Preceptor, RNA, Dementia: 5-Step + Activities of Daily Living and Behavioral Health: 5-Step + SMI) all state approved programs designed specifically to uphold Industry Best Practices."
+      },
+      {
+        "question": "What is the statewide Registry and what is its purpose?",
+        "answer": "The registry ensures the CNA’s certificate of level attained is being recorded, is verifiable and accessible by employers and CNAs in the future at QCHF."
+      },
+      {
+        "question": "Is it required to participate in CNAP or CUSP to use the statewide registry?",
+        "answer": "No, it is not a requirement to participate in CNAP or CUSP to use the statewide registry. SNF’s that independently implement CUSP are to utilize the registry to record upskilled CNAs. The Registry fee is $30 per CNA upskilling level. As a CUSP award recipient, this fee is reimbursed to the facility. The statewide registry allows for the verification of CNAs skill levels for future reference. To utilize the statewide registry, you will sign a facility agreement: QCHF/CUSP Registry and submit your registration to QCHF via Cmerced@cahf.org."
+      },
+      {
+        "question": "What is CARES Healthcare Interactive, and what do they do?",
+        "answer": "HealthCare Interactive (HCI) is an organization committed to improving dementia care for people living with Alzheimer’s disease and other progressive dementias. HCI is endorsed by AHCA/NCAL for the CARES online person-centered dementia training program for staff to help safely reduce the off-label use of antipsychotics. HCI has developed online education specific to professionals caring for individuals with dementia and serious mental illness."
+      },
+      {
+        "question": "I don’t know what awards to apply for, should I just apply for everything and see what happens?",
+        "answer": "We encourage you to apply for all awards you are qualified for or are interested in pursuing. The options you select on the application do not commit you to anything or lock you out of additional awards in the future. The most important aspect is communicating with the CNAP team when you have updates or questions."
+      },
+      {
+        "question": "If my SNF has a training ban, can I still participate in CNAP awards?",
+        "answer": "Yes, you can participate on a limited basis. Facilities with a training ban can still participate in Earn and Learn awards if they contract with a community based NATP who does both the theory and clinical training off-site. Follow the steps of our 280A Change of Status (IJ Instances) – Contract with a Community Based NATP for Earn and Learn Eligibility Resource. No training can occur at the facility with the training ban. Additionally, training ban facilities can participate in the three tier CUSP program. Upon the lifting of the training ban, and should your facility decide to pursue NATP status (Facility, Alternative or Community based) via CDPH, obtaining approval would then make you eligible to apply for additional CNAP award(s) and we would be happy to consider your application. *Award cycles will repeat each year through 2027. As your facility becomes eligible for awards, you may apply."
+      },
+      {
+        "question": "Do I need to be a member of CAHF to participate in the CNAP program?",
+        "answer": "No, you don’t need to be a member of CAHF. The CNAP program is open for participation to all SNF’s throughout California."
+      },
+      {
+        "question": "Why is Workforce Investment Board (WIB) information included in my Facilities MOU information? Why would I want to partner with them?",
+        "answer": "The 45 Local Workforce Development Boards (“LWDBs”) throughout California have a pool of individuals who are looking for employment in various sectors and can help with recruitment of new workers. More broadly, these LWDB’s can provide wrap around services to participants, including assistance with transportation vouchers, equipment and uniform supplementation, English as a second language, and even emergency housing assistance. They are a valuable additional resource to your facility cost control."
+      },
+      {
+        "question": "My SNF had an Immediate Jeopardy (IJ) in April, can I still participate in CNAP awards?",
+        "answer": "Because you have an Immediate Jeopardy from April, it’s a little odd that you haven’t been subsequently notified of a training ban. Before you initiate a partnership, you might consider a quick email to inquire about what your status is as a CNA training site. You can do this with the Training Program Review Unit (TPRU) (they approve and regulate CNA training programs). tpru@cdph.ca.gov You can send a brief inquiry (without going into specifics) inquiring about your status as a CNA training site prior to starting a partnership application with a school or online program. It should take a couple of days for a response. If you get the green light, you can partner with a community based trainer who does both the theory and clinical training off-site. Follow the steps of our 280A Change of Status (IJ Instances) – Contract with a Community Based NATP for Earn and Learn Eligibility Resource."
+      },
+      {
+        "question": "Can my community NATP receive CNAP funding?",
+        "answer": "A: CNAP offers various financial awards to support workforce development initiatives in skilled nursing facilities (SNFs). Facilities that are CDPH approved for facility-based CNA training or contracted with community-based CNA training programs may qualify for significant “Earn and Learn” funds. Additional awards are also available. While these awards go directly and only to the SNF’s, they indirectly benefit the industry by supporting the CNA training endeavor. Your students could potentially secure employment through a SNF that employs an Earn & Learn training program, or potential programs through a local workforce Development Agency as these facilities are supportive of CNA training endeavors and the CNAP program as community partners. You can review our program at www.yourcnastory.org. We also offer a career site where your students can post their resumes in a targeted effort to the SNF community."
+      },
+      {
+        "question": "If I have submitted my application to CDPH and am in the process of becoming eligible for an award, should I still apply?",
+        "answer": "Yes, you can still apply. Be sure to update the CNAP team when you hear back from CDPH."
+      },
+      {
+        "question": "I have an approved HHA 276 form, would my facility qualify for awards?",
+        "answer": "No, we specifically work with Skilled Nursing Facility CNA training programs, not Home Health aide programs."
+      }
+    ]
+  },
+  "/cusp-upskilling/": {
+    "name": "CNA Upskilling Program (CUSP)",
+    "breadcrumbs": [
+      {
+        "name": "CNAP",
+        "path": "/"
+      },
+      {
+        "name": "CNA Upskilling Program (CUSP)",
+        "path": "/cusp-upskilling/"
+      }
+    ],
+    "questions": []
+  },
+  "/employers/": {
+    "name": "Build Your CNA Workforce with CNAP",
+    "breadcrumbs": [
+      {
+        "name": "CNAP",
+        "path": "/"
+      },
+      {
+        "name": "Build Your CNA Workforce with CNAP",
+        "path": "/employers/"
+      }
+    ],
+    "questions": []
+  },
+  "/train-and-gain/": {
+    "name": "Train and Gain:Build Your CNA Pipeline with Earn and Learn Financial Awards",
+    "breadcrumbs": [
+      {
+        "name": "CNAP",
+        "path": "/"
+      },
+      {
+        "name": "Train and Gain:Build Your CNA Pipeline with Earn and Learn Financial Awards",
+        "path": "/train-and-gain/"
+      }
+    ],
+    "questions": []
+  },
+  "/advocate/": {
+    "name": "You Can Help Your SNF Partners Unlock $2,000 per CNA Trained",
+    "breadcrumbs": [
+      {
+        "name": "CNAP",
+        "path": "/"
+      },
+      {
+        "name": "You Can Help Your SNF Partners Unlock $2,000 per CNA Trained",
+        "path": "/advocate/"
+      }
+    ],
+    "questions": []
+  },
+  "/find-a-training-facility/": {
+    "name": "Find a Training Facility",
+    "breadcrumbs": [
+      {
+        "name": "CNAP",
+        "path": "/"
+      },
+      {
+        "name": "Find a Training Facility",
+        "path": "/find-a-training-facility/"
+      }
+    ],
+    "questions": []
+  },
+  "/es/encuentra-un-centro-de-capacitacion/": {
+    "name": "Encuentra un centro de capacitación",
+    "breadcrumbs": [
+      {
+        "name": "CNAP",
+        "path": "/es/"
+      },
+      {
+        "name": "Encuentra un centro de capacitación",
+        "path": "/es/encuentra-un-centro-de-capacitacion/"
+      }
+    ],
+    "questions": []
+  },
+  "/in-demand/": {
+    "name": "Create Your Own Story as a Certified Nurse Assistant",
+    "breadcrumbs": [
+      {
+        "name": "CNAP",
+        "path": "/"
+      },
+      {
+        "name": "Create Your Own Story as a Certified Nurse Assistant",
+        "path": "/in-demand/"
+      }
+    ],
+    "questions": []
+  },
+  "/purpose/": {
+    "name": "A Career That Reflects Who You Are",
+    "breadcrumbs": [
+      {
+        "name": "CNAP",
+        "path": "/"
+      },
+      {
+        "name": "A Career That Reflects Who You Are",
+        "path": "/purpose/"
+      }
+    ],
+    "questions": []
+  },
+  "/es/carreras-en-demanda/": {
+    "name": "Crea Tu Propia Historia Como un Asistente de Enfermería Certificado",
+    "breadcrumbs": [
+      {
+        "name": "CNAP",
+        "path": "/es/"
+      },
+      {
+        "name": "Crea Tu Propia Historia Como un Asistente de Enfermería Certificado",
+        "path": "/es/carreras-en-demanda/"
+      }
+    ],
+    "questions": []
+  },
+  "/es/vocacion/": {
+    "name": "Haz de tu vocación tu profesión",
+    "breadcrumbs": [
+      {
+        "name": "CNAP",
+        "path": "/es/"
+      },
+      {
+        "name": "Haz de tu vocación tu profesión",
+        "path": "/es/vocacion/"
+      }
+    ],
+    "questions": []
+  },
+  "/contact-us/": {
+    "name": "Contact Us",
+    "breadcrumbs": [
+      {
+        "name": "CNAP",
+        "path": "/"
+      },
+      {
+        "name": "Contact Us",
+        "path": "/contact-us/"
       }
     ],
     "questions": []

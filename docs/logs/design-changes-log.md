@@ -132,3 +132,76 @@ Owner requested a site-wide external-link check and target="_blank" behavior. Ap
 ## D-018 — Career Seekers chatbot launcher — approved 2026-11-10
 
 Owner approved a greeting pill alongside the icon on one line, with a keyboard-accessible session dismissal. Mobile launcher stays in document flow in the isolated prototype so it does not overlay page content. Shared bilingual implementation; public integration remains disabled pending live-model acceptance.
+## D-019 — Employer external embeds — approved 2026-11-16
+
+Owner explicitly approved click-to-load existing Microsoft Forms and Vimeo embeds for /cnap-employer-signup/ and /employer-resources/. Keep the original source URLs; show an English provider-loading notice and native activation button. No passive iframe requests, live form submissions, copy rewrites or provider substitutions. UI text lives in content/ui/external-frame.json. Approved Employer FAQ reuse remains D-013.
+
+## D-020 — CUSP page refresh — approved 2026-11-16
+
+Owner approved a focused /cusp-upskilling/ refresh: white rounded Overview/Goal/Program Details content with desktop navigation and mobile accordions; expandable upskilling-level cards; pale benefit cards in a responsive grid; larger timeline in a white card; tighter section spacing. Preserve hero, source copy, links, images, anchors and metadata. Scope styles to this page; retain other Employer pages and held-route gates. No chatbot/database or live integration work.
+
+## D-021 — Restore CUSP implementation video — approved 2026-11-16
+
+Owner requested restoring the YouTube video visible on the current reference page's Successful CUSP Implementation block, using click-to-load and the existing shadowbox player. Source widget 731d597 declares https://www.youtube.com/watch?v=aTyd4jfB0OY. Preserve copy/URLs and the D-020 refresh; use a self-hosted original thumbnail, no provider requests before activation, existing modal sizing/Escape/focus restoration and iframe removal on close. Desktop two-column block; mobile stack. Correct the watch?v= URL parser; retain existing Community Resources inline player behavior.
+
+## D-022 — Financial Awards navigation and cards — approved 2026-11-16
+
+Owner approved /cnap-awards/ refresh: labeled Jump to an award navigation using the five original labels, pale pills with section-aware selected state, sticky desktop navigation below header, compact wrapping mobile layout, unobscured anchor targets, and white award cards with clearer documentation/application spacing. Preserve all wording, amounts, source destinations and original anchors, including E&Laward. Scope to this page; group all three CUSP awards under the existing CUSP navigation entry. No held pages, other Employer page styling, chatbot/database or live integrations.
+
+## D-023 — Train and Gain inquiry form placeholder — approved
+
+Owner requested a placeholder because this element will change. Retain the current fields as disabled reference content, add a clear “Form preview only — submissions are not available yet.” notice, and provide no form submission route. The current WordPress inquiry integration is not migrated and no test data is sent. This is separate from the existing Microsoft Forms application and Mailchimp signup.
+
+## D-024 — English-only Employer header — approved
+
+Owner explicitly requested that every Employer page omit the English/Español selector. Do not render the desktop language menu or mobile language branch on routes classified as Employers, including future Employer pages. Career Seekers and shared-page language controls remain unchanged. No copy, URLs or translations changed.
+
+## D-025 — Spanish navigation to English Employer content — approved
+
+Owner explicitly requested retaining “Empleadores” as the Spanish top-level label, linking it to /employers/, and displaying the English Employer mega-menu labels/destinations. Apply the same English child navigation on mobile. Use the English desktop Employer menu as the shared source for mobile links too, correcting the legacy mobile Employer FAQ destination to /faqs/ and including all canonical menu links. English fragments carry lang=en while the Spanish top-level label remains Spanish. Raw Spanish source copy remains unchanged; this is an explicit navigation-only override.
+
+## D-026 — Addressable privacy choices — approved 2026-11-19
+
+Owner approved legacy privacy-preference links opening the existing Privacy choices dialog on the corresponding EN/ES policy page. Add a stable privacy-choices fragment to the existing footer control and open the unchanged dialog on policy-page deep links. Preserve language, focus restoration, saved consent, GPC/DNT and default-denied behavior; no consent is granted by navigation. No policy text, visual styling or new Spanish string changes.
+
+## Training finder — approved 2026-11-20
+
+Owner approved a ZIP-radius/city/county/name finder on `/cna-training-providers/` and `/es/programa-cna-2/`. Add a pale-blue search panel, responsive facility cards, Call/Get directions actions and incremental results within the Earn and Learn section. Benefit: nearby partners are discoverable without opening the spreadsheet. Existing training-path copy, original list link, CDPH resources, URLs and metadata stay intact. No embedded map in this first version. Owner separately approved three Census-verified county corrections and labeled ZIP-area distances for five non-unique address matches.
+
+Training finder placement update — approved 2026-11-20: place the finder after the complete Path Option II / Self-Funded resources block in both languages, so visitors see both training paths before using the finder. Owner requested merge/publication with this adjustment.
+
+## Standalone training finder — approved 2026-11-20
+
+Owner requested moving the finder from the training-providers page to its own "Find a Training Facility" page, replacing all site links to the supplied Google partner spreadsheet, and adding Earn and Learn filtering/card badges. Implement English `/find-a-training-facility/` and Spanish `/es/encuentra-un-centro-de-capacitacion/`, with the existing site header/footer and a solid header on these white-background pages. Existing training-provider pages retain all Path I/II content, but no embedded finder. Retain their `#training-finder` anchor at the updated partner-link section so previous deep links still lead to the finder destination. Benefit: a directly accessible directory that can expand to additional facilities/program types.
+
+Standalone finder blue header — approved 2026-11-20: owner requested the same blue patterned title banner as the other pages. Reuse the training-providers gradient (#00347D → #0159D3) and existing layered-waves SVG, with white title/logo/navigation over the banner, in EN/ES. Keep the finder form and results below the banner; restore the standard solid header on scroll.
+
+## Expanded training categories — approved 2026-11-20
+
+Owner requested all supplied CDPH online, community-based and facility-based programs in the finder. Add a Training type selector and corresponding card badges in both languages. Online provider cards show their source clinical cities/counties, website/contact links and expandable notes, without inventing physical campus coordinates. Keep confirmed Earn and Learn labels separate from training type. Preserve the approved blue header and existing responsive cards.
+
+## CNA Program finder CTAs — approved 2026-11-20
+
+Owner requested one pill per training path on /certified-nurse-assistant-program/: both read “Find a Training Facility Near You” and lead to /find-a-training-facility/. Replace Path 2’s three separate provider-type buttons with the single existing styled pill. Benefit: one clear route to the directory with all training types.
+
+## Finder type and menu update — approved 2026-11-20
+
+Owner requested Earn and Learn as a Training type dropdown choice in EN/ES, replacing the separate Earn and Learn-only checkbox. Selecting it includes only the 71 confirmed partners, with normal geography/keyword filters still applied. Add Find a Training Facility beneath Career Seekers / CNA Resources on desktop and in mobile Resources, using each language’s existing finder title and route. No facility classifications or program claims change.
+
+## Shared carousel motion controls — approved 2026-12-01
+
+Owner requested automatic continuous looping and left/right arrows on all carousels, hover pause, and removal of individual pause buttons. Owner then approved one footer text control beside privacy links: Pause automatic slides / Resume automatic slides. Implement persistent session-wide pause, independent hover/focus pauses and device reduced-motion handling. Keep arrows visible (disabled if all slides fit); no automatic movement when there is nothing to reveal. Loop by rotating real slides after each movement rather than scrolling backwards through the collection, without cloned content/duplicate IDs. This approval addresses tracker carousel notes only; other workbook questions remain open.
+
+## QCHF logo refresh — approved 2026-11-23
+
+Owner supplied 2026QCHF_New_Logo_White.png and requested replacing the QCHF logo wherever used. The shared footer is the only active logo placement and covers EN/ES plus English Employers. Use a lossless transparent WebP at 720×196, displayed at 240px wide with responsive containment and correct aspect ratio. Existing logo alternative text and foundation destination remain. Keep archived source assets/uploads intact. Benefit: current branding with sharper, legible footer sizing and smaller transfer size.
+
+
+## D-034 — QA feedback workbook round 1 (approved, 2026-12-01)
+
+Owner approved implementation of the remaining internal QA tracker, with clarification decisions in decisions-needed.md. Benefit: clearer navigation, consistent video activation, fewer empty information cells, and more accurate resources. Apply balanced Employer benefits (three then four at desktop), visibly linked career headings, consistent round play controls, all videos click-to-load in full-screen lightboxes, updated CUSP timeline, Spanish toolkit cover, and a simple English Contact Us page. Preserve mobile responsiveness and the published carousel behavior. Source-style contrast/color-only-link exceptions under D-004 remain reported, not silently recolored.
+
+
+## QA tracker round 2 — approved 2026-12-04
+
+QA tracker round 2: approved play-control proportions, natural career-card wrapping, removal of misleading hover decoration from nonlinked Spanish headings, and removal of the two explicitly named Employer Resources blocks and their directory carousel entry. Other Employer videos and Spanish carousel arrows remain on hold.

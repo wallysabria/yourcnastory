@@ -10,10 +10,11 @@ export default defineConfig({
   },
   projects: [
     { name: 'content', testMatch: 'content.spec.ts' },
-    { name: 'unit', testMatch: /(?:routing|signup|privacy|chatbot)\.spec\.ts/ },
+    { name: 'unit', testMatch: /(?:routing|signup|privacy|chatbot|chatbot-storage|training-finder-unit)\.spec\.ts/ },
     {
       name: 'chromium',
-      testMatch: /(?:layout|interactions|consent|seo|addon)\.spec\.ts/,
+      testMatch:
+        /(?:qa-feedback|layout|interactions|consent|seo|addon|employers|cusp-refresh|awards-refresh|gsc-cleanup|training-finder|carousel-motion)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 1000 } },
     },
   ],

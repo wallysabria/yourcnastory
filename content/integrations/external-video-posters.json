@@ -4,13 +4,52 @@
     "url": "https://i.ytimg.com/vi/P6pGtAGBfD8/hqdefault.jpg",
     "path": "/images/content/community-resources-youtube-introduction.jpg",
     "bytes": 11949,
-    "sha256": "5012eb05250544f6d36df925406cb3b66d717793c158f15bf473f40bf6bbbe4b"
+    "sha256": "5012eb05250544f6d36df925406cb3b66d717793c158f15bf473f40bf6bbbe4b",
+    "mode": "inline"
   },
   {
     "videoId": "jXHcMcXPpDE",
     "url": "https://i.ytimg.com/vi/jXHcMcXPpDE/hqdefault.jpg",
     "path": "/images/content/community-resources-youtube-careers.jpg",
     "bytes": 8470,
-    "sha256": "c9a819d9e6ca6551fe3173cba1ec09f82dc8bb0a65ea3cb24deab80784df5308"
+    "sha256": "c9a819d9e6ca6551fe3173cba1ec09f82dc8bb0a65ea3cb24deab80784df5308",
+    "mode": "inline"
+  },
+  {
+    "videoId": "aTyd4jfB0OY",
+    "url": "https://i.ytimg.com/vi/aTyd4jfB0OY/maxresdefault.jpg",
+    "path": "/images/content/cusp-successful-implementation-youtube.jpg",
+    "bytes": 75640,
+    "sha256": "493895e45662c654794c3a7124ca8382511ce17d29b06c5fc6d1c3cab561d277",
+    "mode": "lightbox",
+    "sourcePage": "/cusp-upskilling/",
+    "sourceWidget": "731d597"
+  },
+  {
+    "videoId": "u57NKWBtly4",
+    "url": "https://i.ytimg.com/vi/u57NKWBtly4/maxresdefault.jpg",
+    "path": "/images/content/employer-program-overview-youtube.jpg",
+    "bytes": 77323,
+    "sha256": "c68ae39f914db09e2b517bc054096116fb599c6f16e933c629d365f06cf0cfe6",
+    "mode": "lightbox",
+    "sourcePage": "/employers/"
+  },
+  {
+    "videoId": "rkUeBvfv-Vc",
+    "url": "https://i.ytimg.com/vi/rkUeBvfv-Vc/maxresdefault.jpg",
+    "path": "/images/content/employer-program-benefits-youtube.jpg",
+    "bytes": 77607,
+    "sha256": "c4f180a45f0791d0904938de58bcb9e10907c8ba5599ef757c0334486801313e",
+    "mode": "lightbox",
+    "sourcePage": "/employers/"
+  },
+  {
+    "videoId": "Re_NAsAbiBE",
+    "url": "https://i.ytimg.com/vi/Re_NAsAbiBE/hqdefault.jpg",
+    "path": "/images/content/train-and-gain-overview-youtube.jpg",
+    "bytes": 17153,
+    "sha256": "842a28d561ebe47f5fed725051d6e752d18098af0c811cd3a29c05a3f174eb1a",
+    "mode": "lightbox",
+    "sourcePage": "/train-and-gain/"
   }
 ]

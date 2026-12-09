@@ -1,5 +1,9 @@
 # Spanish review log
 
+## Current interface review status — owner approved 2026-12-01
+
+The owner approved all Spanish interface wording previously presented as-is, including the existing search, forms, consent controls, training finder/navigation and carousel controls through this date. Earlier pending-review labels for those interface strings are superseded by this approval. No wording changes are requested. This does not approve future strings, resolve the separate Spanish page-copy feedback, or replace final privacy/disclosure sign-off.
+
 Spanish copy is frozen (`CLAUDE.md` §4.2). This log records anything that looks off so native
 speakers can review it later. **Logging never changes the site.**
 
@@ -208,3 +212,152 @@ New Spanish UI strings; owner-supplied question labels retained exactly. Editori
 - questions.2: ¿Qué habilidades necesito para convertirme en asistente de enfermería certificado (CNA)?
 - questions.3: ¿Cuánto cuesta la capacitación para ser auxiliar de enfermería certificado?
 - questions.4: ¿Qué es el programa de Earn and Learn?
+## Phase 8 — 2026-11-16
+
+No Spanish Employer pages or new Spanish UI strings added. Historical route reservations unchanged; unavailable Spanish Employer counterpart links are omitted from emitted hreflang. Carousel accessible names use existing source text, not new translations.
+
+## D-020 — CUSP refresh
+
+English CUSP page only; no Spanish page or interface string changes. Original source titles provide accordion labels.
+
+## D-022 — Awards refresh
+
+English Employer page only. No Spanish page, translation, or interface changes. The approved new English navigation label is “Jump to an award”.
+
+## Phase 8 remaining English pages
+
+Employers, Train and Gain and Advocate migrated in English only. No Spanish content, translation or interface strings added. Spanish Employer route reservations remain inactive, and no unavailable counterpart is emitted in hreflang.
+
+## D-024 — Employer language controls
+
+English-only Employer routes now omit desktop and mobile language controls. No Spanish strings, translations or content changed; Career Seekers/shared language controls remain unchanged.
+
+## D-025 — owner-approved navigation exception
+
+Keep “Empleadores” as the Spanish menu title; route it to /employers/ and reuse English Employer submenu headings, labels and destinations on desktop/mobile. The Spanish source JSON is retained unchanged; only rendered navigation is overridden. No Spanish page-body, Career Seekers menu, footer or translation edits.
+
+## Search Console privacy/FAQ aliases — 2026-11-19
+
+Owner approved the singular Spanish FAQ alias and Spanish privacy-preference aliases. Reuse the existing Spanish policy page and privacy UI verbatim; no new or changed Spanish strings. Retired Vietnamese/Chinese preferences open English privacy controls.
+
+## Training finder interface — 2026-11-20
+
+New bilingual finder approved by owner. Existing frozen Spanish page copy is unchanged. All new interface strings below are stored in `content/ui/training-finder.json`; approval of implementation is not native-language sign-off.
+
+| Key | Exact Spanish string | Review |
+| --- | --- | --- |
+| `eyebrow` | EARN AND LEARN | New interface string; native-language review pending |
+| `title` | Encuentra capacitación cerca de ti | New interface string; native-language review pending |
+| `intro` | Explora los centros asociados al programa Earn and Learn de CNAP. Ingresa tu código postal para encontrar centros cercanos o busca por ciudad, condado o nombre del centro. | New interface string; native-language review pending |
+| `zip` | Tu código postal | New interface string; native-language review pending |
+| `zipHint` | Opcional. Usa un código postal de 5 dígitos o ZIP+4. | New interface string; native-language review pending |
+| `radius` | Distancia | New interface string; native-language review pending |
+| `within` | A menos de {miles} millas | New interface string; native-language review pending |
+| `query` | Nombre del centro o palabra clave | New interface string; native-language review pending |
+| `city` | Ciudad | New interface string; native-language review pending |
+| `county` | Condado | New interface string; native-language review pending |
+| `allCities` | Todas las ciudades | New interface string; native-language review pending |
+| `allCounties` | Todos los condados | New interface string; native-language review pending |
+| `search` | Buscar capacitación | New interface string; native-language review pending |
+| `searching` | Buscando centros… | New interface string; native-language review pending |
+| `clear` | Borrar filtros | New interface string; native-language review pending |
+| `results` | Centros de capacitación asociados | New interface string; native-language review pending |
+| `count` | Se muestran {shown} de {count} centros | New interface string; native-language review pending |
+| `near` | A menos de {radius} millas del código postal {zip} | New interface string; native-language review pending |
+| `all` | Explora todos los centros de la lista | New interface string; native-language review pending |
+| `distance` | Distancia aprox.: {miles} mi | New interface string; native-language review pending |
+| `approximate` | Las distancias son aproximadas y se miden en línea recta desde un punto representativo de tu área postal. No son distancias por carretera. | New interface string; native-language review pending |
+| `zipDistance` | La distancia usa el área postal del centro; su ubicación exacta no está verificada. | New interface string; native-language review pending |
+| `notice` | Esta no es una lista completa de los programas Earn and Learn de California. Los centros pueden retirarse del programa o cambiar su disponibilidad. Comunícate con cada centro para confirmar las oportunidades de capacitación, los horarios y los requisitos. | New interface string; native-language review pending |
+| `privacy` | Tu código postal y tu búsqueda permanecen en este navegador. No necesitas dar permiso de ubicación. | New interface string; native-language review pending |
+| `call` | Llamar | New interface string; native-language review pending |
+| `callFacility` | Llamar a {name} | New interface string; native-language review pending |
+| `directions` | Cómo llegar | New interface string; native-language review pending |
+| `directionsFacility` | Cómo llegar a {name} (se abre en una pestaña nueva) | New interface string; native-language review pending |
+| `more` | Mostrar más centros | New interface string; native-language review pending |
+| `empty` | No hay centros que coincidan con estos filtros. | New interface string; native-language review pending |
+| `emptyHelp` | Prueba una distancia mayor, elige otra ciudad o condado, o borra los filtros para explorar todos los centros. | New interface string; native-language review pending |
+| `invalidZip` | Ingresa un código postal válido de 5 dígitos o ZIP+4, o deja el campo vacío para explorar la lista. | New interface string; native-language review pending |
+| `unknownZip` | No pudimos localizar esa área postal. Algunos códigos postales no tienen un área del Censo. Prueba un código cercano o deja el campo vacío y busca por ciudad o condado. | New interface string; native-language review pending |
+| `loadError` | La búsqueda por código postal no está disponible en este momento. Inténtalo de nuevo o deja el campo vacío para buscar por ciudad o condado. | New interface string; native-language review pending |
+| `noScript` | Activa JavaScript para filtrar esta lista o usa la lista original de centros de capacitación enlazada arriba. | New interface string; native-language review pending |
+
+## Standalone training finder — 2026-11-20
+
+Owner requested a dedicated page and Earn and Learn filter/badges. New/updated interface wording for `/es/encuentra-un-centro-de-capacitacion/` follows; existing Spanish source-page labels and copy are unchanged (only the explicitly requested link destinations change).
+
+| Key | Exact Spanish text | Status |
+| --- | --- | --- |
+| `eyebrow` | CAPACITACIÓN DE CNA | Native review pending |
+| `title` | Encuentra un centro de capacitación | Native review pending |
+| `intro` | Encuentra un centro de capacitación de CNA cerca de ti. Busca por código postal, ciudad, condado o nombre del centro y filtra las opciones de Earn and Learn. | Native review pending |
+| `results` | Centros de capacitación | Native review pending |
+| `notice` | Este directorio no es una lista completa de los programas de capacitación de CNA de California. La participación y la disponibilidad pueden cambiar. Comunícate con cada centro para confirmar las oportunidades de capacitación, los horarios y los requisitos. | Native review pending |
+| `noScript` | Activa JavaScript para filtrar los centros. También puedes usar los enlaces de contacto de los centros que aparecen en esta página. | Native review pending |
+| `earnAndLearnOnly` | Solo Earn and Learn | Native review pending |
+| `earnAndLearn` | Earn and Learn | Native review pending |
+
+## CDPH finder categories — 2026-11-20
+
+New or revised Spanish interface strings below require native review. Facility names, source addresses, clinical locations and original CDPH notes remain in their source language.
+
+| Key                 | Exact Spanish text                                                                                                                                                                                                        | Status                |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `near`              | Centros con ubicación cartográfica a menos de {radius} millas del código postal {zip}                                                                                                                                     | Native review pending |
+| `trainingType`      | Tipo de capacitación                                                                                                                                                                                                      | Native review pending |
+| `allTypes`          | Todos los tipos de capacitación                                                                                                                                                                                           | Native review pending |
+| `online`            | Capacitación en línea                                                                                                                                                                                                     | Native review pending |
+| `communityBased`    | Capacitación comunitaria                                                                                                                                                                                                  | Native review pending |
+| `facilityBased`     | Capacitación en centros                                                                                                                                                                                                   | Native review pending |
+| `clinicalLocations` | Lugares de práctica clínica                                                                                                                                                                                               | Native review pending |
+| `clinicalCities`    | Ciudades de práctica clínica                                                                                                                                                                                              | Native review pending |
+| `clinicalCounties`  | Condados de práctica clínica                                                                                                                                                                                              | Native review pending |
+| `onlineDescription` | Teoría en línea con prácticas clínicas presenciales. Comunícate con el proveedor para confirmar el lugar de las prácticas y los requisitos de asistencia.                                                                 | Native review pending |
+| `onlineSearchNote`  | También se muestran proveedores en línea y centros sin ubicación cartográfica. No se limitan por el filtro de millas ni se ordenan por distancia. Usa la ciudad o el condado para acotar las áreas de servicio indicadas. | Native review pending |
+| `onlineOnlyNote`    | Los proveedores en línea se filtran por las áreas de práctica clínica indicadas, no por distancia. La fuente no proporciona una dirección para cada lugar de práctica.                                                    | Native review pending |
+| `unmappedLocation`  | No hay una distancia disponible para esta dirección. Comunícate con el centro para confirmar su ubicación.                                                                                                                | Native review pending |
+| `website`           | Visitar sitio web                                                                                                                                                                                                         | Native review pending |
+| `websiteFacility`   | Visitar el sitio web de {name} (se abre en una pestaña nueva)                                                                                                                                                             | Native review pending |
+| `sourceNote`        | Nota de CDPH en inglés (confirma la situación actual)                                                                                                                                                                     | Native review pending |
+| `alsoListedAs`      | También aparece como                                                                                                                                                                                                      | Native review pending |
+
+## Finder navigation and type selector — 2026-11-20
+
+Reused existing interface label “Encuentra un centro de capacitación” for the requested Spanish menu link and “Earn and Learn” for the Training type choice. Removed the separate “Solo Earn and Learn” checkbox label. No newly translated strings. Existing native-review status remains pending.
+
+## Carousel footer control — 2026-12-01
+
+New interface strings, native review pending: “Pausar las diapositivas automáticas”; “Reanudar las diapositivas automáticas”; “Diapositivas automáticas pausadas por la configuración del dispositivo”. Added to content/ui/widgets.json. No existing Spanish page copy changed.
+
+
+## QA tracker corrections approved — 2026-12-01
+
+Owner authorized the remaining workbook corrections: “¿Por qué elegir? Earn and Learn” → “¿Por qué elegir Earn and Learn?”; “Gana y Aprende” → “Earn and Learn”; retain Spanish certification labels as plain text without the unavailable Spanish page links. Spanish nursing FAQ links now point to the correct existing LVN/RN sections, and long-term-care cards deep-link to their matching headings. Existing “Contacto” is reused for the English contact-page destination; no new translation invented. Spanish campaign pages retain captured public copy. Toolkit preview/download now use the already-listed Spanish toolkit.
+
+
+## QA tracker round 2 — approved 2026-12-04
+
+Owner-approved tracker round 2, Spanish tab row 21: replace linked labels Enfermero Vocacional with Enfermera Vocacional con Licencia, and Enfermero Registrado with Enfermera Registrada. Rows 20/22/23: remove timeline download control and route campaign provider buttons to the existing Spanish finder. Row 8 arrow change remains on hold.
+
+
+## Spanish interface review 3 — owner-approved 2026-12-07
+
+Owner approved all 15 supplied wording edits and authorized lint, merge and publication. Source: QCHF Content and Privacy Review and Approval-3.docx. Privacy strings and all unedited strings remain unchanged.
+
+| Group | Key | Previous | Approved |
+|---|---|---|---|
+| Signup messages | accepted | Se recibió el envío de prueba. No se creó ninguna suscripción. | Envío de prueba recibido. No se creó ninguna suscripción. |
+| Signup messages | name | Escribe tu nombre. | Ingresa tu nombre. |
+| Signup messages | zip | Escribe un código postal válido. | Ingresa un código postal válido. |
+| Signup messages | email | Escribe una dirección de correo electrónico válida. | Ingresa un correo electrónico válido. |
+| Signup messages | phone | Escribe un número de teléfono válido con el código del país. | Ingresa un teléfono válido con el código del país. |
+| Signup messages | required | Este campo es obligatorio. | Campo obligatorio. |
+| Search messages | unavailable | La búsqueda no está disponible. Inténtalo de nuevo. | Búsqueda no disponible. Inténtalo de nuevo. |
+| Video and page controls | previous | Diapositiva anterior | Anterior |
+| Video and page controls | next | Diapositiva siguiente | Siguiente |
+| Video and page controls | playVideo | Reproducir video | Reproducir |
+| Video and page controls | closeVideo | Cerrar video | Cerrar |
+| Video and page controls | expandContents | Expandir tabla de contenido | Expandir tabla |
+| Video and page controls | collapseContents | Contraer tabla de contenido | Contraer tabla |
+| Menu and navigation controls | closeMenu | Cerrar menú | Cerrar |
+| Menu and navigation controls | openMenu | Abrir menú | Abrir |

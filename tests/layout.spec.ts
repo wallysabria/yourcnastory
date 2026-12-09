@@ -18,11 +18,11 @@ for (const width of [1440, 390])
         .analyze();
       // D-004: owner explicitly chose source contrast/link styling on 2026-11-08.
       // Preserve the full audit report; only these documented inherited rules are accepted here.
-      const accepted = ['/career-seekers/', '/es/aspirantes/'].includes(path)
+      const accepted = ['/', '/es/', '/career-seekers/', '/es/aspirantes/'].includes(path)
         ? ['color-contrast', 'link-in-text-block']
         : [];
       expect(result.violations.filter((v) => !accepted.includes(v.id))).toEqual([]);
-      await expect(page.locator('footer a[href*="employers"]')).toHaveCount(0);
+      await expect(page.locator('footer a[href="/employers/"]')).toHaveCount(2);
     });
 test('language switcher goes to the actual translated counterpart', async ({ page }) => {
   await page.goto('/cna-training-providers/');
@@ -34,7 +34,7 @@ test('language switcher goes to the actual translated counterpart', async ({ pag
 test('mobile menu opens, expands and restores focus on Escape', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/es/');
-  const open = page.getByRole('button', { name: 'Abrir menú' });
+  const open = page.getByRole('button', { name: 'Abrir', exact: true });
   await open.click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();

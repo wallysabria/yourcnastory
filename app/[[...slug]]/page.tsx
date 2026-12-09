@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 /* eslint-disable @next/next/no-css-tags -- Audited route-specific CSS uses React stylesheet precedence and resource deduplication. */
 import { structuredData, serializeStructuredData } from '@/lib/structured-data';
 import { contentAt } from '@/lib/content-pages';
@@ -9,7 +11,16 @@ import type { CSSProperties } from 'react';
 import type { ContentNode } from '@/lib/content-schema';
 import { notFound } from 'next/navigation';
 import { metadataFor } from '@/lib/metadata';
-import { renderableRoutes, routeAt } from '@/lib/routing';
+import { renderableRoutes, routeAt, canRender } from '@/lib/routing';
+const cuspStyles = readFileSync(path.join(process.cwd(), 'public/styles/cusp-refresh.css'), 'utf8');
+const awardsStyles = readFileSync(
+  path.join(process.cwd(), 'public/styles/awards-refresh.css'),
+  'utf8',
+);
+const trainingFinderStyles = readFileSync(
+  path.join(process.cwd(), 'public/styles/training-finder.css'),
+  'utf8',
+);
 export const dynamicParams = false;
 export function generateStaticParams() {
   return renderableRoutes().map((route) => ({ slug: route.path.split('/').filter(Boolean) }));
@@ -22,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
 export default async function Page({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug = [] } = await params;
   const route = routeAt('/' + slug.join('/'));
-  if (!route || route.section === 'employers') notFound();
+  if (!route || !canRender(route)) notFound();
   const page = contentAt(route.path);
   if (!page) notFound();
   const layout = (layouts as unknown as Record<string, PageLayout>)[route.path];
@@ -37,10 +48,11 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
     node.type === 'text' ? node.value : node.children.map(nodeText).join('');
   function collect(node: ContentNode, key: string) {
     if (node.type !== 'element') return;
-    if (/^h[1-6]$/.test(node.tag)) {
+    if ((node.source?.classes || '').split(/\s+/).includes('the7-e-tab-title')) return;
+    if (/^h[1-6]$/.test(node.tag) && nodeText(node).trim()) {
       headingEntries.push({
         key,
-        level: Number(node.tag[1]),
+        level: route!.path === '/cnap-awards/' && node.tag === 'h6' ? 2 : Number(node.tag[1]),
         text: nodeText(node),
         tag: node.tag,
         id: node.attrs.id,
@@ -92,9 +104,26 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
       {(styleBundles as Record<string, string[]>)[route.path].map((url) => (
         <link key={url} rel="stylesheet" href={url} precedence="source-content" />
       ))}
+      {route.path === '/cusp-upskilling/' && (
+        <style data-cusp-refresh dangerouslySetInnerHTML={{ __html: cuspStyles }} />
+      )}
+      {route.path === '/cnap-awards/' && (
+        <style data-awards-refresh dangerouslySetInnerHTML={{ __html: awardsStyles }} />
+      )}
+      {route.template === 'training-finder' && (
+        <style data-training-finder dangerouslySetInnerHTML={{ __html: trainingFinderStyles }} />
+      )}
       <div className="source-document">
         <div
-          className={'page-content ' + layout.bodyClasses}
+          className={
+            'page-content ' +
+            layout.bodyClasses +
+            (route.path === '/cusp-upskilling/'
+              ? ' cusp-refresh'
+              : route.path === '/cnap-awards/'
+                ? ' awards-refresh'
+                : '')
+          }
           style={style}
           data-template={layout.template}
           data-pagefind-body
@@ -106,6 +135,7 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
                 ? block.nodes.map((node, i) =>
                     renderSourceNode(node, String(i), {
                       locale: route.locale,
+                      trainingProviderPage: route.id === '/cna-training-providers/',
                       layout,
                       headings,
                       toc,

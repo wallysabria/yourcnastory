@@ -1,10 +1,23 @@
+import { TrainingFinder } from './training-finder';
+import trainingData from '@/content/training/facilities.json';
+import employerUi from '@/content/ui/employer-placeholder.json';
+import { AwardNavigation } from './award-navigation';
+import Image from 'next/image';
+import { youtubeVideoId } from '@/lib/youtube';
+import { EmployerTabs } from './employer-tabs';
+import { ExternalFrame } from './external-frame';
 import { externalLinkAttributes, secureNewTabRel } from '@/lib/external-links';
-import { InlineVideo } from './inline-video';
 import videoPosters from '@/content/integrations/external-video-posters.json';
 import { isLegacyChat } from '@/lib/legacy-ui';
 import { createElement, type ReactNode } from 'react';
 import type { ContentNode, Locale } from '@/lib/content-schema';
-import { routes, reservedRoutes, employersEnabled, normalizePath } from '@/lib/routing';
+import {
+  routes,
+  reservedRoutes,
+  employersEnabled,
+  normalizePath,
+  isLinkDisabled,
+} from '@/lib/routing';
 import {
   AccordionItem,
   Carousel,
@@ -26,6 +39,8 @@ export type PageLayout = {
   nodes: Record<string, NodeLayout>;
 };
 type Context = {
+  trainingProviderPage?: boolean;
+  inFaqAnswer?: boolean;
   locale: Locale;
   layout: PageLayout;
   widgetSettings?: Record<string, unknown>;
@@ -86,6 +101,48 @@ const tagNames = new Set(
 export function renderSourceNode(node: ContentNode, key: string, ctx: Context): ReactNode {
   if (node.type === 'text') return node.value;
   if (isLegacyChat(node)) return null;
+  if (node.attrs['data-training-finder'] === 'true')
+    return <TrainingFinder key={key} locale={ctx.locale} facilities={trainingData.facilities} />;
+  if (node.tag === 'iframe') {
+    try {
+      const url = new URL(node.attrs.src);
+      if (url.hostname === 'player.vimeo.com' && url.protocol === 'https:')
+        return (
+          <VideoTrigger
+            key={key}
+            locale={ctx.locale}
+            url={url.href}
+            className="native-video-poster"
+          >
+            <Image
+              src="/images/content/employer-resources-vimeo.jpg"
+              alt=""
+              width={640}
+              height={360}
+              sizes="(max-width: 767px) 100vw, 640px"
+            />
+            <span className="native-video-play" aria-hidden="true">
+              ▶
+            </span>
+          </VideoTrigger>
+        );
+      if (
+        url.protocol === 'https:' &&
+        ['forms.office.com', 'player.vimeo.com'].includes(url.hostname)
+      )
+        return (
+          <ExternalFrame
+            key={key}
+            src={url.href}
+            title={
+              node.attrs.title ||
+              (url.hostname === 'forms.office.com' ? 'CNAP Application' : 'CNAP video')
+            }
+          />
+        );
+    } catch {}
+    return null;
+  }
   const headingLevel = ctx.headings?.[key] || 0;
   const extra = ctx.layout.nodes[key] || { attrs: {} };
   const raw = extra.attrs;
@@ -105,8 +162,100 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
   const settings = setting(raw);
   const widgetSettings = raw['data-widget_type'] ? settings : ctx.widgetSettings;
   const context = { ...ctx, widgetSettings };
-  const children = (inContext = context) =>
-    node.children.map((child, i) => renderSourceNode(child, key + '.' + i, inContext));
+  const isAwards = ctx.layout.bodyClasses.split(/\s+/).includes('page-id-95275');
+  const awardCards = ['ae6e84a', 'fc8b74f', 'f7198d0', '6baacc9', 'e4e7e1a', '1b85b90', 'f727979'];
+  const children = (inContext = context) => {
+    const rendered = node.children.map((child, i) =>
+      renderSourceNode(child, key + '.' + i, inContext),
+    );
+    if (isAwards && raw['data-elementor-id'] === '95275') {
+      const start = node.children.findIndex(
+        (n) => n.type === 'element' && n.source?.elementorId === 'a9f540c',
+      );
+      const end =
+        node.children.findIndex(
+          (n) => n.type === 'element' && n.source?.elementorId === 'f727979',
+        ) + 1;
+      if (start >= 0 && end > start)
+        return [
+          ...rendered.slice(0, start),
+          <div className="awards-scope" key="awards-scope">
+            {rendered.slice(start, end)}
+          </div>,
+          ...rendered.slice(end),
+        ];
+    }
+    return rendered;
+  };
+  if (isAwards && node.source?.elementorId === 'a9f540c') {
+    const items: { label: string; id: string }[] = [];
+    const scan = (n: ContentNode) => {
+      if (n.type !== 'element') return;
+      if (n.tag === 'a' && n.attrs.href) {
+        const url = new URL(n.attrs.href, 'https://yourcnastory.org');
+        if (url.hash)
+          items.push({ label: texts(n).trim(), id: decodeURIComponent(url.hash.slice(1)) });
+      }
+      n.children.forEach(scan);
+    };
+    scan(node);
+    return <AwardNavigation key={key} items={items} />;
+  }
+  if (isAwards && node.tag === 'h6') {
+    const paragraph = node.children.findIndex((n) => n.type === 'element' && n.tag === 'p');
+    const limit = paragraph < 0 ? node.children.length : paragraph;
+    const double = node.children.findIndex((n, i) => {
+      const next = node.children[i + 1];
+      return (
+        i < limit &&
+        n.type === 'element' &&
+        n.tag === 'br' &&
+        next?.type === 'element' &&
+        next.tag === 'br'
+      );
+    });
+    const end = double >= 0 ? double : limit;
+    const body = paragraph >= 0 ? paragraph : double >= 0 ? double + 2 : limit;
+    return (
+      <div key={key} className="award-title-group">
+        <h2 id={node.attrs.id} className="award-title">
+          {node.children.slice(0, end).map((c, i) => renderSourceNode(c, key + '.' + i, context))}
+        </h2>
+        {body < node.children.length && (
+          <div className="award-definitions">
+            {node.children
+              .slice(body)
+              .map((c, i) => renderSourceNode(c, key + '.' + (body + i), context))}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (ctx.layout.bodyClasses.includes('page-id-96540') && node.source?.elementorId === '9d50f65') {
+    const cards: { node: ContentNode; path: string }[] = [];
+    let heading: { node: ContentNode; path: string } | undefined;
+    const scan = (n: ContentNode, path: string) => {
+      if (n.type !== 'element') return;
+      if (!heading && /^h[1-6]$/.test(n.tag) && texts(n).trim()) heading = { node: n, path };
+      if (has(n, 'wf-cell')) {
+        cards.push({ node: n, path });
+        return;
+      }
+      n.children.forEach((c, i) => scan(c, path + '.' + i));
+    };
+    scan(node, key);
+    return (
+      <section key={key} id={node.attrs.id} className="cusp-benefits">
+        <div className="cusp-benefits-inner">
+          {heading && renderSourceNode(heading.node, heading.path, context)}
+          <div className="cusp-benefit-grid">
+            {cards.map((c) => renderSourceNode(c.node, c.path, context))}
+          </div>
+        </div>
+      </section>
+    );
+  }
   if (!tagNames.has(tag)) return children();
   if (raw['data-widget_type'] === 'table-of-contents.default') {
     const title = first(node, (n) => n.type === 'element' && has(n, 'elementor-toc__header-title'));
@@ -122,32 +271,136 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
       />
     );
   }
-  if (has(node, 'elementor-background-video-container')) return null;
-  if (tag === 'img' && raw['data-uuid'])
+  if (has(node, 'the7-e-tabs-wrapper')) {
+    const nav = first(node, (n) => has(n, 'the7-e-tabs-nav'));
+    const titles =
+      nav?.type === 'element' ? nav.children.filter((n) => has(n, 'the7-e-tab-title')) : [];
     return (
-      <InlineVideo
+      <EmployerTabs
         key={key}
-        locale={ctx.locale}
-        src={'https://play.vidyard.com/' + encodeURIComponent(raw['data-uuid']) + '.html'}
-        poster={localAsset(
-          node.attrs.src || 'https://play.vidyard.com/' + raw['data-uuid'] + '.jpg',
-        )}
+        presentation={
+          ctx.layout.bodyClasses.includes('page-id-96540') && titles.length > 3
+            ? 'accordion'
+            : 'tabs'
+        }
+        items={titles.flatMap((title) => {
+          if (title.type !== 'element') return [];
+          const panel = first(
+            node,
+            (n) => n.type === 'element' && n.attrs.id === title.attrs['aria-controls'],
+          );
+          if (panel?.type !== 'element') return [];
+          const locate = (
+            root: ContentNode,
+            target: ContentNode,
+            path: string,
+          ): string | undefined =>
+            root === target
+              ? path
+              : root.type === 'element'
+                ? root.children.map((c, i) => locate(c, target, path + '.' + i)).find(Boolean)
+                : undefined;
+          const panelKey = locate(node, panel, key)!;
+          return [
+            {
+              title: texts(title),
+              titleId: title.attrs.id,
+              panelId: panel.attrs.id,
+              body: panel.children.map((c, i) =>
+                renderSourceNode(c, panelKey + '.' + i, {
+                  ...context,
+                  inFaqAnswer: ctx.layout.template === 'faq-accordion',
+                }),
+              ),
+            },
+          ];
+        })}
       />
     );
+  }
+  if (has(node, 'elementor-background-video-container')) return null;
+  if (
+    tag === 'img' &&
+    ctx.layout.bodyClasses.includes('page-id-101518') &&
+    (node.attrs.src || '').includes('director-of-nursing-')
+  )
+    return (
+      <VideoTrigger
+        key={key}
+        locale={ctx.locale}
+        url="https://www.youtube.com/embed/FzwwEP8ancI?rel=0"
+        className="native-video-poster"
+      >
+        <Image
+          src="/images/content/train-and-gain-matt-youtube.jpg"
+          alt=""
+          width={1280}
+          height={720}
+          sizes="(max-width: 767px) 100vw, 480px"
+        />
+        <span className="native-video-play" aria-hidden="true">
+          ▶
+        </span>
+      </VideoTrigger>
+    );
+  if (tag === 'img' && raw['data-uuid'])
+    return (
+      <VideoTrigger
+        key={key}
+        locale={ctx.locale}
+        url={'https://play.vidyard.com/' + encodeURIComponent(raw['data-uuid']) + '.html'}
+        className="native-video-poster"
+      >
+        <Image
+          src={localAsset(
+            node.attrs.src || 'https://play.vidyard.com/' + raw['data-uuid'] + '.jpg',
+          )}
+          alt=""
+          width={640}
+          height={360}
+          sizes="(max-width: 767px) 100vw, 640px"
+        />
+        <span className="native-video-play" aria-hidden="true">
+          ▶
+        </span>
+      </VideoTrigger>
+    );
   if (has(node, 'elementor-video') && widgetSettings?.video_type === 'youtube') {
-    const id = new URL(String(widgetSettings.youtube_url)).pathname.split('/').pop();
+    const id = youtubeVideoId(String(widgetSettings.youtube_url));
     const poster = videoPosters.find((item) => item.videoId === id);
     if (poster)
       return (
-        <InlineVideo
+        <VideoTrigger
           key={key}
           locale={ctx.locale}
-          src={'https://www.youtube.com/embed/' + id}
-          poster={poster.path}
-        />
+          url={'https://www.youtube.com/embed/' + id + '?rel=0'}
+          className="native-video-poster cusp-implementation-video"
+        >
+          <Image
+            src={poster.path}
+            alt=""
+            width={1280}
+            height={720}
+            sizes="(max-width: 767px) 100vw, 480px"
+          />
+          <span className="native-video-play" aria-hidden="true">
+            ▶
+          </span>
+        </VideoTrigger>
       );
     return null;
   }
+  if (tag === 'form' && node.attrs.id === 'fluentform_4')
+    return (
+      <div key={key} id={node.attrs.id} className="employer-form-placeholder" data-form-placeholder>
+        <p className="employer-form-placeholder-note" role="note">
+          {employerUi.formNotice}
+        </p>
+        <fieldset disabled aria-label={employerUi.formLabel}>
+          {children()}
+        </fieldset>
+      </div>
+    );
   if (tag === 'form')
     return (
       <SignupForm key={key} locale={ctx.locale}>
@@ -172,7 +425,10 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
           )}
         >
           {panel.children.map((n, i) =>
-            renderSourceNode(n, key + '.' + node.children.indexOf(panel) + '.' + i, context),
+            renderSourceNode(n, key + '.' + node.children.indexOf(panel) + '.' + i, {
+              ...context,
+              inFaqAnswer: true,
+            }),
           )}
         </AccordionItem>
       );
@@ -184,11 +440,11 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
         key={key}
         className={classes}
         locale={ctx.locale}
+        label={texts(node).replace(/\s+/g, ' ').trim().slice(0, 120)}
         columns={Number(config.widget_columns) || 3}
         tablet={Number(config.widget_columns_tablet) || 2}
         mobile={Number(config.widget_columns_mobile) || 1}
         gap={Number((config.gap_between_posts as { size?: number })?.size) || 20}
-        autoplay={raw['data-autoplay'] === 'true'}
         interval={Number(raw['data-autoplay_speed']) || 6000}
       >
         {node.children
@@ -198,6 +454,12 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
     );
   }
   const props: Record<string, unknown> = { key, className: classes || undefined };
+  if (ctx.trainingProviderPage && node.source?.elementorId === '23fdf15')
+    props.id = 'training-finder';
+  if (isAwards && awardCards.includes(node.source?.elementorId || '')) {
+    props['data-award-card'] = true;
+    props.tabIndex = -1;
+  }
   for (const [name, value] of Object.entries(node.attrs)) {
     if (['src', 'srcset', 'href', 'value', 'role'].includes(name)) continue;
     const names: Record<string, string> = {
@@ -227,7 +489,8 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
   }
   if ((tag === 'div' || tag === 'span' || (tag === 'a' && !node.attrs.href)) && !props.role)
     delete props['aria-label'];
-  if (ctx.headings?.[key]) {
+  if (/^h[1-6]$/.test(tag) && !texts(node).trim()) tag = 'div';
+  if (ctx.headings?.[key] && texts(node).trim()) {
     props.role = 'heading';
     props['aria-level'] = ctx.headings[key];
   }
@@ -324,7 +587,11 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
       }
     }
     const href = destination(node.attrs.href);
-    const disabled = !employersEnabled && gated.has(normalizePath(href.split(/[?#]/)[0]));
+    const disabled = isLinkDisabled(
+      href,
+      gated.has(normalizePath(href.split(/[?#]/)[0])),
+      employersEnabled,
+    );
     if (disabled) {
       tag = 'span';
       props['aria-disabled'] = true;
@@ -333,6 +600,10 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
       delete props.role;
     } else {
       props.href = href;
+      if (ctx.inFaqAnswer) {
+        props.target = '_blank';
+        props.rel = secureNewTabRel(props.rel as string | undefined);
+      }
       Object.assign(props, externalLinkAttributes(href, props.rel as string | undefined));
       if (props.target === '_blank') props.rel = secureNewTabRel(props.rel as string | undefined);
       if (
@@ -349,6 +620,12 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
         }
       }
     }
+  }
+  if (tag === 'a' && has(node, 'the7-icon-box-grid') && texts(node).trim())
+    props['aria-label'] = texts(node).trim();
+  if (has(node, 'ff-el-progress-bar')) {
+    props.role = 'presentation';
+    props['aria-hidden'] = true;
   }
   if (extra.vectors)
     output.push(

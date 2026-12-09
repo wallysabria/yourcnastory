@@ -1,5 +1,15 @@
 'use client';
-import { useEffect, useId, useRef, useState, type ReactNode, type CSSProperties } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useCallback,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+  type CSSProperties,
+} from 'react';
+import { useCarouselMotion } from '@/lib/carousel-motion';
 import labels from '@/content/ui/widgets.json';
 import type { Locale } from '@/lib/content-schema';
 function Glyph({ kind }: { kind: 'previous' | 'next' | 'pause' | 'play' | 'close' }) {
@@ -66,72 +76,119 @@ export function AccordionItem({
   );
 }
 export function Carousel({
+  label,
   className,
   locale,
   columns,
   tablet,
   mobile,
   gap,
-  autoplay,
   interval,
   children,
 }: {
+  label?: string;
   className: string;
   locale: Locale;
   columns: number;
   tablet: number;
   mobile: number;
   gap: number;
-  autoplay: boolean;
   interval: number;
   children: ReactNode[];
 }) {
-  const track = useRef<HTMLDivElement>(null),
-    [paused, setPaused] = useState(true),
-    [index, setIndex] = useState(0),
-    [hover, setHover] = useState(false),
-    [height, setHeight] = useState<number>();
+  const track = useRef<HTMLDivElement>(null);
+  const [rotation, setRotation] = useState(0);
+  const [hover, setHover] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [height, setHeight] = useState<number>();
+  const [visible, setVisible] = useState(children.length);
+  const moving = useRef(false);
+  const previous = useRef(false);
+  const inView = useRef(false);
+  const settleTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const { paused, deviceReduced } = useCarouselMotion();
+  const count = children.length;
   const t = labels[locale];
-  useEffect(() => {
-    const query = matchMedia('(prefers-reduced-motion: reduce)');
-    const change = () => setPaused(!autoplay || query.matches);
-    change();
-    query.addEventListener('change', change);
-    return () => query.removeEventListener('change', change);
-  }, [autoplay]);
+  const step = useCallback(() => {
+    const el = track.current;
+    return el ? (el.firstElementChild?.getBoundingClientRect().width || el.clientWidth) + gap : 0;
+  }, [gap]);
+  const settle = useCallback(() => {
+    const el = track.current;
+    if (!el || !count) return;
+    const shifts = Math.round(el.scrollLeft / step());
+    // Rotate the real slides after movement, then reset the viewport in the same paint.
+    // No cloned links, duplicate IDs, or backwards scroll across the entire collection.
+    if (shifts) setRotation((value) => (value + shifts) % count);
+    moving.current = false;
+  }, [count, step]);
+  useLayoutEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    if (previous.current) {
+      previous.current = false;
+      el.scrollTo({ left: step(), behavior: 'instant' });
+      const frame = requestAnimationFrame(() => {
+        el.scrollTo({ left: 0, behavior: deviceReduced ? 'instant' : 'smooth' });
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+    el.scrollTo({ left: 0, behavior: 'instant' });
+  }, [rotation, step, deviceReduced]);
   useEffect(() => {
     const el = track.current;
     if (!el) return;
     const measure = () => {
-      const step = (el.firstElementChild?.getBoundingClientRect().width || el.clientWidth) + gap;
-      const visible = Math.max(1, Math.round((el.clientWidth + gap) / step));
-      const items = Array.from(el.children).slice(index, index + visible);
+      const currentStep = step();
+      const shown = Math.max(1, Math.round((el.clientWidth + gap) / currentStep));
+      setVisible(shown);
+      const first = Math.floor(el.scrollLeft / currentStep);
+      const items = Array.from(el.children).slice(
+        first,
+        first + shown + (el.scrollLeft % currentStep > 1 ? 1 : 0),
+      );
       setHeight(Math.max(0, ...items.map((item) => item.getBoundingClientRect().height)));
     };
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     Array.from(el.children).forEach((item) => observer.observe(item));
-    measure();
-    return () => observer.disconnect();
-  }, [index, gap]);
-  function move(direction: number) {
-    const el = track.current;
-    if (!el) return;
-    const step = (el.firstElementChild?.getBoundingClientRect().width || el.clientWidth) + gap;
-    const visible = Math.max(1, Math.round((el.clientWidth + gap) / step));
-    const end = Math.max(0, children.length - visible);
-    const next = index + direction < 0 ? end : index + direction > end ? 0 : index + direction;
-    setIndex(next);
-    el.scrollTo({
-      left: next * step,
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    const view = new IntersectionObserver((entries) => {
+      inView.current = entries[0].isIntersecting;
     });
-  }
+    view.observe(el);
+    el.addEventListener('scroll', measure, { passive: true });
+    measure();
+    return () => {
+      observer.disconnect();
+      view.disconnect();
+      el.removeEventListener('scroll', measure);
+    };
+  }, [rotation, step, gap]);
+  useEffect(() => () => clearTimeout(settleTimer.current), []);
+  const move = useCallback(
+    (direction: number) => {
+      const el = track.current;
+      if (!el || moving.current || count <= visible) return;
+      moving.current = true;
+      if (direction < 0) {
+        previous.current = true;
+        setRotation((value) => (value - 1 + count) % count);
+      } else {
+        el.scrollTo({ left: step(), behavior: deviceReduced ? 'instant' : 'smooth' });
+      }
+    },
+    [count, visible, step, deviceReduced],
+  );
   useEffect(() => {
-    if (paused || hover) return;
-    const id = setInterval(() => move(1), interval || 6000);
+    if (paused || hover || focused || count <= visible) return;
+    const id = setInterval(
+      () => {
+        if (inView.current && !document.hidden) move(1);
+      },
+      Math.max(4000, interval || 6000),
+    );
     return () => clearInterval(id);
-  }, [paused, hover, index, interval]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [paused, hover, focused, count, visible, interval, move]);
   const style = {
     '--native-columns': columns,
     '--native-tablet-columns': tablet,
@@ -144,12 +201,14 @@ export function Carousel({
       style={style}
       role="region"
       aria-roledescription={t.carousel}
-      aria-label={t.carousel}
+      aria-label={label || t.carousel}
+      data-carousel-paused={paused || hover || focused}
+      data-carousel-index={rotation}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      onFocusCapture={() => setHover(true)}
+      onFocusCapture={() => setFocused(true)}
       onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setHover(false);
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
     >
       <div className="owl-stage-outer" style={height ? { height } : undefined}>
@@ -157,51 +216,48 @@ export function Carousel({
           className="owl-stage"
           ref={track}
           tabIndex={0}
-          onScroll={(event) => {
-            const el = event.currentTarget;
-            const step =
-              (el.firstElementChild?.getBoundingClientRect().width || el.clientWidth) + gap;
-            setIndex(Math.round(el.scrollLeft / step));
-          }}
           aria-label={t.carousel}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowRight') {
-              e.preventDefault();
-              move(1);
-            }
-            if (e.key === 'ArrowLeft') {
-              e.preventDefault();
-              move(-1);
+          onScroll={() => {
+            clearTimeout(settleTimer.current);
+            settleTimer.current = setTimeout(settle, 140);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+              event.preventDefault();
+              move(event.key === 'ArrowRight' ? 1 : -1);
             }
           }}
         >
-          {children.map((child, i) => (
-            <div key={i} className="owl-item active">
-              {child}
-            </div>
-          ))}
+          {children.map((_, position) => {
+            const index = (position + rotation) % count;
+            return (
+              <div key={index} className="owl-item active" data-slide-index={index}>
+                {children[index]}
+              </div>
+            );
+          })}
         </div>
       </div>
       <div className="owl-nav" data-content-control data-pagefind-ignore>
-        <button type="button" className="owl-prev" aria-label={t.previous} onClick={() => move(-1)}>
+        <button
+          type="button"
+          className="owl-prev"
+          aria-label={t.previous}
+          disabled={count <= visible}
+          onClick={() => move(-1)}
+        >
           <Glyph kind="previous" />
         </button>
-        <button type="button" className="owl-next" aria-label={t.next} onClick={() => move(1)}>
+        <button
+          type="button"
+          className="owl-next"
+          aria-label={t.next}
+          disabled={count <= visible}
+          onClick={() => move(1)}
+        >
           <Glyph kind="next" />
         </button>
       </div>
-      {autoplay && (
-        <button
-          className="native-motion-toggle"
-          type="button"
-          data-content-control
-          data-pagefind-ignore
-          aria-label={paused ? t.play : t.pause}
-          onClick={() => setPaused(!paused)}
-        >
-          <Glyph kind={paused ? 'play' : 'pause'} />
-        </button>
-      )}
     </div>
   );
 }
@@ -343,7 +399,19 @@ export function VideoTrigger({
           {playing && (
             <iframe
               title={t.video}
-              src={url}
+              src={(() => {
+                const playback = new URL(url);
+                if (
+                  [
+                    'www.youtube.com',
+                    'www.youtube-nocookie.com',
+                    'player.vimeo.com',
+                    'play.vidyard.com',
+                  ].includes(playback.hostname)
+                )
+                  playback.searchParams.set('autoplay', '1');
+                return playback.href;
+              })()}
               allow="autoplay; fullscreen; picture-in-picture"
               allowFullScreen
             />

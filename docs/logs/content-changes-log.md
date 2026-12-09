@@ -91,3 +91,67 @@ D-010: restored the source screenshot/live shared-menu dash markers, indentation
 ## Career SVG styling artifact — approved 2026-11-10
 
 Owner approved removing only the leaked `.cls-63ce7424ea57ea6c8380058e-1{fill:none;stroke:currentColor;stroke-miterlimit:10;}` fragment (both currentColor and grey stroke variants) from eight EN and eight ES career-detail pages. No editorial correction, URL/link destination, metadata, image or layout change. Exact scoped policy: content/migration/svg-text-cleanup.json. Update extraction/parity normalization and hashes together to prevent reintroduction. No other Spanish changes authorized.
+
+## Phase 8 English-only partial migration — 2026-11-16
+
+Six approved English Employer pages extracted verbatim from captured current public pages; job-board removal report contains zero entries. Source iframe fallback contains an invisible TinyMCE bookmark fragment; original content-tree bytes retained, non-visible iframe fallback excluded symmetrically from visible-copy parity. Source iframe URL is preserved. No held-page content or Spanish Employer copy migrated.
+
+## D-020 implementation — 2026-11-16
+
+CUSP refresh changes rendered presentation only; original page JSON/text, images, links, anchors and metadata retained. Seven source levels now appear as native expandable cards; five source advantages are rendered as one grid without the original decorative empty columns. Both source paragraphs and source navigation labels remain verbatim.
+
+## D-021 — CUSP video restoration
+
+Restore the exact source YouTube ID aTyd4jfB0OY from the preserved widget settings. No source-content, metadata, anchor, wording or link-destination edits. Thumbnail and player behavior are restored in the renderer; source records remain unchanged.
+
+## D-022 — Awards refresh
+
+Presentation-only update to /cnap-awards/: preserve frozen source JSON, metadata, award wording and amounts, all destinations and legacy anchor IDs. Split source heading/definition markup into semantic headings and body copy without editorial changes. New approved navigation label is stored in content/ui/awards.json.
+
+## Phase 8 remaining English pages
+
+Owner approved current public-site content for /employers/, /train-and-gain/ and /advocate/ while edits remain pending. Captured source copy, punctuation, metadata and anchors retained; zero job-board removals in the fresh captures. An older indexed search copy contained an obsolete promotion, but the actual captures do not; no removal is claimed. D-023 records the owner-requested non-submitting inquiry-form placeholder. Source videos reuse click-to-load/lightbox behavior with self-hosted thumbnails. Current source definitions and page-specific award amounts are preserved without editorial reconciliation.
+
+## Search Console URL cleanup — 2026-11-19
+
+No source page copy, metadata, documents or policy wording changed. Owner-approved aliases preserve legacy entry points; retired job-board URLs remain unavailable. Privacy links reuse the existing consent UI without recreating the obsolete WordPress plugin.
+
+## Regional Earn and Learn consolidation — approved 2026-11-19
+
+Owner requested retirement of regional landing pages and permanent redirects to `/earn-and-learn/`. Removed five English and five Spanish regional pages (LA, Central Valley, Bay Area, NorCal, San Diego) from active routing, content loader and search inventory. General English and Spanish Earn and Learn pages remain. Slashed/slashless regional URLs and retired vi/zh aliases redirect directly to the English general page; existing redirect targets were flattened. Original uploads and historical audit evidence remain untouched.
+
+## Training finder dataset — owner approved 2026-11-20
+
+Add the 71 public Earn and Learn partners from the supplied workbook. Correct counties for Idylwood Care Center (Alameda → Santa Clara), The Pines at Placerville and Western Slope Health Center (Placer → El Dorado), per owner approval and Census address matches. Preserve original county values in the dataset and correction registry. Five unmatched/tied addresses retain their original public address and use a labeled ZIP-area distance fallback. Existing page copy and external program lists remain unchanged.
+
+Delta Oaks Post Acute: source phone `(209) 47-4817` was incomplete. Owner confirmed `209-477-4817`; corrected the public Call destination and preserved the original in `sourcePhone` and the approved correction registry. Official source: https://deltaoakspostacute.com/ .
+
+## Standalone training finder and program classification — approved 2026-11-20
+
+Owner requested replacing site links to Google spreadsheet `1izJ-UEb6VyigMTIaXrdvRtY7XgcT0qQd` with the new bilingual finder pages. Nine active pages affected: EN community resources, CNA program, training providers, Earn and Learn, Employer resources; ES community resources, CNA program, training providers and Earn and Learn. Match by spreadsheet ID regardless of query/fragment. Keep existing reader-visible link labels/copy and unrelated external documents unchanged; these become same-tab internal links. Historical audit evidence and paused chatbot artifacts remain untouched.
+
+Owner explicitly confirmed all 71 facilities in the original workbook offer Earn and Learn. Each is classified `earnAndLearn: true`. Future records must explicitly be true, false or unknown/null; only true receives the badge and matches the Earn and Learn-only filter. This confirmation does not imply current openings or training schedules.
+
+## CDPH training directory expansion — approved 2026-11-20
+
+Imported every row from the three supplied CDPH lists: 563 community, 87 facility and 67 online (717 total). Conservative campus consolidation produces 684 directory entries: 617 physical sites and 67 online provider listings, including all 71 existing confirmed Earn and Learn partners. Preserve source rows, aliases and notes in content/training/cdph-listings.json; do not infer Earn and Learn participation for new listings. Owner explicitly requested including Reconsideration exactly as listed; record the decision in content/training/source-decisions.json. Seven physical entries without usable ZIP-area coordinates remain searchable without distance claims. Preserve Health Star Academy's incomplete source phone in the audit, omit an invalid Call action and provide its listed website.
+
+## Direct training finder CTAs — approved 2026-11-20
+
+On /certified-nurse-assistant-program/, rename Path 1’s training CTA and consolidate the three Path 2 pills into one: “Find a Training Facility Near You,” linking to /find-a-training-facility/. Point generic Find a Training Provider / Near You buttons on Career Seekers, Career Advancement and Earn and Learn, plus the nearby-facility FAQ answer, directly to the matching-language finder. Spanish link labels remain unchanged. Exact rules: content/migration/training-finder-ctas.json. Keep training-path overview/navigation links and explicitly named official CDPH source lists. No metadata or page URL changes.
+
+## Finder menu entry — approved 2026-11-20
+
+Added Find a Training Facility / Encuentra un centro de capacitación in the Career Seekers resources menus in both desktop and mobile navigation, linking to the existing locale-specific finder pages. Reused existing approved interface wording; no Spanish page copy changes.
+
+
+## QA tracker round 1 — owner-approved corrections, 2026-12-01
+
+Scope: workbook QCHF-Website_Migration_Feedback Tracker.xlsx and owner clarifications. Exact transformations live in scripts/qa-feedback-policy.mjs and are shared by extraction/parity verification. Correct the specified punctuation, requre/require and plural CNA's error, Spanish Earn and Learn heading/name, awards capitalization/parentheses, DSD link and Spanish nursing FAQ destinations. Remove empty career information cells and Spanish certification links while retaining their text; remove the redundant English toolkit button. Use the existing Spanish toolkit file/cover and updated source CUSP timeline. Application CTAs now lead to Train and Gain; /cnap-employer-signup/ and its slashless variant return direct 301s. Contact Us lists only the two owner-approved emails. Remove Spanish Employer header/homepage entry points, preserve footer links to English Employer pages, and remove the broken flyer menu item. Four campaign pages are migrated verbatim from captured rendered copy except the approved noindex policy and shared approved corrections. All original uploads and documents remain preserved.
+
+
+## QA tracker round 2 — approved 2026-12-04
+
+QA tracker round 2: approved official Earn and Learn naming in FAQ/Awards; campaign training typo and finder destinations; Awards Contact CNAP Administrator links to /train-and-gain/#contact_form; EN/ES timeline download controls removed while images/uploads remain. Remove only directory-natps and webinar-facility-natps blocks; preserve their anchor IDs.
+
+The remaining Employer menu CNA Training Providers link now leads to the existing finder, rather than the removed directory block. FAQ structured data is synchronized with the approved visible FAQ wording. Remove the empty Awards list box and duplicate example parenthesis identified in Employer rows 17/20.

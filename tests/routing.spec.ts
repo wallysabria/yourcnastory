@@ -14,7 +14,7 @@ import { globalContent } from '../lib/global-content';
 import { pageSchema } from '../lib/content-schema';
 test('validated route map preserves reciprocal pairs and excludes gated content', () => {
   expect(new Set(routes.map((r) => r.path)).size).toBe(routes.length);
-  for (const route of renderableRoutes()) {
+  for (const route of renderableRoutes().filter((r) => r.section !== 'employers')) {
     const pair = counterpartFor(route);
     expect(pair, route.path).toBeDefined();
     expect(pair?.counterpart).toBe(route.path);
@@ -23,22 +23,26 @@ test('validated route map preserves reciprocal pairs and excludes gated content'
   expect(renderableRoutes().some((r) => !['en', 'es'].includes(r.locale))).toBe(false);
   for (const route of routes.filter((r) => r.section === 'employers')) {
     expect(canRender(route, false)).toBe(false);
-    expect(canRender(route, true)).toBe(true);
+    expect(canRender(route, true)).toBe(route.locale === 'en');
   }
 });
 test('both global settings validate and Spanish copy stays source-driven', () => {
   for (const lang of ['en', 'es'] as const) {
     const content = globalContent(lang);
-    expect(content.nav).toHaveLength(2);
-    expect(content.mobile).toHaveLength(2);
+    expect(content.nav).toHaveLength(lang === 'es' ? 1 : 2);
+    expect(content.mobile).toHaveLength(lang === 'es' ? 1 : 2);
     expect(content.footer.columns).toHaveLength(3);
   }
-  expect(globalContent('es').nav[0].columns[0].items.at(-1)?.label).toBe('PREGUNTAS FREQUENTES');
+  expect(globalContent('es').nav.some((group) => group.employer)).toBe(false);
+  expect(globalContent('es').nav[0].href).toBe('/es/aspirantes/');
   expect(pageSchema.safeParse({ routeId: '/', locale: 'vi', blocks: [] }).success).toBe(false);
 });
 test('employer links are inert with the gate off and active with it on', () => {
   expect(isLinkDisabled('/employers/', true, false)).toBe(true);
   expect(isLinkDisabled('/employers/', true, true)).toBe(false);
+  expect(isLinkDisabled('/faqs/', true, true)).toBe(false);
+  expect(isLinkDisabled('/train-and-gain/', true, true)).toBe(false);
+  expect(isLinkDisabled('/advocate/', true, true)).toBe(false);
   expect(isLinkDisabled('/career-seekers/', false, false)).toBe(false);
 });
 test('all activated redirects map directly without redirect chains', () => {
@@ -108,4 +112,41 @@ test('global navigation URLs remain accounted for in the route or reserved manif
 
 test('unapproved redirect rows remain inactive even through fallback rules', () => {
   for (const row of deferred) expect(redirectDestination(row.from), row.from).toBeNull();
+});
+
+test('YouTube parser supports source watch URLs and rejects invalid hosts/IDs', async () => {
+  const { youtubeVideoId } = await import('../lib/youtube');
+  for (const url of [
+    'https://www.youtube.com/watch?v=aTyd4jfB0OY',
+    'https://youtu.be/aTyd4jfB0OY',
+    'https://www.youtube.com/embed/aTyd4jfB0OY',
+    'https://www.youtube-nocookie.com/embed/aTyd4jfB0OY',
+  ])
+    expect(youtubeVideoId(url)).toBe('aTyd4jfB0OY');
+  for (const url of [
+    'https://evil.example/watch?v=aTyd4jfB0OY',
+    'https://youtube.com.evil.example/watch?v=aTyd4jfB0OY',
+    'https://www.youtube.com/watch?v=watch',
+    'javascript:alert(1)',
+  ])
+    expect(youtubeVideoId(url)).toBeUndefined();
+});
+
+test('regional Earn and Learn pages retire with direct permanent redirects', async () => {
+  const { default: retired } = await import('../content/routing/regional-earn-learn-retired.json', {
+    with: { type: 'json' },
+  });
+  for (const path of retired.paths) {
+    expect(routes.some((r) => r.path === path)).toBe(false);
+    for (const from of [path, path.slice(0, -1)]) {
+      expect(redirectDestination(from)).toBe('/earn-and-learn/');
+      expect(hosting.redirects.find((r) => r.source === from)).toMatchObject({
+        destination: '/earn-and-learn/',
+        statusCode: 301,
+      });
+    }
+  }
+  expect(renderableRoutes().some((r) => r.path === '/earn-and-learn/')).toBe(true);
+  expect(renderableRoutes().some((r) => r.path === '/es/earn-and-learn/')).toBe(true);
+  for (const rule of redirectRules) expect(retired.paths).not.toContain(rule.to);
 });

@@ -16,37 +16,42 @@ import page13 from '../content/pages/certified-nurse-assistant-program.json' wit
 import page14 from '../content/pages/cna-training-providers.json' with { type: 'json' };
 import page15 from '../content/pages/what-is-long-term-care.json' with { type: 'json' };
 import page16 from '../content/pages/career-advancement.json' with { type: 'json' };
-import page17 from '../content/pages/earn-and-learn-la.json' with { type: 'json' };
-import page18 from '../content/pages/frequently-asked-questions.json' with { type: 'json' };
-import page19 from '../content/pages/earn-and-learn-cvalley.json' with { type: 'json' };
-import page20 from '../content/pages/earn-and-learn-bayarea.json' with { type: 'json' };
-import page21 from '../content/pages/earn-and-learn-norcal.json' with { type: 'json' };
-import page22 from '../content/pages/earn-and-learn-san-diego.json' with { type: 'json' };
-import page23 from '../content/pages/earn-and-learn.json' with { type: 'json' };
-import page24 from '../content/pages/es.json' with { type: 'json' };
-import page25 from '../content/pages/es--que-es-cuidar-a-largo-plazo.json' with { type: 'json' };
-import page26 from '../content/pages/es--recursos-comunitarios.json' with { type: 'json' };
-import page27 from '../content/pages/es--caminos-profesionales-en-el-cuidado-a-largo-plazo.json' with { type: 'json' };
-import page28 from '../content/pages/es--programa-cna.json' with { type: 'json' };
-import page29 from '../content/pages/es--aspirantes.json' with { type: 'json' };
-import page30 from '../content/pages/es--programa-cna-2.json' with { type: 'json' };
-import page31 from '../content/pages/es--preguntas-frecuentes.json' with { type: 'json' };
-import page32 from '../content/pages/es--carreras--carreras-en-asistente-de-enfermeria-certificado.json' with { type: 'json' };
-import page33 from '../content/pages/es--carreras--carreras-en-enfermeria.json' with { type: 'json' };
-import page34 from '../content/pages/es--carreras--carreras-en-servicios-de-apoyo.json' with { type: 'json' };
-import page35 from '../content/pages/es--carreras--carreras-en-terapia.json' with { type: 'json' };
-import page36 from '../content/pages/es--carreras--carreras-en-coordinacion-de-cuidados.json' with { type: 'json' };
-import page37 from '../content/pages/es--carreras--carreras-en-servicios-sociales.json' with { type: 'json' };
-import page38 from '../content/pages/es--carreras--carreras-en-actividades.json' with { type: 'json' };
-import page39 from '../content/pages/es--carreras--carreras-en-administracion.json' with { type: 'json' };
-import page40 from '../content/pages/es--politica-de-privacidad.json' with { type: 'json' };
-import page41 from '../content/pages/es--avance-profesional.json' with { type: 'json' };
-import page42 from '../content/pages/es--ganar-y-aprender-la.json' with { type: 'json' };
-import page43 from '../content/pages/es--gana-y-aprende-cvalley.json' with { type: 'json' };
-import page44 from '../content/pages/es--gana-y-aprende-bayarea.json' with { type: 'json' };
-import page45 from '../content/pages/es--earn-and-learn-norcal.json' with { type: 'json' };
-import page46 from '../content/pages/es--gana-y-aprende-san-diego.json' with { type: 'json' };
-import page47 from '../content/pages/es--earn-and-learn.json' with { type: 'json' };
+import page17 from '../content/pages/frequently-asked-questions.json' with { type: 'json' };
+import page18 from '../content/pages/earn-and-learn.json' with { type: 'json' };
+import page19 from '../content/pages/es.json' with { type: 'json' };
+import page20 from '../content/pages/es--que-es-cuidar-a-largo-plazo.json' with { type: 'json' };
+import page21 from '../content/pages/es--recursos-comunitarios.json' with { type: 'json' };
+import page22 from '../content/pages/es--caminos-profesionales-en-el-cuidado-a-largo-plazo.json' with { type: 'json' };
+import page23 from '../content/pages/es--programa-cna.json' with { type: 'json' };
+import page24 from '../content/pages/es--aspirantes.json' with { type: 'json' };
+import page25 from '../content/pages/es--programa-cna-2.json' with { type: 'json' };
+import page26 from '../content/pages/es--preguntas-frecuentes.json' with { type: 'json' };
+import page27 from '../content/pages/es--carreras--carreras-en-asistente-de-enfermeria-certificado.json' with { type: 'json' };
+import page28 from '../content/pages/es--carreras--carreras-en-enfermeria.json' with { type: 'json' };
+import page29 from '../content/pages/es--carreras--carreras-en-servicios-de-apoyo.json' with { type: 'json' };
+import page30 from '../content/pages/es--carreras--carreras-en-terapia.json' with { type: 'json' };
+import page31 from '../content/pages/es--carreras--carreras-en-coordinacion-de-cuidados.json' with { type: 'json' };
+import page32 from '../content/pages/es--carreras--carreras-en-servicios-sociales.json' with { type: 'json' };
+import page33 from '../content/pages/es--carreras--carreras-en-actividades.json' with { type: 'json' };
+import page34 from '../content/pages/es--carreras--carreras-en-administracion.json' with { type: 'json' };
+import page35 from '../content/pages/es--politica-de-privacidad.json' with { type: 'json' };
+import page36 from '../content/pages/es--avance-profesional.json' with { type: 'json' };
+import page37 from '../content/pages/es--earn-and-learn.json' with { type: 'json' };
+import page38 from '../content/pages/cna-certifications.json' with { type: 'json' };
+import page39 from '../content/pages/employer-resources.json' with { type: 'json' };
+import page40 from '../content/pages/cnap-awards.json' with { type: 'json' };
+import page41 from '../content/pages/faqs.json' with { type: 'json' };
+import page42 from '../content/pages/cusp-upskilling.json' with { type: 'json' };
+import page43 from '../content/pages/employers.json' with { type: 'json' };
+import page44 from '../content/pages/train-and-gain.json' with { type: 'json' };
+import page45 from '../content/pages/advocate.json' with { type: 'json' };
+import page46 from '../content/pages/find-a-training-facility.json' with { type: 'json' };
+import page47 from '../content/pages/es--encuentra-un-centro-de-capacitacion.json' with { type: 'json' };
+import page48 from '../content/pages/in-demand.json' with { type: 'json' };
+import page49 from '../content/pages/purpose.json' with { type: 'json' };
+import page50 from '../content/pages/es--carreras-en-demanda.json' with { type: 'json' };
+import page51 from '../content/pages/es--vocacion.json' with { type: 'json' };
+import page52 from '../content/pages/contact-us.json' with { type: 'json' };
 const pages: Record<string, unknown> = {
   '/careerpaths/careers-in-certified-nurse-assistant/': page0,
   '/careerpaths/careers-in-nursing/': page1,
@@ -65,37 +70,42 @@ const pages: Record<string, unknown> = {
   '/cna-training-providers/': page14,
   '/what-is-long-term-care/': page15,
   '/career-advancement/': page16,
-  '/earn-and-learn-la/': page17,
-  '/frequently-asked-questions/': page18,
-  '/earn-and-learn-cvalley/': page19,
-  '/earn-and-learn-bayarea/': page20,
-  '/earn-and-learn-norcal/': page21,
-  '/earn-and-learn-san-diego/': page22,
-  '/earn-and-learn/': page23,
-  '/es/': page24,
-  '/es/que-es-cuidar-a-largo-plazo/': page25,
-  '/es/recursos-comunitarios/': page26,
-  '/es/caminos-profesionales-en-el-cuidado-a-largo-plazo/': page27,
-  '/es/programa-cna/': page28,
-  '/es/aspirantes/': page29,
-  '/es/programa-cna-2/': page30,
-  '/es/preguntas-frecuentes/': page31,
-  '/es/carreras/carreras-en-asistente-de-enfermeria-certificado/': page32,
-  '/es/carreras/carreras-en-enfermeria/': page33,
-  '/es/carreras/carreras-en-servicios-de-apoyo/': page34,
-  '/es/carreras/carreras-en-terapia/': page35,
-  '/es/carreras/carreras-en-coordinacion-de-cuidados/': page36,
-  '/es/carreras/carreras-en-servicios-sociales/': page37,
-  '/es/carreras/carreras-en-actividades/': page38,
-  '/es/carreras/carreras-en-administracion/': page39,
-  '/es/politica-de-privacidad/': page40,
-  '/es/avance-profesional/': page41,
-  '/es/ganar-y-aprender-la/': page42,
-  '/es/gana-y-aprende-cvalley/': page43,
-  '/es/gana-y-aprende-bayarea/': page44,
-  '/es/earn-and-learn-norcal/': page45,
-  '/es/gana-y-aprende-san-diego/': page46,
-  '/es/earn-and-learn/': page47,
+  '/frequently-asked-questions/': page17,
+  '/earn-and-learn/': page18,
+  '/es/': page19,
+  '/es/que-es-cuidar-a-largo-plazo/': page20,
+  '/es/recursos-comunitarios/': page21,
+  '/es/caminos-profesionales-en-el-cuidado-a-largo-plazo/': page22,
+  '/es/programa-cna/': page23,
+  '/es/aspirantes/': page24,
+  '/es/programa-cna-2/': page25,
+  '/es/preguntas-frecuentes/': page26,
+  '/es/carreras/carreras-en-asistente-de-enfermeria-certificado/': page27,
+  '/es/carreras/carreras-en-enfermeria/': page28,
+  '/es/carreras/carreras-en-servicios-de-apoyo/': page29,
+  '/es/carreras/carreras-en-terapia/': page30,
+  '/es/carreras/carreras-en-coordinacion-de-cuidados/': page31,
+  '/es/carreras/carreras-en-servicios-sociales/': page32,
+  '/es/carreras/carreras-en-actividades/': page33,
+  '/es/carreras/carreras-en-administracion/': page34,
+  '/es/politica-de-privacidad/': page35,
+  '/es/avance-profesional/': page36,
+  '/es/earn-and-learn/': page37,
+  '/cna-certifications/': page38,
+  '/employer-resources/': page39,
+  '/cnap-awards/': page40,
+  '/faqs/': page41,
+  '/cusp-upskilling/': page42,
+  '/employers/': page43,
+  '/train-and-gain/': page44,
+  '/advocate/': page45,
+  '/find-a-training-facility/': page46,
+  '/es/encuentra-un-centro-de-capacitacion/': page47,
+  '/in-demand/': page48,
+  '/purpose/': page49,
+  '/es/carreras-en-demanda/': page50,
+  '/es/vocacion/': page51,
+  '/contact-us/': page52,
 };
 export function contentAt(path: string) {
   const data = Object.hasOwn(pages, path) ? pages[path] : undefined;

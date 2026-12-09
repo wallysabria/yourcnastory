@@ -1,0 +1,38 @@
+[
+  {
+    "name": "campaign-en-desktop",
+    "path": "/purpose/",
+    "width": 1440,
+    "overflow": false
+  },
+  {
+    "name": "campaign-es-mobile",
+    "path": "/es/vocacion/",
+    "width": 390,
+    "overflow": false
+  },
+  {
+    "name": "contact-mobile",
+    "path": "/contact-us/",
+    "width": 390,
+    "overflow": false
+  },
+  {
+    "name": "resources-es-desktop",
+    "path": "/es/recursos-comunitarios/",
+    "width": 1440,
+    "overflow": false
+  },
+  {
+    "name": "employer-benefits-desktop",
+    "path": "/employers/",
+    "width": 1440,
+    "overflow": false
+  },
+  {
+    "name": "train-gain-mobile",
+    "path": "/train-and-gain/",
+    "width": 390,
+    "overflow": false
+  }
+]

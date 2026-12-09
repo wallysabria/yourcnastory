@@ -3,100 +3,6 @@
   "sourceUrl": "https://yourcnastory.org/es/",
   "nav": [
     {
-      "label": "Empleadores",
-      "href": "/es/empresarios/",
-      "employer": true,
-      "columns": [
-        {
-          "title": "CNAP PROGRAM",
-          "items": [
-            {
-              "label": "RESUMEN DEL PROGRAMA",
-              "href": "/es/empresarios/",
-              "employer": true
-            },
-            {
-              "label": "PREMIOS FINANCIEROS CNAP",
-              "href": "/es/premios-cnap/",
-              "employer": true
-            },
-            {
-              "label": "PROGRAMA DE PERFECCIONAMIENTO DE CNA (CUSP)",
-              "href": "/es/cusp-upskilling/",
-              "employer": true
-            },
-            {
-              "label": "PREGUNTAS FREQUENTES",
-              "href": "/faqs/",
-              "employer": true
-            }
-          ]
-        },
-        {
-          "title": "RECURSOS",
-          "items": [
-            {
-              "label": "RECURSOS PARA EMPRESARIOS",
-              "href": "/es/recursos-para-empresarios/",
-              "employer": true
-            },
-            {
-              "label": "Proveedores de Capacitación",
-              "href": "/es/recursos-para-empresarios/#directory-natps",
-              "employer": true,
-              "nested": true
-            },
-            {
-              "label": "Paquete de aprobación DSD",
-              "href": "/es/recursos-para-empresarios/#dsd-approval",
-              "employer": true,
-              "nested": true
-            },
-            {
-              "label": "Desarrolle su plantilla de CNA",
-              "href": "/es/recursos-para-empresarios/#wib-workforce2",
-              "employer": true,
-              "nested": true
-            },
-            {
-              "label": "Establecer un programa de aprendizaje",
-              "href": "/es/recursos-para-empresarios/#cearnandlearn",
-              "employer": true,
-              "nested": true
-            },
-            {
-              "label": "Conviértase en un NATP comunitario",
-              "href": "/es/recursos-para-empresarios/#webinar-contracting-natps",
-              "employer": true,
-              "nested": true
-            },
-            {
-              "label": "Conviértase en un NATP de las instalaciones",
-              "href": "/es/recursos-para-empresarios/#f-natp-application",
-              "employer": true,
-              "nested": true
-            },
-            {
-              "label": "Colaboración con el comité de empleo",
-              "href": "/es/recursos-para-empresarios/#wib-workforce",
-              "employer": true,
-              "nested": true
-            }
-          ]
-        },
-        {
-          "title": "CONTACTO",
-          "items": [
-            {
-              "label": "SOLICITUD DE PREMIO CNAP",
-              "href": "/es/inscripcion-de-empresarios-a-la-cnap/",
-              "employer": true
-            }
-          ]
-        }
-      ]
-    },
-    {
       "label": "Aspirantes",
       "href": "/es/aspirantes/",
       "employer": false,
@@ -198,6 +104,12 @@
               "employer": false
             },
             {
+              "label": "Encuentra un centro de capacitación",
+              "href": "/es/encuentra-un-centro-de-capacitacion/",
+              "employer": false,
+              "nested": true
+            },
+            {
               "label": "Proveedores de Capacitación",
               "href": "/es/recursos-comunitarios/#online-natps",
               "employer": false,
@@ -233,70 +145,6 @@
     }
   ],
   "mobile": [
-    {
-      "label": "Empleadores",
-      "href": "/es/empresarios/",
-      "employer": true,
-      "children": [
-        {
-          "label": "CNAP PROGRAM",
-          "href": null,
-          "employer": true,
-          "children": [
-            {
-              "label": "Resumen del programa",
-              "href": "/es/empresarios/",
-              "employer": true,
-              "children": []
-            },
-            {
-              "label": "Premios financieros de la CNAP",
-              "href": "/es/premios-cnap/",
-              "employer": true,
-              "children": []
-            },
-            {
-              "label": "Certificaciones CUSP",
-              "href": "/es/certificaciones-cna/",
-              "employer": true,
-              "children": []
-            },
-            {
-              "label": "Preguntas frecuentes",
-              "href": "/es/preguntas-frecuentes/",
-              "employer": true,
-              "children": []
-            }
-          ]
-        },
-        {
-          "label": "RECURSOS",
-          "href": null,
-          "employer": true,
-          "children": [
-            {
-              "label": "Recursos para empresarios",
-              "href": "/es/recursos-para-empresarios/",
-              "employer": true,
-              "children": []
-            }
-          ]
-        },
-        {
-          "label": "CONTACTO",
-          "href": null,
-          "employer": true,
-          "children": [
-            {
-              "label": "CNAP Inscripción de empresarios",
-              "href": "/es/inscripcion-de-empresarios-a-la-cnap/",
-              "employer": true,
-              "children": []
-            }
-          ]
-        }
-      ]
-    },
     {
       "label": "Aspirantes",
       "href": "/es/aspirantes/",
@@ -399,6 +247,12 @@
               "href": "/es/recursos-comunitarios/",
               "employer": false,
               "children": []
+            },
+            {
+              "label": "Encuentra un centro de capacitación",
+              "href": "/es/encuentra-un-centro-de-capacitacion/",
+              "employer": false,
+              "children": []
             }
           ]
         },
@@ -429,22 +283,22 @@
     "columns": [
       {
         "title": "Empleadores",
-        "href": "/es/empresarios/",
+        "href": "/employers/",
         "employer": true,
         "items": [
           {
             "label": "Programa CNAP",
-            "href": "/es/empresarios/",
+            "href": "/employers/",
             "employer": true
           },
           {
             "label": "Recursos",
-            "href": "/es/recursos-para-empresarios/",
+            "href": "/employer-resources/",
             "employer": true
           },
           {
-            "label": "Aplicación para Premios",
-            "href": "/es/inscripcion-de-empresarios-a-la-cnap/",
+            "label": "Contacto",
+            "href": "/contact-us/",
             "employer": true
           }
         ]
@@ -473,7 +327,7 @@
       },
       {
         "title": "Contacto",
-        "href": "/es/aspirantes/",
+        "href": "/contact-us/",
         "employer": false,
         "items": [
           {
@@ -495,8 +349,8 @@
   },
   "ui": {
     "menu": "Menú",
-    "closeMenu": "Cerrar menú",
-    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar",
+    "openMenu": "Abrir",
     "navigation": "Navegación principal",
     "languages": "Idioma",
     "search": "Buscar",

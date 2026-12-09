@@ -551,7 +551,8 @@
   }
   .footer-about img {
     display: block;
-    width: 160px;
+    width: 240px;
+    max-width: 100%;
     height: auto;
     margin-bottom: 30px;
   }
@@ -714,5 +715,176 @@
     .footer-main section {
       text-align: center;
     }
+  }
+}
+/* Owner-approved single Path 2 finder CTA: center the remaining pill. */
+.elementor-94350 .elementor-element-b3f0881 > .elementor-container > .elementor-column {
+  display: none;
+}
+.elementor-94350 .elementor-element-b3f0881 > .elementor-container > .elementor-element-1995cbb {
+  display: flex;
+  width: 100%;
+}
+.elementor-94350 .elementor-element-b3f0881 .elementor-button-wrapper {
+  text-align: center;
+}
+
+/* Approved QA: simple contact page, consistent linked titles and compact play controls. */
+.contact-hero {
+  background: linear-gradient(110deg, #063c88, #005cce);
+  color: white;
+  text-align: center;
+  padding: 100px 24px 80px;
+}
+.contact-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: inherit;
+}
+.contact-details {
+  max-width: 1200px;
+  margin: auto;
+  padding: 64px 24px;
+  min-height: 300px;
+}
+.contact-details a {
+  color: #005cce;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.page-content .native-video-trigger .play-icon {
+  border-radius: 50%;
+}
+.page-content .the7-image-box-grid h3 a,
+.page-content .the7-image-box-grid h4 a {
+  color: #005cce;
+}
+.page-content .the7-image-box-grid p {
+  text-wrap: pretty;
+}
+.awards-refresh .elementor-widget-heading h6 {
+  text-transform: uppercase;
+}
+
+/* QA-approved play-button consistency and balanced Employer benefits. */
+.page-content .native-video-play {
+  width: 56px;
+  height: 56px;
+  left: calc(50% - 28px);
+  top: calc(50% - 28px);
+  border-radius: 50%;
+}
+@media (min-width: 1024px) {
+  .source-document
+    .page-content.page-id-94860
+    #main
+    .the7_icon_box_grid_widget-adb07a1
+    > .dt-css-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .source-document
+    .page-content.page-id-94860
+    #main
+    .the7_icon_box_grid_widget-8a0a680
+    > .dt-css-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  .source-document
+    .page-content.page-id-94860
+    #main
+    :is(.the7_icon_box_grid_widget-adb07a1, .the7_icon_box_grid_widget-8a0a680)
+    > .dt-css-grid
+    > .wf-cell {
+    grid-column: auto !important;
+    width: auto !important;
+    min-width: 0;
+  }
+}
+.page-content .the7-icon-box-grid .box-heading a {
+  color: #005cce;
+}
+.page-content .the7-icon-box-grid .box-description {
+  text-wrap: pretty;
+}
+.page-content .native-video-trigger .dt-icon-play {
+  border-radius: 50%;
+}
+
+.page-content .native-video-trigger.elementor-button:has(.fa-play) {
+  width: 56px !important;
+  height: 56px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-grid !important;
+  place-items: center;
+}
+.page-content .native-video-trigger.elementor-button .elementor-button-icon {
+  margin: 0 !important;
+}
+.page-content .native-video-trigger.elementor-button .fa-play {
+  font-size: 18px;
+}
+.page-content [data-qa-benefits] .box-heading {
+  text-decoration: none !important;
+}
+.page-content [data-qa-benefits] .box-heading:hover {
+  text-decoration: none !important;
+}
+
+.page-content .box-heading:not(:has(a)):hover {
+  text-decoration: none !important;
+}
+.page-content :is(.post-entry-title, .box-heading) a,
+.page-content .the7-icon-box-grid a .box-heading {
+  color: #005cce;
+}
+
+/* Round 2: constrain imported icon wrappers as well as the clickable play control. */
+.page-content
+  .native-video-trigger.elementor-button:has(.fa-play)
+  :is(.elementor-button-content-wrapper, .elementor-button-icon) {
+  display: contents !important;
+}
+.page-content .native-video-trigger.elementor-button:has(.fa-play) {
+  min-width: 56px !important;
+  max-width: 56px !important;
+  min-height: 56px !important;
+  max-height: 56px !important;
+  flex: 0 0 56px !important;
+  box-sizing: border-box !important;
+  aspect-ratio: 1 !important;
+}
+.page-content[data-template='careerpath-index'] .e-loop-item h3.the7-heading-title a {
+  color: #005cce !important;
+}
+.page-content[data-template='careerpath-index'] .elementor-element-192b788 .the7-heading-title,
+.page-content[data-template='careerpath-index'] .elementor-element-192b788 .the7-heading-title a {
+  text-align: left !important;
+  text-wrap: wrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.page-content.page-id-94350 .the7-heading-title:not(:has(a)):hover,
+.page-content.page-id-94350 .box-heading:not(:has(a)):hover {
+  text-decoration: none !important;
+}
+
+.page-content.page-id-94350 :is(.the7-heading-title, .box-heading) a:not([href]),
+.page-content.page-id-94350 :is(.the7-heading-title, .box-heading) a:not([href]):hover {
+  text-decoration: none !important;
+  cursor: default;
+}
+.page-content.page-id-94350 :is(.the7-heading-title, .box-heading) a:not([href])::after {
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  .awards-refresh #main .elementor-element-6baacc9 .award-title {
+    font-size: 20px !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .awards-refresh #main .elementor-element-6baacc9 .award-title br {
+    display: none;
   }
 }
