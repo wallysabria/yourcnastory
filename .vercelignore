@@ -3,7 +3,10 @@ _source/
 docs/
 test-results/
 playwright-report/
-tests/
+tests/*
+!tests/chatbot/
+tests/chatbot/*
+!tests/chatbot/regression.json
 .env*
 node_modules/
 .next/
