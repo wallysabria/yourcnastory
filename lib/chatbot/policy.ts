@@ -81,7 +81,10 @@ export function checkedAnswer(value: unknown, locale: Locale, sources: Source[])
 export class MockLedger {
   private reserved = 0;
   private spent = 0;
-  constructor(readonly cap: number) {}
+  readonly cap: number;
+  constructor(cap: number) {
+    this.cap = cap;
+  }
   reserve(amount: number) {
     if (
       !Number.isSafeInteger(amount) ||

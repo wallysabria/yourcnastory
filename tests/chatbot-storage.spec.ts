@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { test, expect } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 import {
@@ -119,4 +120,14 @@ test('budget calls reject invalid amounts before storage access and do not autom
   expect(reservation).toBeTruthy();
   expect(commands).toHaveLength(1);
   expect(String(commands[0][1])).not.toContain('DECR');
+});
+
+test('deployment build can import storage through native Node TypeScript stripping', () => {
+  expect(() =>
+    execFileSync(
+      process.execPath,
+      ['--input-type=module', '-e', "await import('./lib/chatbot/storage.ts')"],
+      { windowsHide: true, timeout: 15000, stdio: 'pipe' },
+    ),
+  ).not.toThrow();
 });
