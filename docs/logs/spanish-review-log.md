@@ -368,3 +368,17 @@ Owner approved all 15 supplied wording edits and authorized lint, merge and publ
 Siento que estés pasando por esto. Si estás en peligro inmediato, contacta a los servicios de emergencia de tu localidad. En Estados Unidos, puedes llamar o enviar un mensaje de texto al 988 para recibir apoyo en una crisis.
 
 Separate fixed safety response, not Career Seekers knowledge or a change to frozen page copy. Exact EN/ES wording approved in chat.
+
+
+### Chatbot launcher greeting - 2026-12-09
+
+New interface wording: ¿Tienes preguntas? ¡Chatea con nosotros!
+
+Owner requested an in-language equivalent of "Have Questions? Chat with us!". Added as interface copy; frozen page content is unchanged.
+
+
+### Chatbot dialog title - owner approved 2026-12-09
+
+Tu Asistente CNAP
+
+Exact wording supplied by the owner in chat; English title is "Your CNAP Assistant".
