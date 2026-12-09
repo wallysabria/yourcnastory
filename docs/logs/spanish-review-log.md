@@ -361,3 +361,10 @@ Owner approved all 15 supplied wording edits and authorized lint, merge and publ
 | Video and page controls | collapseContents | Contraer tabla de contenido | Contraer tabla |
 | Menu and navigation controls | closeMenu | Cerrar menú | Cerrar |
 | Menu and navigation controls | openMenu | Abrir menú | Abrir |
+
+
+### Chatbot fixed crisis response - owner approved 2026-12-09
+
+Siento que estés pasando por esto. Si estás en peligro inmediato, contacta a los servicios de emergencia de tu localidad. En Estados Unidos, puedes llamar o enviar un mensaje de texto al 988 para recibir apoyo en una crisis.
+
+Separate fixed safety response, not Career Seekers knowledge or a change to frozen page copy. Exact EN/ES wording approved in chat.

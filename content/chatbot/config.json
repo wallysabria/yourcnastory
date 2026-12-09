@@ -7,7 +7,7 @@
   "dailyUsd": null,
   "priceVersion": "2026-12-09",
   "storageConnected": false,
-  "crisisResourcesApproved": false,
+  "crisisResourcesApproved": true,
   "maxMessageCharacters": 2000,
   "maxUserTurns": 60,
   "requestsPerHour": 120,
@@ -47,5 +47,6 @@
       "cacheWrite5m": 2.5,
       "cacheRead": 0.1
     }
-  }
+  },
+  "teamTestingApproved": true
 }

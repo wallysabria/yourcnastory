@@ -1,4 +1,6 @@
 import { randomUUID } from 'node:crypto';
+import { safetyReply } from './safety.ts';
+import { retiredBoardReply } from './guardrails.ts';
 import { z } from 'zod';
 import { checkedAnswer, redact, outcomes, type Provider } from './policy.ts';
 import type { Reservation } from './storage.ts';
@@ -66,6 +68,10 @@ export function createAnthropicProvider(options: {
           input.history.length > 120
         )
           throw new ChatProviderError();
+        const safety = safetyReply(input.message, input.locale);
+        if (safety) return safety;
+        const retired = retiredBoardReply(input.message, input.locale, input.sources);
+        if (retired) return retired;
         const sources = input.sources.filter(
           (s) => s.locale === input.locale && s.scope !== 'employers',
         );

@@ -1,4 +1,5 @@
 import 'server-only';
+import { teamTestingEnabled } from './team-config';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import config from '@/content/chatbot/config.json';
@@ -13,6 +14,20 @@ export function anthropicEvaluationProvider() {
     !process.env.ANTHROPIC_API_KEY
   )
     throw new ChatProviderError();
+  const ledger = chatStorage();
+  if (!ledger) throw new ChatProviderError();
+  return createAnthropicProvider({
+    apiKey: process.env.ANTHROPIC_API_KEY,
+    modelId: config.modelId,
+    monthlyUsd: config.monthlyUsd,
+    visitorContactEmail: config.billing.visitorContactEmail,
+    ledger,
+    system: readFileSync(join(process.cwd(), 'content/chatbot/system.md'), 'utf8'),
+  });
+}
+
+export function anthropicTeamProvider() {
+  if (!teamTestingEnabled() || !process.env.ANTHROPIC_API_KEY) throw new ChatProviderError();
   const ledger = chatStorage();
   if (!ledger) throw new ChatProviderError();
   return createAnthropicProvider({

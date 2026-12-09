@@ -62,7 +62,7 @@ const turnInput = z
     locale: z.enum(['en', 'es']),
     page: z.string().regex(/^\/(?:[a-z0-9-]+\/)*$/),
     question: z.string().min(1).max(2000),
-    answer: z.string().min(1).max(2400),
+    answer: z.string().min(1).max(2402),
     sourceIds: z.array(z.string().regex(/^[a-f0-9]{16}$/)).max(4),
     outcome: z.enum(outcomes),
     mock: z.boolean(),

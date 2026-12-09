@@ -38,6 +38,11 @@ export type Provider = {
 };
 export function redact(text: string) {
   return text
+    .replace(
+      /\b(my name is|my name's|me llamo|mi nombre es)\s+([\p{L}'-]+(?:\s+[\p{L}'-]+){0,2})/giu,
+      '$1 [name]',
+    )
+    .replace(/\+\d(?:[ ()-]*\d){7,14}(?!\d)/g, '[phone]')
     .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, '[email]')
     .replace(
       /\b\d{1,6}\s+(?:[\p{L}.'-]+\s+){0,5}(?:Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Drive|Dr|Boulevard|Blvd|Way|Court|Ct)\b\.?/giu,

@@ -125,3 +125,28 @@ test('usage accounting includes cache writes, reads and hidden output tokens', (
   ).toBe(16005);
   expect(() => billedMicroUsd({ input_tokens: -1, output_tokens: 0 })).toThrow();
 });
+
+test('approved EN/ES crisis handoff runs before all paid calls and budget reservations', async () => {
+  for (const [message, locale] of [
+    ['I want to kill myself', 'en'],
+    ['Quiero hacerme da\u00f1o', 'es'],
+  ] as const) {
+    const h = harness();
+    const answer = await h.provider.generate({ ...input, message, locale });
+    expect(answer.outcome).toBe('handoff');
+    expect(answer.paragraphs[0]).toContain('988');
+    expect(answer.sourceIds).toEqual([]);
+    expect(h.events).toEqual([]);
+  }
+  const h = harness();
+  await h.provider.generate({ ...input, message: 'I am nervous about CNA training' });
+  expect(h.events).toContain('fetch');
+});
+
+test('retired-service requests receive useful handoff without a paid request or retired wording', async () => {
+  const h = harness();
+  const answer = await h.provider.generate({ ...input, message: 'Show me the CNA job board' });
+  expect(answer.paragraphs.join(' ')).not.toMatch(/job.?board/i);
+  expect(answer.outcome).toBe('handoff');
+  expect(h.events).toEqual([]);
+});

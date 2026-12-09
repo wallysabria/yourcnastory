@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react';
+import { ChatEntry } from '@/components/chatbot/chat-entry';
+import { teamTestingEnabled } from '@/lib/chatbot/team-config';
+import '../chatbot.css';
 import localFont from 'next/font/local';
 import { globalContent } from '@/lib/global-content';
 import { employersEnabled, counterpartFor, routeAt, routeFor } from '@/lib/routing';
@@ -45,7 +48,11 @@ export default async function RootLayout({
           transparent={true}
         />
         {children}
-        <div id="chat-root" data-chat-placeholder />
+        <div id="chat-root">
+          {route && route.section !== 'employers' && teamTestingEnabled() && (
+            <ChatEntry locale={locale} page={route.path} />
+          )}
+        </div>
         <SiteFooter content={content} />
         <PrivacyCenter locale={locale} tracking={trackingConfig()} />
       </body>

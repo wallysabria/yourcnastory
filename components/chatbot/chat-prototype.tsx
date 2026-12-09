@@ -7,7 +7,15 @@ type Reply = {
   citations: { label: string; href: string }[];
   suggestions: boolean;
 };
-export function ChatPrototype({ locale }: { locale: Locale }) {
+export function ChatPrototype({
+  locale,
+  page,
+  standalone = true,
+}: {
+  locale: Locale;
+  page?: string;
+  standalone?: boolean;
+}) {
   const t = ui[locale];
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -34,7 +42,7 @@ export function ChatPrototype({ locale }: { locale: Locale }) {
         body: JSON.stringify({
           message: question,
           locale,
-          page: locale === 'es' ? '/es/aspirantes/' : '/career-seekers/',
+          page: page || (locale === 'es' ? '/es/aspirantes/' : '/career-seekers/'),
         }),
       });
       if (response.ok) reply = await response.json();
@@ -49,10 +57,14 @@ export function ChatPrototype({ locale }: { locale: Locale }) {
     trigger.current?.focus();
   }
   return (
-    <main lang={locale}>
-      <h1>{t.title}</h1>
-      <p>{t.mock}</p>
-      <p>This isolated prototype does not activate the chatbot on the website.</p>
+    <div className="chat-widget" lang={locale}>
+      {standalone && (
+        <>
+          <h1>{t.title}</h1>
+          <p>{t.mock}</p>
+          <p>This isolated prototype does not activate the chatbot on the website.</p>
+        </>
+      )}
       <div className="chat-launcher">
         {greeting && (
           <div className="chat-greeting">
@@ -96,7 +108,7 @@ export function ChatPrototype({ locale }: { locale: Locale }) {
             ×
           </button>
         </header>
-        <p className="chat-note">{t.mock}</p>
+        {standalone && <p className="chat-note">{t.mock}</p>}
         <p className="chat-note">
           {t.notice}{' '}
           <a
@@ -148,6 +160,6 @@ export function ChatPrototype({ locale }: { locale: Locale }) {
           <button disabled={busy || !input.trim()}>{t.send}</button>
         </form>
       </dialog>
-    </main>
+    </div>
   );
 }

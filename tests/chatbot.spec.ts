@@ -98,3 +98,10 @@ test('site-only knowledge covers every Career Seekers page and the public finder
   const build = fs.readFileSync('scripts/build-chatbot-knowledge.mjs', 'utf8');
   expect(build).not.toMatch(/fetch\s*\(|https?\.get\s*\(/);
 });
+
+test('redaction handles mixed-case and Spanish introductions and international phones', () => {
+  for (const text of ['My NAME IS Ana Maria Gomez', 'Mi nombre es ana lopez', 'Me llamo Ana Maria'])
+    expect(redact(text)).not.toMatch(/Ana|Maria|Gomez|Lopez/i);
+  expect(redact('call +52 55 1234 5678')).not.toMatch(/1234|5678/);
+  expect(redact('I live in Salinas 93901')).toBe('I live in Salinas [ZIP]');
+});

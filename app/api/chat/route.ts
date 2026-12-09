@@ -1,3 +1,5 @@
+import { teamTestingEnabled } from '@/lib/chatbot/team-config';
+import { teamChat } from '@/lib/chatbot/team-runtime';
 import {
   mockAuthorized,
   mockChat,
@@ -9,6 +11,7 @@ import {
 const headers = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 export const runtime = 'nodejs';
 export async function POST(request: Request) {
+  if (teamTestingEnabled()) return teamChat(request);
   if (!mockAuthorized(request.headers.get('x-chat-mock-key')))
     return Response.json({ code: 'unavailable' }, { status: 404, headers });
   const origin = request.headers.get('origin');
