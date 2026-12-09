@@ -89,7 +89,30 @@ export function ChatPrototype({
             dialog.current?.showModal();
           }}
         >
-          ◌
+          <svg
+            className="chat-launcher-symbol"
+            width="30"
+            height="30"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M23 15v7a4 4 0 0 1-4 4h-8l-6 4v-7a4 4 0 0 1-2-3V10a4 4 0 0 1 4-4h11"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="9" cy="16" r="1.3" fill="currentColor" />
+            <circle cx="14" cy="16" r="1.3" fill="currentColor" />
+            <circle cx="19" cy="16" r="1.3" fill="currentColor" />
+            <path
+              className="chat-launcher-spark"
+              d="m25 2 1.7 4.3L31 8l-4.3 1.7L25 14l-1.7-4.3L19 8l4.3-1.7L25 2Z"
+              fill="currentColor"
+            />
+          </svg>
         </button>
       </div>
       <dialog

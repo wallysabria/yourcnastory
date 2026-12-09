@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "locale": "en",
+      "width": 1440,
+      "launcherFits": true,
+      "title": "Your CNAP Assistant",
+      "axeViolations": 0
+    },
+    {
+      "locale": "es",
+      "width": 390,
+      "launcherFits": true,
+      "title": "Tu Asistente CNAP",
+      "axeViolations": 0
+    },
+    {
+      "locale": "es",
+      "width": 320,
+      "launcherFits": true,
+      "title": "Tu Asistente CNAP",
+      "axeViolations": 0
+    }
+  ],
+  "paidModelCalls": 0
+}

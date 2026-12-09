@@ -205,3 +205,11 @@ Owner approved implementation of the remaining internal QA tracker, with clarifi
 ## QA tracker round 2 — approved 2026-12-04
 
 QA tracker round 2: approved play-control proportions, natural career-card wrapping, removal of misleading hover decoration from nonlinked Spanish headings, and removal of the two explicitly named Employer Resources blocks and their directory carousel entry. Other Employer videos and Spanish carousel arrows remain on hold.
+
+
+### Chatbot launcher refresh - approved 2026-12-09
+
+Owner requested a more dynamic blue-circle icon and the greeting "Have Questions? Chat with us!", with comparable Spanish wording. Replace the placeholder dotted circle with a self-contained chat-bubble/sparkle SVG. Gentle hover/focus movement respects reduced-motion preferences. Keep the greeting and dismiss control beside the icon and wrap longer wording on narrow screens.
+
+
+Chat-window titles updated to owner-supplied "Your CNAP Assistant" / "Tu Asistente CNAP" as part of the approved launcher refresh.

@@ -1,7 +1,7 @@
 {
   "en": {
-    "title": "Your CNA Story assistant",
-    "greeting": "Write a message…",
+    "title": "Your CNAP Assistant",
+    "greeting": "Have Questions? Chat with us!",
     "open": "Open chat",
     "close": "Close chat",
     "dismiss": "Dismiss greeting",
@@ -23,8 +23,8 @@
     ]
   },
   "es": {
-    "title": "Asistente de Your CNA Story",
-    "greeting": "Escribe un mensaje…",
+    "title": "Tu Asistente CNAP",
+    "greeting": "¿Tienes preguntas? ¡Chatea con nosotros!",
     "open": "Abrir chat",
     "close": "Cerrar chat",
     "dismiss": "Ocultar saludo",
