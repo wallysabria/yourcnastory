@@ -6,6 +6,7 @@ type Reply = {
   paragraphs: string[];
   citations: { label: string; href: string }[];
   suggestions: boolean;
+  outcome?: string;
 };
 export function ChatPrototype({
   locale,
@@ -134,7 +135,9 @@ export function ChatPrototype({
             </section>
           ))}
         </div>
-        {(!replies.length || replies.at(-1)?.reply.suggestions) && (
+        {(!replies.length ||
+          (replies.at(-1)?.reply.suggestions &&
+            ['unclear', 'clarified'].includes(replies.at(-1)?.reply.outcome || ''))) && (
           <div className="chat-suggestions">
             {t.questions.map((q) => (
               <button key={q} disabled={busy} onClick={() => void send(q)}>

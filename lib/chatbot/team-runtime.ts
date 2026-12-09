@@ -31,8 +31,21 @@ export async function teamChat(request: Request) {
     return new Response(null, { status: 403, headers });
   try {
     if (Number(request.headers.get('content-length') || 0) > 16384) throw Error();
-    const body = await request.text();
-    if (Buffer.byteLength(body) > 16384) throw Error();
+    const reader = request.body?.getReader();
+    if (!reader) throw Error();
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    while (true) {
+      const part = await reader.read();
+      if (part.done) break;
+      size += part.value.byteLength;
+      if (size > 16384) {
+        await reader.cancel();
+        throw Error();
+      }
+      chunks.push(part.value);
+    }
+    const body = Buffer.concat(chunks).toString('utf8');
     const input = schema.parse(JSON.parse(body));
     const page = routes.find((r) => r.path === input.page && r.section !== 'employers');
     if (!page) throw Error();

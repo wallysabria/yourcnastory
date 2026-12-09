@@ -155,3 +155,51 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep the composer visible while the conversation scrolls within the dialog. */
+.chat-widget dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: min(720px, calc(100dvh - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.chat-widget dialog header,
+.chat-widget .chat-note,
+.chat-widget form {
+  flex-shrink: 0;
+}
+.chat-widget .chat-note {
+  margin: 0;
+}
+.chat-widget .chat-messages {
+  flex: 1;
+  min-height: 40px;
+  max-height: none;
+}
+.chat-widget .chat-suggestions {
+  flex-shrink: 0;
+  max-height: 130px;
+  overflow-y: auto;
+  margin: 4px 0;
+}
+.chat-widget textarea {
+  height: 62px;
+  min-height: 62px;
+  resize: vertical;
+  max-height: 110px;
+}
+@media (max-height: 550px) {
+  .chat-widget .chat-suggestions {
+    max-height: 70px;
+  }
+  .chat-widget dialog {
+    padding: 12px;
+  }
+  .chat-widget textarea {
+    height: 46px;
+    min-height: 46px;
+  }
+}
