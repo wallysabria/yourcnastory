@@ -10,7 +10,11 @@ export default defineConfig({
   },
   projects: [
     { name: 'content', testMatch: 'content.spec.ts' },
-    { name: 'unit', testMatch: /(?:routing|signup|privacy|training-finder-unit)\.spec\.ts/ },
+    {
+      name: 'unit',
+      testMatch:
+        /(?:routing|signup|privacy|chatbot|chatbot-storage|chatbot-anthropic|chatbot-regression|training-finder-unit)\.spec\.ts/,
+    },
     {
       name: 'chromium',
       testMatch:

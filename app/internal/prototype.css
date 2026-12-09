@@ -1,0 +1,169 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #23424d;
+  background: #f4f7fa;
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+}
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 32px 24px 150px;
+}
+button,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #005ad8;
+  outline-offset: 3px;
+}
+.chat-launcher {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 48px);
+}
+.chat-greeting {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #dce5ed;
+  border-radius: 28px;
+  padding: 4px 8px;
+  box-shadow: 0 3px 14px #23424d18;
+}
+.chat-greeting button {
+  border: 0;
+  background: transparent;
+  padding: 8px;
+}
+.chat-icon {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: #04bfd2;
+  color: #163f50;
+  font-size: 30px;
+}
+dialog {
+  width: min(480px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  border: 1px solid #dce5ed;
+  border-radius: 20px;
+  padding: 24px;
+  overflow: auto;
+  color: #23424d;
+}
+dialog::backdrop {
+  background: #12344899;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+h2 {
+  font-size: 20px;
+  margin: 0;
+}
+header button {
+  border: 0;
+  background: #e9f3ff;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.chat-note {
+  font-size: 13px;
+}
+.chat-question {
+  font-weight: bold;
+}
+.chat-messages section {
+  border-bottom: 1px solid #dce5ed;
+  padding: 8px 0;
+}
+.chat-suggestions {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+.chat-suggestions button {
+  border: 1px solid #c9ddeb;
+  background: #f3f8ff;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: left;
+  color: #23424d;
+}
+form {
+  display: grid;
+  gap: 8px;
+}
+textarea {
+  width: 100%;
+  min-height: 70px;
+  border: 1px solid #8da4b0;
+  border-radius: 8px;
+  padding: 8px;
+}
+form button {
+  background: #005ad8;
+  color: white;
+  border: 0;
+  border-radius: 20px;
+  padding: 10px;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+a {
+  color: #005ad8;
+  text-decoration: underline;
+}
+@media (max-width: 600px) {
+  main {
+    padding: 20px;
+  }
+  .chat-launcher {
+    position: static;
+    margin-top: 28px;
+    max-width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .chat-greeting {
+    min-width: 0;
+  }
+  .chat-greeting button:first-child {
+    overflow-wrap: anywhere;
+  }
+  dialog {
+    padding: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

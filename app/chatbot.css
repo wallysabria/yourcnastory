@@ -1,0 +1,205 @@
+.chat-widget {
+  font-family: var(--font-manrope), sans-serif;
+}
+.chat-widget .chat-launcher {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 900;
+}
+.chat-widget button {
+  font: inherit;
+  cursor: pointer;
+}
+.chat-widget .chat-greeting {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #dbe5ed;
+  box-shadow: 0 3px 16px #153e5226;
+  border-radius: 28px;
+  max-width: min(240px, 65vw);
+}
+.chat-widget .chat-greeting button {
+  background: transparent;
+  color: #254653;
+  border: 0;
+  padding: 12px;
+}
+.chat-widget .chat-icon {
+  border: 0;
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  background: #0059df;
+  color: white;
+  font-size: 30px;
+  box-shadow: 0 3px 16px #153e5233;
+}
+.chat-widget dialog {
+  box-sizing: border-box;
+  width: min(440px, calc(100vw - 24px));
+  max-height: 85dvh;
+  padding: 22px;
+  border: 1px solid #dbe5ed;
+  border-radius: 18px;
+  color: #254653;
+  box-shadow: 0 12px 60px #153e5240;
+}
+.chat-widget dialog::backdrop {
+  background: #102b3c99;
+}
+.chat-widget dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.chat-widget dialog h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.chat-widget dialog header button {
+  border: 0;
+  border-radius: 50%;
+  background: #eaf3ff;
+  color: #0059df;
+  font-size: 24px;
+  width: 38px;
+  height: 38px;
+}
+.chat-widget .chat-note {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.chat-widget .chat-messages {
+  max-height: 38dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.chat-widget .chat-messages section {
+  padding: 12px 0;
+  border-top: 1px solid #e2eaf0;
+}
+.chat-widget .chat-question {
+  font-weight: 700;
+}
+.chat-widget a {
+  color: #0059df;
+  text-decoration: underline;
+}
+.chat-widget .chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0;
+}
+.chat-widget .chat-suggestions button {
+  border: 1px solid #cbddec;
+  border-radius: 14px;
+  background: #f1f7ff;
+  color: #254653;
+  padding: 7px 10px;
+  font-size: 12px;
+  text-align: left;
+}
+.chat-widget label {
+  display: block;
+  font-size: 13px;
+}
+.chat-widget textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 65px;
+  border: 1px solid #a3b8c5;
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+}
+.chat-widget form > button {
+  border: 0;
+  border-radius: 24px;
+  background: #0059df;
+  color: white;
+  padding: 10px 22px;
+  margin-top: 8px;
+}
+.chat-widget :focus-visible {
+  outline: 3px solid #0059df;
+  outline-offset: 3px;
+}
+.chat-widget button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+@media (max-width: 600px) {
+  .chat-widget .chat-launcher {
+    right: 12px;
+    bottom: 12px;
+  }
+  .chat-widget dialog {
+    box-sizing: border-box;
+    padding: 16px;
+  }
+  .chat-widget .chat-messages {
+    max-height: 35dvh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-widget * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keep the composer visible while the conversation scrolls within the dialog. */
+.chat-widget dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: min(720px, calc(100dvh - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.chat-widget dialog header,
+.chat-widget .chat-note,
+.chat-widget form {
+  flex-shrink: 0;
+}
+.chat-widget .chat-note {
+  margin: 0;
+}
+.chat-widget .chat-messages {
+  flex: 1;
+  min-height: 40px;
+  max-height: none;
+}
+.chat-widget .chat-suggestions {
+  flex-shrink: 0;
+  max-height: 130px;
+  overflow-y: auto;
+  margin: 4px 0;
+}
+.chat-widget textarea {
+  height: 62px;
+  min-height: 62px;
+  resize: vertical;
+  max-height: 110px;
+}
+@media (max-height: 550px) {
+  .chat-widget .chat-suggestions {
+    max-height: 70px;
+  }
+  .chat-widget dialog {
+    padding: 12px;
+  }
+  .chat-widget textarea {
+    height: 46px;
+    min-height: 46px;
+  }
+}

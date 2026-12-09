@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-09",
+  "commit": "429225433af7c63819dcdb522f561ae7cbcff4fe",
+  "deployment": "https://vercel.com/wallysabrias-projects/yourcnastory/347iQCru8zQPhBkojP4TsEkMog54",
+  "evidence": "Vercel build log, observed authenticated console",
+  "check": "chatbot-upstash",
+  "passed": true,
+  "checks": [
+    "authenticated-ping",
+    "redacted-write-and-read",
+    "calendar-retention-and-index-expiry",
+    "physical-expiration",
+    "thirty-normal-questions-allowed",
+    "atomic-rate-limit",
+    "atomic-budget-reservation-settlement-and-no-double-refund",
+    "independent-atomic-monthly-cap"
+  ],
+  "syntheticDataOnly": true,
+  "maxTestRetentionSeconds": 90,
+  "modelCalls": 0
+}

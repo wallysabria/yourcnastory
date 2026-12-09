@@ -1,0 +1,41 @@
+import 'server-only';
+import { teamTestingEnabled } from './team-config';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import config from '@/content/chatbot/config.json';
+import { chatStorage } from './storage-server';
+import { createAnthropicProvider, ChatProviderError } from './anthropic';
+/** Private evaluation only. Never selected by the public /api/chat route. */
+export function anthropicEvaluationProvider() {
+  if (
+    process.env.VERCEL_ENV !== 'preview' ||
+    process.env.VERCEL_GIT_COMMIT_REF !== 'phase-06-chatbot' ||
+    config.provider !== 'anthropic' ||
+    !process.env.ANTHROPIC_API_KEY
+  )
+    throw new ChatProviderError();
+  const ledger = chatStorage();
+  if (!ledger) throw new ChatProviderError();
+  return createAnthropicProvider({
+    apiKey: process.env.ANTHROPIC_API_KEY,
+    modelId: config.modelId,
+    monthlyUsd: config.monthlyUsd,
+    visitorContactEmail: config.billing.visitorContactEmail,
+    ledger,
+    system: readFileSync(join(process.cwd(), 'content/chatbot/system.md'), 'utf8'),
+  });
+}
+
+export function anthropicTeamProvider() {
+  if (!teamTestingEnabled() || !process.env.ANTHROPIC_API_KEY) throw new ChatProviderError();
+  const ledger = chatStorage();
+  if (!ledger) throw new ChatProviderError();
+  return createAnthropicProvider({
+    apiKey: process.env.ANTHROPIC_API_KEY,
+    modelId: config.modelId,
+    monthlyUsd: config.monthlyUsd,
+    visitorContactEmail: config.billing.visitorContactEmail,
+    ledger,
+    system: readFileSync(join(process.cwd(), 'content/chatbot/system.md'), 'utf8'),
+  });
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-09",
+  "scope": "private phase-06-chatbot storage adapter",
+  "lint": "passed",
+  "build": "passed",
+  "typecheck": "passed",
+  "format": "passed",
+  "playwright": {
+    "passed": 201,
+    "failed": 0
+  },
+  "contentParity": {
+    "passed": 53,
+    "failed": 0
+  },
+  "upstashVariableIdentifiersInBrowserBundles": false,
+  "liveUpstash": "pending preview build",
+  "openaiCalls": 0,
+  "publicChatbotEnabled": false
+}

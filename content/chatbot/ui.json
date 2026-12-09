@@ -1,0 +1,48 @@
+{
+  "en": {
+    "title": "Your CNA Story assistant",
+    "greeting": "Write a message…",
+    "open": "Open chat",
+    "close": "Close chat",
+    "dismiss": "Dismiss greeting",
+    "send": "Send",
+    "input": "Your question",
+    "notice": "Chats are logged. Please do not share personal information.",
+    "privacy": "Privacy policy",
+    "mock": "Private mock prototype — not a live AI answer. Do not enter personal information.",
+    "unavailable": "The assistant is temporarily unavailable. Please contact info@yourcnastory.org.",
+    "unclear": "I didn’t quite catch that. Try one of these questions, or contact info@yourcnastory.org for help.",
+    "handoff": "I can help you explore the career information on this site. For personal assistance, contact info@yourcnastory.org.",
+    "next": "Explore the related page below or choose another question.",
+    "questions": [
+      "How do I become a CNA?",
+      "How long does CNA training take?",
+      "What skills do I need to become a CNA?",
+      "How much does CNA training cost?",
+      "What is an Earn & Learn program?"
+    ]
+  },
+  "es": {
+    "title": "Asistente de Your CNA Story",
+    "greeting": "Escribe un mensaje…",
+    "open": "Abrir chat",
+    "close": "Cerrar chat",
+    "dismiss": "Ocultar saludo",
+    "send": "Enviar",
+    "input": "Tu pregunta",
+    "notice": "Los chats se registran. No compartas información personal.",
+    "privacy": "Política de privacidad",
+    "mock": "Prototipo privado simulado; no es una respuesta de IA en vivo. No ingreses información personal.",
+    "unavailable": "El asistente no está disponible temporalmente. Comunícate con info@yourcnastory.org.",
+    "unclear": "No entendí bien tu mensaje. Prueba una de estas preguntas o escribe a info@yourcnastory.org para obtener ayuda.",
+    "handoff": "Puedo ayudarte a explorar la información sobre carreras de este sitio. Para recibir ayuda personal, escribe a info@yourcnastory.org.",
+    "next": "Puedes explorar la página relacionada a continuación o elegir otra pregunta.",
+    "questions": [
+      "¿Cómo puedo convertirme en asistente de enfermería certificado (CNA)?",
+      "¿Cuánto tiempo dura la capacitación para ser asistente de enfermería certificado (CNA)?",
+      "¿Qué habilidades necesito para convertirme en asistente de enfermería certificado (CNA)?",
+      "¿Cuánto cuesta la capacitación para ser auxiliar de enfermería certificado?",
+      "¿Qué es el programa de Earn and Learn?"
+    ]
+  }
+}

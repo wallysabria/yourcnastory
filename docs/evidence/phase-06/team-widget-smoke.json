@@ -1,0 +1,36 @@
+{
+  "deployment": "https://yourcnastory-deahs4qxe-wallysabrias-projects.vercel.app",
+  "checks": [
+    {
+      "locale": "en",
+      "outcome": "answered",
+      "citations": 4,
+      "sessionPersisted": true
+    },
+    {
+      "locale": "en",
+      "outcome": "answered",
+      "citations": 2,
+      "sessionPersisted": true
+    },
+    {
+      "locale": "es",
+      "outcome": "answered",
+      "citations": 3,
+      "sessionPersisted": true
+    },
+    {
+      "locale": "en",
+      "outcome": "handoff",
+      "citations": 0,
+      "sessionPersisted": true
+    },
+    {
+      "locale": "en",
+      "outcome": "handoff",
+      "citations": 1,
+      "sessionPersisted": true
+    }
+  ],
+  "passed": true
+}

@@ -168,6 +168,20 @@ Owner approved removing only the leaked `.cls-63ce7424ea57ea6c8380058e-1{fill:no
 
 2026-11-10 owner handoff: future English Employer FAQ must reuse D-013 FAQ cards; see docs/phases/phase-08-owner-decisions.md. Requirement recorded, not an approval to start/migrate or enable Employers.
 
+
+## Phase 6 storage decision — 2026-11-10
+
+Q-009 provider resolved: owner selected Supabase Postgres for redacted chat logs and shared rate limits, with no Redis. Earlier Neon recommendation is superseded. Proposed setup also uses transactional Postgres spending reservations. Agency/client ownership, Supabase organization/region/plan, review identities and connection remain pending. Owner will connect the service; no account/project, paid upgrade, schema or secrets were created. Detailed proposal: docs/recommendations/phase-06-supabase-storage.md.
+
+
+### Phase 6 Supabase ownership — owner resolved
+
+Owner selected **agency-owned** Supabase. This supersedes the client-ownership recommendation and resolves the agency/client placeholder. The specific agency Supabase organization, region, plan and connection remain pending; the owner will connect it. No project, paid plan, schema or credentials were created.
+
+
+### Supabase project supplied by owner
+
+Agency-owned QCHF-Chatbot, project ID ktntsyxdeleoseidakjt, Free plan, region Americas. Exact region code/pooled host and connection remain pending. Prepared private owner-run SQL; not remotely applied or tested. No secrets received. See docs/recommendations/phase-06-supabase-connect.md.
 ## Phase 8 scoped approval — 2026-11-16
 
 Owner approved six English Employer pages, current public copy and existing Microsoft Forms; three held routes remain inactive. See docs/phases/phase-08-plan.md. Click-to-load Forms/Vimeo approved separately as D-019. Database setup for chatbot held at owner's request; no database operation or Phase 9 work. Source-style contrast remains owner-retained under D-004; report inherited failures, do not silently recolor buttons. Audit-only /cna-employers/ and calculator routes still need lifecycle disposition and remain unbuilt/unredirected.
@@ -204,3 +218,10 @@ Owner approved all Spanish interface wording previously provided as-is. Existing
 ## Campaign landing-page indexing — owner clarified 2026-12-01
 
 Owner explained that /in-demand/, /purpose/, /es/carreras-en-demanda/ and /es/vocacion/ are campaign-specific landing pages intended for paid media and related direct links. Apply noindex to all four and exclude them from the XML sitemap, while preserving direct access and existing campaign URLs. This supersedes the current source index directive on /purpose/ and /es/vocacion/. The Vercel review site remains blocked from indexing independently. Implementation and verification are pending within the approved QA work.
+
+
+## Chatbot storage — owner-approved update 2026-12-09
+
+Supabase runtime storage is superseded by agency-account Upstash Redis Free, qchf-chatbot, Northern California/us-west-1. Database ID 9901900c-6754-4264-bb7d-a539f737b553. TLS enabled; eviction disabled; no payment method/paid upgrade. Owner approved replacing the unused Virginia database and storing the new URL/token as Vercel secrets for Preview branch phase-06-chatbot only. Production authorization is not implied. Old Supabase SQL/setup guides remain historical and are not executed.
+
+Owner approved wiring/testing the adapter next. Live preview verification uses only synthetic expiring data, no provider/model calls. Free-tier inactivity/availability means the eventual production retention commitment still requires an agreed operating plan. Model/account, actual spend caps, review access, real-model evaluation, signup and final disclosure remain pending.

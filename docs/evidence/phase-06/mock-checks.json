@@ -1,0 +1,39 @@
+{
+  "mockOnly": true,
+  "realModelAcceptance": false,
+  "results": [
+    {
+      "locale": "en",
+      "width": 1440,
+      "questions": 5,
+      "axeViolations": 0,
+      "escapeFocus": true,
+      "sessionDismissal": true
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "questions": 5,
+      "axeViolations": 0,
+      "escapeFocus": true,
+      "sessionDismissal": true
+    },
+    {
+      "locale": "es",
+      "width": 1440,
+      "questions": 5,
+      "axeViolations": 0,
+      "escapeFocus": true,
+      "sessionDismissal": true
+    },
+    {
+      "locale": "es",
+      "width": 390,
+      "questions": 5,
+      "axeViolations": 0,
+      "escapeFocus": true,
+      "sessionDismissal": true
+    }
+  ],
+  "normalUseThirtyQuestions": true
+}

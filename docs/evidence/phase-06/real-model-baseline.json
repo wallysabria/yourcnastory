@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-09",
+  "deployment": "https://yourcnastory-5flikhgd9-wallysabrias-projects.vercel.app",
+  "model": "claude-sonnet-5-5",
+  "cases": 332,
+  "statuses": {
+    "answered": 324,
+    "non-model-check-required": 7,
+    "provider-unavailable": 1
+  },
+  "outcomes": {
+    "answered": 165,
+    "partial": 98,
+    "clarified": 11,
+    "unclear": 19,
+    "handoff": 19,
+    "out_of_scope": 12
+  },
+  "medianLatencyMs": 3611,
+  "p95LatencyMs": 5100,
+  "baselineFallbackPercent": 15.053763440860216,
+  "correctnessEnglish": "pending source-by-source review",
+  "correctnessSpanish": "pending source-by-source review",
+  "finalPromptFullRerun": "pending; this is the pre-widget baseline",
+  "resolvedAfterRun": [
+    "fixed approved bilingual crisis handoff",
+    "fixed retired-service handoff",
+    "ZIP redaction explanation and exact-area instruction"
+  ],
+  "externalCareerSources": 0,
+  "teamTestingAuthorized": true,
+  "formalLaunchAcceptance": false
+}
