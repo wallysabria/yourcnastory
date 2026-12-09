@@ -33,6 +33,7 @@ function harness(opts: { deny?: boolean; failure?: boolean; unsafe?: boolean } =
     modelId: 'claude-sonnet-5-5',
     system: 'Use only sources.',
     monthlyUsd: 150,
+    visitorContactEmail: 'info@yourcnastory.org',
     ledger: {
       async reserveBudget(id, maximum, caps) {
         events.push('reserve');
@@ -88,7 +89,7 @@ test('Claude request reserves first, redacts PII, caches sources and settles act
   expect(await h.provider.generate(input)).toEqual(answer);
   expect(h.events).toEqual(['reserve', 'fetch', 'settle']);
   expect(h.sent).not.toMatch(/Jane|Smith|jane@example/);
-  expect(JSON.parse(h.sent).system[1].cache_control.ttl).toBe('5m');
+  expect(JSON.parse(h.sent).system[2].cache_control.ttl).toBe('5m');
   expect(h.settled).toBe(3270);
   expect(h.max).toBeGreaterThan(h.settled);
 });

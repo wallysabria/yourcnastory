@@ -41,6 +41,7 @@ export function createAnthropicProvider(options: {
   modelId: string;
   system: string;
   monthlyUsd: number;
+  visitorContactEmail: string;
   ledger: Ledger;
   transport?: typeof fetch;
 }): Provider {
@@ -87,6 +88,10 @@ export function createAnthropicProvider(options: {
           stream: false,
           system: [
             { type: 'text', text: options.system },
+            {
+              type: 'text',
+              text: JSON.stringify({ visitorContactEmail: options.visitorContactEmail }),
+            },
             {
               type: 'text',
               text: JSON.stringify({ sourceRecords: sources }),

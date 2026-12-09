@@ -19,6 +19,7 @@ export function anthropicEvaluationProvider() {
     apiKey: process.env.ANTHROPIC_API_KEY,
     modelId: config.modelId,
     monthlyUsd: config.monthlyUsd,
+    visitorContactEmail: config.billing.visitorContactEmail,
     ledger,
     system: readFileSync(join(process.cwd(), 'content/chatbot/system.md'), 'utf8'),
   });
