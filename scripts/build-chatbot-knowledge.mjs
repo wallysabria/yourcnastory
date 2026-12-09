@@ -13,8 +13,7 @@ function clean(n) {
   if (
     legacy.classNames.some((c) => classes.includes(c)) ||
     legacy.idPrefixes.some((p) => (n.attrs.id || '').startsWith(p)) ||
-    ['form', 'script', 'style', 'iframe', 'video', 'audio', 'button'].includes(n.tag) ||
-    classes.includes('owl-carousel')
+    ['form', 'script', 'style', 'iframe', 'video', 'audio'].includes(n.tag)
   )
     return null;
   return { ...n, children: n.children.map(clean).filter(Boolean) };
@@ -42,13 +41,21 @@ for (const row of index) {
   if (route.id === '/' && nodes.length !== config.bots.careerSeekers.homepageSectionIds.length)
     throw Error('Homepage source scope needs review: ' + row.path);
   const $ = load(nodes.map(clean).filter(Boolean).map(serialize).join(''));
-  // Paragraphs and list items preserve readable content; no signup fields or legacy chat.
-  const parts = $('h1,h2,h3,h4,h5,h6,p,li')
-    .toArray()
-    .map((n) => $(n).text().replace(/\s+/g, ' ').trim())
-    .filter(Boolean);
-  const unique = [...new Set(parts)];
-  const text = unique.join('\n');
+  // Read all visible text nodes, including tables, disclosures and carousel copy.
+  // Block separators preserve readability without repeating ancestor/child text.
+  $('h1,h2,h3,h4,h5,h6,p,li,td,th,div,section,article,details,summary,br')
+    .each((_, node) => $(node).append('\n'));
+  const parts = $.root().text().split('\n').map(t => t.replace(/\s+/g,' ').trim()).filter(Boolean);
+  let text = [...new Set(parts)].join('\n');
+  const finderPaths = JSON.parse(fs.readFileSync('content/training/page-paths.json'));
+  if (row.path === finderPaths[row.locale]) {
+    const facilities = JSON.parse(fs.readFileSync('content/training/facilities.json')).facilities;
+    const visibleFields = facilities.map(({name,address,city,state,zip,phone,phones,county,
+      earnAndLearn,trainingTypes,aliases,website,clinicalCities,clinicalCounties,sourceNotes}) =>
+      ({name,address,city,state,zip,phone,phones,county,earnAndLearn,trainingTypes,aliases,
+        website,clinicalCities,clinicalCounties,sourceNotes}));
+    text += '\n' + JSON.stringify({publicFinderListings:visibleFields});
+  }
   if (/jobboard\.yourcnastory\.org|bolsa de trabajo|job[ -]board/i.test(text))
     throw Error('Retired reference in KB');
   sources.push({
@@ -65,12 +72,14 @@ const artifact = {
   schemaVersion: 1,
   version: hash(JSON.stringify(sources)),
   sources,
+  coverage: {careerSeekerPages: index.filter(r => routes.find(t => t.path === r.path)?.section === 'career-seekers').map(r => r.path), publicFinderListingsPerLanguage: JSON.parse(fs.readFileSync('content/training/facilities.json')).facilities.length, externalFetches: 0},
   employers: [],
   pdfs: [],
   limitations: [
     'No directly linked PDF URLs found in current Career Seekers content. Preserved upload PDFs are not included merely because they exist.',
     'Homepage scope currently includes two unambiguously Career Seekers sections; mixed/shared sections require source review before live acceptance.',
-    'Exact model token count and PDF eligibility review pending.',
+    'No external websites are fetched or used as knowledge. Public directory fields come only from the same repo dataset rendered by the finder.',
+    'Public page video/audio transcripts are not available in repo; no external transcripts are fetched.',
   ],
 };
 fs.mkdirSync('content/chatbot/generated', { recursive: true });

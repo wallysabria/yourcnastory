@@ -32,6 +32,22 @@ export async function POST(request: Request) {
   } catch {
     return new Response(null, { status: 400, headers });
   }
+  if (id === 'budget-summary') {
+    try {
+      const url = process.env.UPSTASH_REDIS_REST_URL,
+        token = process.env.UPSTASH_REDIS_REST_TOKEN;
+      if (!url || !token) throw Error();
+      const send = restTransport(url, token);
+      const month = new Date().toISOString().slice(0, 7);
+      const value = await send(['GET', 'ycna:chat:preview:career-seekers:month:' + month]);
+      return Response.json(
+        { month, capUsd: 150, reservedAndSpentMicroUsd: Number(value || 0) },
+        { headers },
+      );
+    } catch {
+      return new Response(null, { status: 503, headers });
+    }
+  }
   const cases = [
     ...fixtures.failed,
     ...fixtures.sampled,

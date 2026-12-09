@@ -81,3 +81,20 @@ test('chat endpoint is unavailable to ordinary visitors', async ({ request }) =>
   ).toBe(404);
   expect((await request.get('/api/chat/')).status()).toBe(404);
 });
+
+test('site-only knowledge covers every Career Seekers page and the public finder dataset', () => {
+  const artifact = JSON.parse(fs.readFileSync('content/chatbot/generated/knowledge.json', 'utf8'));
+  const facilities = JSON.parse(
+    fs.readFileSync('content/training/facilities.json', 'utf8'),
+  ).facilities;
+  const paths = JSON.parse(fs.readFileSync('content/training/page-paths.json', 'utf8'));
+  expect(artifact.coverage.externalFetches).toBe(0);
+  for (const path of artifact.coverage.careerSeekerPages)
+    expect(artifact.sources.some((s: Source) => s.path === path)).toBe(true);
+  for (const locale of ['en', 'es']) {
+    const source = artifact.sources.find((s: Source) => s.path === paths[locale]);
+    for (const facility of facilities) expect(source.text).toContain(facility.name);
+  }
+  const build = fs.readFileSync('scripts/build-chatbot-knowledge.mjs', 'utf8');
+  expect(build).not.toMatch(/fetch\s*\(|https?\.get\s*\(/);
+});
