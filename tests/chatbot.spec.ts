@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import type { Facility } from '../lib/training-finder';
 import {
   redact,
   expiry,
@@ -104,4 +105,78 @@ test('redaction handles mixed-case and Spanish introductions and international p
     expect(redact(text)).not.toMatch(/Ana|Maria|Gomez|Lopez/i);
   expect(redact('call +52 55 1234 5678')).not.toMatch(/1234|5678/);
   expect(redact('I live in Salinas 93901')).toBe('I live in Salinas [ZIP]');
+});
+
+test('ZIP facility replies use nearest mapped site listings and localized finder citations', async () => {
+  const { nearbyFacilityReply } = await import('../lib/chatbot/facilities');
+  const { default: knowledge } = await import('../content/chatbot/generated/knowledge.json', {
+    with: { type: 'json' },
+  });
+  const { default: data } = await import('../content/training/facilities.json', {
+    with: { type: 'json' },
+  });
+  const { default: areas } = await import('../public/training-finder/zip-areas.json', {
+    with: { type: 'json' },
+  });
+  const { findFacilities } = await import('../lib/training-finder');
+  const sources = knowledge.sources as Source[];
+  for (const locale of ['en', 'es'] as const) {
+    const question = locale === 'en' ? 'Find training near 94087' : 'Capacitación cerca de 94087';
+    const reply = nearbyFacilityReply(question, locale, sources)!;
+    expect(reply.outcome).toBe('answered');
+    const [lat, lon] = areas['94087'];
+    const expected = findFacilities(
+      (data.facilities as Facility[]).filter(
+        (f) =>
+          f.address && f.location && !/^P\.?O\.?\s*Box/i.test(f.address) && !f.sourceNotes?.length,
+      ),
+      { query: '', city: '', county: '', radius: 50, origin: { lat, lon } },
+    )
+      .filter((f) => f.distance !== undefined)
+      .slice(0, 3);
+    expect(expected).toHaveLength(3);
+    let previous = -1;
+    for (const f of expected) {
+      const index = reply.paragraphs.join(' ').indexOf(f.name);
+      expect(index).toBeGreaterThan(previous);
+      previous = index;
+      expect(reply.paragraphs.join(' ')).toContain(f.phone);
+    }
+    expect(reply.sourceIds.map((id) => sources.find((s) => s.id === id)!.path)).toEqual([
+      locale === 'en' ? '/find-a-training-facility/' : '/es/encuentra-un-centro-de-capacitacion/',
+    ]);
+    expect(reply.paragraphs.join(' ')).not.toContain('94087');
+    expect(nearbyFacilityReply(question + '-1234', locale, sources)?.paragraphs).toEqual(
+      reply.paragraphs,
+    );
+    expect(reply.paragraphs).toHaveLength(2);
+  }
+});
+
+test('facility lookup does not mistake contact details for ZIPs and handles unsupported areas', async () => {
+  const { nearbyFacilityReply } = await import('../lib/chatbot/facilities');
+  const { suppliedZips } = await import('../lib/chatbot/policy');
+  const { default: knowledge } = await import('../content/chatbot/generated/knowledge.json', {
+    with: { type: 'json' },
+  });
+  const sources = knowledge.sources as Source[];
+  expect(
+    suppliedZips('training at 12345 Main Street, phone 9165551212, email a94087@example.com'),
+  ).toEqual([]);
+  expect(nearbyFacilityReply('940870', 'en', sources)).toBeNull();
+  expect(nearbyFacilityReply('visa eligibility 94087', 'en', sources)).toBeNull();
+  expect(nearbyFacilityReply('94087', 'en', sources)?.outcome).toBe('answered');
+  expect(nearbyFacilityReply('near 00000', 'en', sources)?.paragraphs[0]).toContain(
+    'could not locate',
+  );
+  expect(nearbyFacilityReply('near 10001', 'en', sources)?.paragraphs[0]).toContain(
+    'within 50 miles',
+  );
+  expect(nearbyFacilityReply('training 94087 or 95814', 'en', sources)?.paragraphs[0]).toContain(
+    'more than one',
+  );
+  expect(
+    nearbyFacilityReply('Find Earn and Learn near 94087', 'en', sources)?.paragraphs[1],
+  ).toContain('Earn and Learn');
+  expect(redact('near 94087')).toBe('near [ZIP]');
 });

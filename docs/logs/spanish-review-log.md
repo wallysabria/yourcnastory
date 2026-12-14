@@ -382,3 +382,16 @@ Owner requested an in-language equivalent of "Have Questions? Chat with us!". Ad
 Tu Asistente CNAP
 
 Exact wording supplied by the owner in chat; English title is "Your CNAP Assistant".
+
+
+## 2026-12-14 - Chatbot nearby-facility interface
+
+New interface strings supporting the owner-requested ZIP search (page copy unchanged):
+- `intro`: Estas son algunas opciones de capacitación cercanas que figuran en el directorio. Las distancias son aproximadas y se miden en línea recta desde el área de tu código postal; no son distancias de manejo.
+- `next`: Consulta el buscador para ver más opciones. Contacta a cada centro para confirmar la disponibilidad actual, los horarios y los requisitos de capacitación.
+- `unknown`: No pude localizar esa área de código postal en los datos del buscador. Puedes consultar el buscador por ciudad o condado.
+- `ambiguous`: Encontré más de un área de código postal en tu mensaje, así que no elegí una al azar. En el buscador puedes seleccionar el área que quieres consultar.
+- `empty`: No encontré centros de capacitación con ubicación registrada a menos de 50 millas de esa área de código postal. El buscador también incluye proveedores en línea y centros sin ubicación registrada.
+- `distance`: aprox. {miles} mi
+- `zipArea`: estimación basada en el área del código postal del centro
+- `earnAndLearn`: Earn and Learn

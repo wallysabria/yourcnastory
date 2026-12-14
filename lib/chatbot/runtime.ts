@@ -6,6 +6,8 @@ import knowledge from '@/content/chatbot/generated/knowledge.json';
 import routes from '@/content/routing/slug-map.json';
 import { checkedAnswer, csvCell, expiry, redact, type Source, type Locale } from './policy';
 import { mockProvider } from './providers';
+import { safetyReply } from './safety';
+import { nearbyFacilityReply } from './facilities';
 export function mockAuthorized(key: string | null) {
   const expected = process.env.CHAT_MOCK_TEST_KEY;
   if (
@@ -136,12 +138,14 @@ export async function mockChat(
     const question = redact(input.message);
     const sources = knowledge.sources as Source[];
     const reply = checkedAnswer(
-      await mockProvider.generate({
-        message: question,
-        locale: input.locale,
-        sources,
-        history: s.history,
-      }),
+      safetyReply(input.message, input.locale) ||
+        nearbyFacilityReply(input.message, input.locale, sources, s.history) ||
+        (await mockProvider.generate({
+          message: question,
+          locale: input.locale,
+          sources,
+          history: s.history,
+        })),
       input.locale,
       sources,
     );

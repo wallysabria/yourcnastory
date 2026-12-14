@@ -1,0 +1,17 @@
+{
+  "results": [
+    {
+      "locale": "en",
+      "listings": 3,
+      "localizedLink": true,
+      "zipRedactedInLogs": true
+    },
+    {
+      "locale": "es",
+      "listings": 3,
+      "localizedLink": true,
+      "zipRedactedInLogs": true
+    }
+  ],
+  "paidModelCalls": 0
+}

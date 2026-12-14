@@ -148,7 +148,9 @@ export function ChatPrototype({
             <section key={i}>
               <p className="chat-question">{r.question}</p>
               {r.reply.paragraphs.map((p, j) => (
-                <p key={j}>{p}</p>
+                <p className="chat-answer" key={j}>
+                  {p}
+                </p>
               ))}
               {r.reply.citations.map((c) => (
                 <p key={c.href}>
