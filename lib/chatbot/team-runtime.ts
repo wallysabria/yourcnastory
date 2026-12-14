@@ -1,5 +1,6 @@
 import 'server-only';
 import { safetyReply } from './safety';
+import { nearbyFacilityReply } from './facilities';
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
 import config from '@/content/chatbot/config.json';
@@ -103,6 +104,7 @@ export async function teamChat(request: Request) {
       const question = redact(input.message);
       const reply =
         safetyReply(input.message, input.locale) ||
+        nearbyFacilityReply(input.message, input.locale, knowledge.sources as Source[], history) ||
         (await anthropicTeamProvider().generate({
           message: question,
           locale: input.locale,

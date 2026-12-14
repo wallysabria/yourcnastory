@@ -36,7 +36,7 @@ export type Provider = {
     history: { role: 'user' | 'assistant'; text: string }[];
   }): Promise<Answer>;
 };
-export function redact(text: string) {
+function redactContacts(text: string) {
   return text
     .replace(
       /\b(my name is|my name's|me llamo|mi nombre es)\s+([\p{L}'-]+(?:\s+[\p{L}'-]+){0,2})/giu,
@@ -50,11 +50,17 @@ export function redact(text: string) {
     )
     .replace(/\b(?:calle|avenida)\s+[\p{L}.'-]+(?:\s+[\p{L}.'-]+){0,2}\s+\d{1,6}\b/giu, '[address]')
     .replace(/(?<!\w)(?:\+?1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]?\d{4}(?!\w)/g, '[phone]')
-    .replace(/\b\d{5}(?:-\d{4})?\b/g, '[ZIP]')
     .replace(
       /\b(my name is|me llamo|soy)\s+([\p{Lu}][\p{L}'-]+(?:\s+[\p{Lu}][\p{L}'-]+){0,2})/gu,
       '$1 [name]',
     );
+}
+/** Only inspect ZIPs after removing contact details and street addresses. */
+export function suppliedZips(text: string) {
+  return [...new Set(redactContacts(text).match(/(?<![\w-])\d{5}(?:-\d{4})?(?![\w-])/g) || [])];
+}
+export function redact(text: string) {
+  return redactContacts(text).replace(/\b\d{5}(?:-\d{4})?\b/g, '[ZIP]');
 }
 export function expiry(timestamp: number) {
   const d = new Date(timestamp),

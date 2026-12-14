@@ -255,3 +255,7 @@
     transform: none !important;
   }
 }
+
+.chat-widget .chat-answer {
+  white-space: pre-line;
+}

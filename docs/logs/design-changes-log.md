@@ -213,3 +213,8 @@ Owner requested a more dynamic blue-circle icon and the greeting "Have Questions
 
 
 Chat-window titles updated to owner-supplied "Your CNAP Assistant" / "Tu Asistente CNAP" as part of the approved launcher refresh.
+
+
+## 2026-12-14 - Nearby training listings in chat
+
+**Status: approved (owner requested in chat).** Show up to three nearby mapped public listings for a voluntarily supplied ZIP, approximate straight-line distances, published contact details, confirmed Earn and Learn labels, and the localized finder link. Reuse repo finder data; no external lookup. ZIP is transient server input and remains redacted in stored history and model input.
