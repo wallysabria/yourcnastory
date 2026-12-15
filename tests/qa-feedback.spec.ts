@@ -91,22 +91,26 @@ test('round 2 campaign buttons lead to each language finder and English typo is 
     }
   }
 });
-test('round 2 removes only named Employer Resources blocks and preserves deep-link anchors', async ({
-  page,
-}) => {
+test('approved Employer Resources removals preserve deep-link anchors', async ({ page }) => {
   await page.goto('/employer-resources/');
   await expect(page.locator('#main')).not.toContainText('CNAP: Who, What, Where and Why');
   await expect(page.locator('#main')).not.toContainText(
     'Nurse Assistant Training Programs (CNA Training Providers) in California',
   );
-  for (const id of ['directory-natps', 'webinar-facility-natps'])
+  for (const id of [
+    'directory-natps',
+    'webinar-facility-natps',
+    'f-natp-application',
+    'webinar-contracting-natps',
+    'webinar-hosting-natps',
+  ])
     await expect(page.locator('#' + id)).toHaveCount(1);
   await expect(
     page.getByRole('heading', {
       name: 'Development and Approval of a Facility Based NATP Application',
       exact: true,
     }),
-  ).toHaveCount(1);
+  ).toHaveCount(0);
   await page.goto('/cnap-awards/');
   await expect(page.locator('#main a', { hasText: 'Contact CNAP Administrator.' })).toHaveCount(2);
   for (const a of await page.locator('#main a', { hasText: 'Contact CNAP Administrator.' }).all())
@@ -169,4 +173,68 @@ test('round 2 Awards has no empty list box or doubled example parenthesis', asyn
     (e) => e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight),
   );
   expect(lines).toBeLessThanOrEqual(2.1);
+});
+
+for (const width of [390, 1440])
+  test('round 3 timelines preserve natural proportions at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    for (const path of ['/certified-nurse-assistant-program/', '/es/programa-cna/']) {
+      await page.goto(path);
+      const images = page.locator('img.qa-cusp-timeline');
+      expect(await images.count()).toBe(2);
+      await page
+        .locator(
+          path.startsWith('/es/')
+            ? '.visibleEs:has(img.qa-cusp-timeline)'
+            : '.visibleEn:has(img.qa-cusp-timeline)',
+        )
+        .scrollIntoViewIfNeeded();
+      await expect(page.locator('img.qa-cusp-timeline:visible')).toHaveCount(1);
+      for (const image of await images.all()) {
+        if (!(await image.isVisible())) continue;
+        await image.scrollIntoViewIfNeeded();
+        await expect(image).toBeVisible();
+        await expect
+          .poll(() => image.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0))
+          .toBe(true);
+        const sizes = await image.evaluate((e: HTMLImageElement) => ({
+          w: e.getBoundingClientRect().width,
+          h: e.getBoundingClientRect().height,
+          nw: e.naturalWidth,
+          nh: e.naturalHeight,
+        }));
+        expect(Math.abs(sizes.w / sizes.h - sizes.nw / sizes.nh)).toBeLessThan(0.02);
+        expect(sizes.w).toBeLessThanOrEqual(sizes.nw + 1);
+      }
+    }
+  });
+
+test('round 3 discontinued links and removed webinar supporting content are absent', async ({
+  page,
+}) => {
+  for (const path of [
+    '/careerpaths/careers-in-social-services/',
+    '/es/carreras/carreras-en-servicios-sociales/',
+  ]) {
+    await page.goto(path);
+    await expect(
+      page.locator('a[href*="Social-Services-Designee-Certification-Program"]'),
+    ).toHaveCount(0);
+    await expect(page.locator('#main')).toContainText(
+      path.startsWith('/es/') ? 'Servicios Sociales aprobado por el estado' : 'Social Services',
+    );
+  }
+  await page.goto('/employer-resources/');
+  for (const title of [
+    'Contracting with a Community Based NATP',
+    'Become a Clinical Rotation Hosting Site',
+    'Request for Eligibility Check for SNF to Conduct NATP',
+    'Community-based NATP Application Checklist',
+  ])
+    await expect(page.locator('#main')).not.toContainText(title);
+  await expect(
+    page.locator(
+      'a[href*="employer-resources/#f-natp-application"], a[href*="employer-resources/#webinar-contracting-natps"], a[href*="employer-resources/#webinar-hosting-natps"]',
+    ),
+  ).toHaveCount(0);
 });

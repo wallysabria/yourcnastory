@@ -5032,17 +5032,17 @@
                                                               "type": "element",
                                                               "tag": "img",
                                                               "attrs": {
-                                                                "width": "1108",
-                                                                "height": "625",
+                                                                "width": "960",
+                                                                "height": "540",
                                                                 "src": "https://yourcnastory.org/wp-content/uploads/2026/10/QCHF-CUSP-Timeline-1.jpg",
                                                                 "alt": "CUSP Graphic",
-                                                                "sizes": "(max-width: 1108px) 100vw, 1108px"
+                                                                "sizes": "(max-width: 767px) 100vw, 960px"
                                                               },
                                                               "children": [],
                                                               "source": {
                                                                 "elementorId": "",
                                                                 "widget": "",
-                                                                "classes": "attachment-full size-full preload-me aspect lazy lazy-load"
+                                                                "classes": "attachment-full size-full preload-me aspect lazy lazy-load qa-cusp-timeline"
                                                               }
                                                             }
                                                           ],
@@ -5097,17 +5097,17 @@
                                                               "type": "element",
                                                               "tag": "img",
                                                               "attrs": {
-                                                                "width": "1920",
-                                                                "height": "1080",
+                                                                "width": "960",
+                                                                "height": "540",
                                                                 "src": "https://yourcnastory.org/wp-content/uploads/2026/10/QCHF-CUSP-Timeline-1.jpg",
                                                                 "alt": "",
-                                                                "sizes": "(max-width: 1920px) 100vw, 1920px"
+                                                                "sizes": "(max-width: 767px) 100vw, 960px"
                                                               },
                                                               "children": [],
                                                               "source": {
                                                                 "elementorId": "",
                                                                 "widget": "",
-                                                                "classes": "attachment-full size-full preload-me aspect lazy lazy-load"
+                                                                "classes": "attachment-full size-full preload-me aspect lazy lazy-load qa-cusp-timeline"
                                                               }
                                                             }
                                                           ],

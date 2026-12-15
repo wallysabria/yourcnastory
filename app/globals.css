@@ -888,3 +888,17 @@
     display: none;
   }
 }
+
+/* Tracker 3: preserve timeline proportions inside legacy flex image wrappers. */
+#main img.qa-cusp-timeline {
+  display: block;
+  width: 100% !important;
+  max-width: min(100%, 960px) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  align-self: flex-start;
+  aspect-ratio: auto !important;
+  object-fit: contain;
+}

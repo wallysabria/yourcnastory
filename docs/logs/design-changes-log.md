@@ -218,3 +218,8 @@ Chat-window titles updated to owner-supplied "Your CNAP Assistant" / "Tu Asisten
 ## 2026-12-14 - Nearby training listings in chat
 
 **Status: approved (owner requested in chat).** Show up to three nearby mapped public listings for a voluntarily supplied ZIP, approximate straight-line distances, published contact details, confirmed Earn and Learn labels, and the localized finder link. Reuse repo finder data; no external lookup. ZIP is transient server input and remains redacted in stored history and model input.
+
+
+## 2026-12-15 - Feedback tracker 3 timeline proportions
+
+Status: approved (owner requested proceeding). EN row 32 / ES row 20: correct timeline image dimensions and prevent stretching/upscaling at desktop and mobile sizes. Existing artwork retained. English source is 960 by 540; no sharper replacement is fabricated.
