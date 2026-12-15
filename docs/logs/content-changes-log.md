@@ -161,3 +161,7 @@ The remaining Employer menu CNA Training Providers link now leads to the existin
 
 - EN/ES row 17: removed the discontinued Social Services Designee Certification Program hyperlink, retaining exact link wording as plain text.
 - Employer row 32: removed Development and Approval of a Facility Based NATP Application, Contracting with a Community Based NATP, and Become a Clinical Rotation Hosting Site, including their videos, descriptions, presentation buttons and PDF links. Owner explicitly confirmed supporting content includes PDF links. Original uploads remain untouched; old anchors remain. Removed matching menu/carousel entries so they do not lead to empty sections.
+
+
+## 2026-12-15 — Tracker 4, EN/ES row 16 — approved
+Removed remaining Certifications-list links to CAHF session SSDONLINE3 on /careerpaths/careers-in-social-services/ and /es/carreras/carreras-en-servicios-sociales/. Kept the exact link wording as plain text. Earlier cleanup removed the descriptive body-copy URL but missed this event-URL variant. Shared extraction/parity policy now handles both variants, preventing reintroduction. Owner approved proceeding after the all-worksheet review. No page URL, anchor, form, or other content changed.

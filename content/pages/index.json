@@ -33,7 +33,7 @@
     "path": "/careerpaths/careers-in-social-services/",
     "file": "content/pages/careerpaths--careers-in-social-services.json",
     "locale": "en",
-    "sha256": "2e0446faf6b2e9aec5fd5bc40e24e0680643b1e680e7ca6d6d78deb17e814940"
+    "sha256": "a9b37618ff65f08737167188aa9741eee7e6fe5bea3f83ab0f9363c8c3af1d19"
   },
   {
     "path": "/careerpaths/careers-in-activities/",
@@ -195,7 +195,7 @@
     "path": "/es/carreras/carreras-en-servicios-sociales/",
     "file": "content/pages/es--carreras--carreras-en-servicios-sociales.json",
     "locale": "es",
-    "sha256": "aaa1844038e66ad276ac5ef55cd53ce8224b2ee8f8dfccbaf49526076dea584e"
+    "sha256": "9e099d0cfc56f4f3a83b2626d031f4b8d7db0fda8353bcb20ea8cce92c400cdb"
   },
   {
     "path": "/es/carreras/carreras-en-actividades/",

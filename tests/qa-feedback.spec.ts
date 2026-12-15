@@ -218,11 +218,19 @@ test('round 3 discontinued links and removed webinar supporting content are abse
   ]) {
     await page.goto(path);
     await expect(
-      page.locator('a[href*="Social-Services-Designee-Certification-Program"]'),
+      page.locator(
+        'a[href*="Social-Services-Designee-Certification-Program"], a[href*="SSDONLINE3"]',
+      ),
     ).toHaveCount(0);
     await expect(page.locator('#main')).toContainText(
       path.startsWith('/es/') ? 'Servicios Sociales aprobado por el estado' : 'Social Services',
     );
+    await expect(
+      page.getByText('Social Services Designee Certification', { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.locator('a').filter({ hasText: /Social Services Designee Certification/ }),
+    ).toHaveCount(0);
   }
   await page.goto('/employer-resources/');
   for (const title of [
