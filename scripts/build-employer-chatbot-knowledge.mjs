@@ -14,6 +14,8 @@ const clean=n=>{
  return {...n,children:n.children.map(clean).filter(Boolean)};
 };
 const sources=[];const linked=new Set();
+// Owner-retired resources may still be mentioned in legacy FAQ/carousel copy. Never recommend them.
+const retiredResource=/Development\s*(?:and|&)\s*Approval.{0,45}Facility.{0,25}NATP|Contracting with a Community.{0,20}NATP|Become a Clinical Rotation Hosting Site|Webinar for administrators seeking to establish a NATP/i;
 for(const path of config.bots.employers.pages){
  const route=routes.find(r=>r.path===path && r.section==='employers' && r.locale==='en');
  const row=index.find(r=>r.path===path);if(!route||!row)throw Error('Invalid Employer KB scope: '+path);
@@ -21,7 +23,7 @@ for(const path of config.bots.employers.pages){
  const $=load(page.blocks.flatMap(b=>b.nodes||[]).map(clean).filter(Boolean).map(serialize).join(''));
  $('a[href]').each((_,e)=>{const u=new URL($(e).attr('href'),'https://yourcnastory.org');if(u.hostname==='yourcnastory.org' && /\.pdf$/i.test(u.pathname))linked.add(u.pathname);});
  $('h1,h2,h3,h4,h5,h6,p,li,td,th,div,section,article,details,summary,br').each((_,n)=>$(n).append('\n'));
- const text=[...new Set($.root().text().split('\n').map(t=>t.replace(/\s+/g,' ').trim()).filter(Boolean))].join('\n');
+ const text=[...new Set($.root().text().split('\n').map(t=>t.replace(/\s+/g,' ').trim()).filter(Boolean).filter(line=>!retiredResource.test(line)))].join('\n');
  sources.push({id:hash(path).slice(0,16),path,locale:'en',title:route.heading||page.metadata.title,text,sha256:hash(text),scope:'employers'});
 }
 const documents=JSON.parse(fs.readFileSync('content/chatbot/employer-documents.json'));
