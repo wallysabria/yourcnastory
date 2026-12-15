@@ -45,3 +45,5 @@ The shared December meter was $13.182081 including both bots, all testing and an
 Release activation flags enabled after the evaluation met the approved thresholds. Publication is tracked by PR #41 and its Vercel checks. Live smoke evidence is saved after deployment.
 
 The 38-case final evaluation used 34 Claude calls and four fixed safety/section/retired-service responses. Prompt, question text and source facts were unchanged when release flags were enabled.
+
+Live preview smoke on deployment yourcnastory-9qnc2fhk8-wallysabrias-projects.vercel.app passed Employer award answers, signed-session follow-up, exact crisis handoff and Career Seekers ZIP results. Successful API replies confirm durable saveTurn/index operations completed. Evidence: docs/evidence/phase-09/employer-preview-smoke.json. Reusable smoke script suppresses credentials and signed-cookie values.
