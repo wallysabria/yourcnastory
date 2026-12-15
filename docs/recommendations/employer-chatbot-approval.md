@@ -1,6 +1,6 @@
 # Employer chatbot: prompt and test questions for approval
 
-Status: draft. Implementation plan approved by owner in chat, 2026-12-15. The exact prompt below has not been sent to Claude. English-only answers; Employer pages and three still-linked local PDFs only; one shared $150 monthly cap with Career Seekers. No removed webinar content or external website knowledge.
+Status: owner approved the prompt/test set and requested merge/publication, 2026-12-15. The exact prompt below was evaluated with Claude before activation. English-only answers; Employer pages and three still-linked local PDFs only; one shared $150 monthly cap with Career Seekers. No removed webinar content or external website knowledge.
 
 ## Exact system prompt
 

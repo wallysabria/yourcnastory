@@ -20,7 +20,7 @@
       "suggestedQuestionSet": "careerSeekers"
     },
     "employers": {
-      "enabled": false,
+      "enabled": true,
       "sourceSection": "employers",
       "systemPrompt": "content/chatbot/employer-system.md",
       "sources": [],
@@ -48,7 +48,7 @@
         "en": {}
       },
       "promptApproved": true,
-      "evaluationApproved": false,
+      "evaluationApproved": true,
       "handoffPath": "/train-and-gain/#contact_form",
       "contactPath": "/contact-us/",
       "testSetApproved": true

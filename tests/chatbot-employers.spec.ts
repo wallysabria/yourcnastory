@@ -15,7 +15,7 @@ test('page routing selects English Employer bot and never a Spanish Employer bot
   expect(botForPage('/es/empresarios/', 'es')).toBeNull();
   expect(botForPage('/employers/', 'es')).toBeNull();
   expect(botForPage('/not-a-page/', 'en')).toBeNull();
-  expect(employerApproved()).toBe(false);
+  expect(employerApproved()).toBe(true);
 });
 test('knowledge is isolated, includes still-linked PDFs and excludes removed webinars', () => {
   const sources = sourcesFor('employers');

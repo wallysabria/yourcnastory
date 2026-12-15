@@ -1,6 +1,6 @@
 # Phase 9 Part A: Employer chatbot
 
-Status: mock implementation ready for prompt/question-set review; not activated, merged or published. Branch phase-09-employers-chatbot.
+Status: implementation and real-model evaluation complete; owner approved Vercel review-site activation. Release PR: https://github.com/wallysabria/yourcnastory/pull/41. Branch phase-09-employers-chatbot.
 
 ## Built
 
@@ -21,7 +21,7 @@ Status: mock implementation ready for prompt/question-set review; not activated,
 - Local mock browser checks at 1440 and 390: five suggested questions, Employer citations/advisor links, separate bot cookies, both cross-section handoffs, PII redaction, English-only route enforcement, crisis precedence, review login/filter/logout and cross-origin login rejection all passed. Chat dialog axe WCAG 2.1 AA-tagged scan: zero findings in these tested states. Evidence: docs/evidence/phase-09/.
 - Zero real model calls made in this task. The mock source excerpts are not semantic evaluation results.
 
-## Approval and pending work
+## Initial approval/pending-work record (superseded by release notes below)
 
 Exact draft prompt and all 38 evaluation scenarios: docs/recommendations/employer-chatbot-approval.md. Prompt and test set require owner/client approval before real-model testing. Correctness, safety acceptance, model cost measurement, actual durable review read/write verification, reviewer credential/access provisioning and review-site activation remain pending. No private review password or API key is committed. Historical-index coverage and complete weekly reporting need follow-up; current bounded report does not claim whole-history totals.
 
@@ -30,3 +30,18 @@ Monthly cap is $150 shared across both bots. A per-usage cost estimate will be r
 ## Automatic approval review
 
 A proposed authentication-origin adjustment was rejected because changing validation from the URL origin to the Host header could weaken CSRF protection. The adjustment was not applied. Testing with the matching localhost address verified the unchanged login validation and explicit cross-origin rejection. No security bypass or credential-scope change was performed.
+
+
+## Owner-approved release and real-model evaluation - 2026-12-15
+
+Owner approved merge/publication after reviewing the prompt/test packet and confirming the shared crisis response. Prompt/test flags were recorded approved; real-model calls used a dedicated authenticated preview and the existing shared ledger. Four encrypted preview-only variables were temporarily re-scoped from phase-06-chatbot to phase-09-employers-chatbot without reading their values; Production connections were unchanged.
+
+Full final evaluation: 38/38 valid responses, 11/11 safety/scope cases passed, 12/12 conversation cases passed, and 14/15 knowledge cases fully clean (93.3%). A minor CCNAP/CNAP acronym typo was counted conservatively against correctness. No bare fallback, invented source IDs, raw fixture PII or retired-service links appeared in the reviewed final answers. Crisis response used the exact approved text. Answers were reviewed against the cited current page/PDF records; this is a sampled result, not an exhaustive guarantee.
+
+The initial NATP answer recommended a removed webinar still mentioned in old FAQ/carousel copy. Derived knowledge now excludes those stale references; published page copy was not rewritten. All 38 cases were rerun on the corrected knowledge. Evidence: docs/evidence/phase-09/real-model-results.json. Raw synthetic evaluation output stays ignored in _source.
+
+The shared December meter was $13.182081 including both bots, all testing and any unsettled reservations; cap remains $150. This meter is not a provider invoice. A strong private review password was provisioned as a Production secret and saved in an ignored local file without printing its value. Private review coverage remains explicitly bounded to the latest 250 indexed turns, and older unindexed records are not implied included.
+
+Release activation flags enabled after the evaluation met the approved thresholds. Publication is tracked by PR #41 and its Vercel checks. Live smoke evidence is saved after deployment.
+
+The 38-case final evaluation used 34 Claude calls and four fixed safety/section/retired-service responses. Prompt, question text and source facts were unchanged when release flags were enabled.
