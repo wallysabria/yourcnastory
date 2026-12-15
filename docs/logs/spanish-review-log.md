@@ -395,3 +395,8 @@ New interface strings supporting the owner-requested ZIP search (page copy uncha
 - `distance`: aprox. {miles} mi
 - `zipArea`: estimación basada en el área del código postal del centro
 - `earnAndLearn`: Earn and Learn
+
+
+## 2026-12-15 - Feedback tracker 3, Spanish row 17
+
+Owner-approved removal of discontinued program hyperlink: retained its exact Spanish text as plain text. No Spanish wording changed or added. Spanish row 20 retains both existing graphics with corrected responsive sizing.

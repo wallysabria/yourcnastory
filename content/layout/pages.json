@@ -44065,100 +44065,6 @@
           "data-widget_type": "the7-heading.default"
         }
       },
-      "0.1.0.0.0.3": {
-        "attrs": {
-          "data-id": "be0271f",
-          "data-element_type": "section",
-          "data-e-type": "section",
-          "data-settings": "{\"animation\":\"none\"}"
-        }
-      },
-      "0.1.0.0.0.3.0.0": {
-        "attrs": {
-          "data-id": "ace7cf4",
-          "data-element_type": "column",
-          "data-e-type": "column"
-        }
-      },
-      "0.1.0.0.0.3.0.0.0.0": {
-        "attrs": {
-          "data-id": "f2afa3c",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "html.default"
-        }
-      },
-      "0.1.0.0.0.3.0.0.0.0.0.1": {
-        "attrs": {
-          "data-uuid": "yFcWWFcMZgkqfrxSbAydnR",
-          "data-v": "4",
-          "data-type": "inline"
-        },
-        "styleClass": "native-inline-c802420e4d08db5e"
-      },
-      "0.1.0.0.0.3.0.0.0.1": {
-        "attrs": {
-          "data-id": "418b463",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "spacer.default"
-        }
-      },
-      "0.1.0.0.0.3.0.0.0.2": {
-        "attrs": {
-          "data-id": "8e099a7",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "button.default"
-        }
-      },
-      "0.1.0.0.0.3.0.1": {
-        "attrs": {
-          "data-id": "9ce3b6a",
-          "data-element_type": "column",
-          "data-e-type": "column"
-        }
-      },
-      "0.1.0.0.0.3.0.1.0.0": {
-        "attrs": {
-          "data-id": "c217f7c",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "heading.default"
-        }
-      },
-      "0.1.0.0.0.3.0.1.0.1": {
-        "attrs": {
-          "data-id": "c8fc692",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "spacer.default"
-        }
-      },
-      "0.1.0.0.0.3.0.1.0.2": {
-        "attrs": {
-          "data-id": "43b7f29",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "text-editor.default"
-        }
-      },
-      "0.1.0.0.0.3.0.1.0.3": {
-        "attrs": {
-          "data-id": "c9f54c8",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "spacer.default"
-        }
-      },
-      "0.1.0.0.0.3.0.1.0.4": {
-        "attrs": {
-          "data-id": "83e0281",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "the7_icon_box_grid_widget.default"
-        }
-      },
       "0.1.0.0.0.4": {
         "attrs": {
           "data-id": "5a52918",
@@ -44234,83 +44140,6 @@
           "data-element_type": "widget",
           "data-e-type": "widget",
           "data-widget_type": "spacer.default"
-        }
-      },
-      "0.1.0.0.0.5": {
-        "attrs": {
-          "data-id": "c53302a",
-          "data-element_type": "section",
-          "data-e-type": "section"
-        }
-      },
-      "0.1.0.0.0.5.0.0": {
-        "attrs": {
-          "data-id": "e98216f",
-          "data-element_type": "column",
-          "data-e-type": "column"
-        }
-      },
-      "0.1.0.0.0.5.0.0.0.0": {
-        "attrs": {
-          "data-id": "629c293",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "html.default"
-        }
-      },
-      "0.1.0.0.0.5.0.0.0.0.0.1": {
-        "attrs": {
-          "data-uuid": "R6SHRBLyf6hXnU3aHK7JwK",
-          "data-v": "4",
-          "data-type": "inline"
-        },
-        "styleClass": "native-inline-c802420e4d08db5e"
-      },
-      "0.1.0.0.0.5.0.1": {
-        "attrs": {
-          "data-id": "5f7547e",
-          "data-element_type": "column",
-          "data-e-type": "column"
-        }
-      },
-      "0.1.0.0.0.5.0.1.0.0": {
-        "attrs": {
-          "data-id": "5af010d",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "heading.default"
-        }
-      },
-      "0.1.0.0.0.5.0.1.0.1": {
-        "attrs": {
-          "data-id": "cc71579",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "spacer.default"
-        }
-      },
-      "0.1.0.0.0.5.0.1.0.2": {
-        "attrs": {
-          "data-id": "a22cfc6",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "text-editor.default"
-        }
-      },
-      "0.1.0.0.0.5.0.1.0.3": {
-        "attrs": {
-          "data-id": "a5dc339",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "spacer.default"
-        }
-      },
-      "0.1.0.0.0.5.0.1.0.4": {
-        "attrs": {
-          "data-id": "f811e9a",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "the7_icon_box_grid_widget.default"
         }
       },
       "0.1.0.0.0.6": {
@@ -44482,75 +44311,6 @@
       "0.1.0.0.0.7.0.1.0.2.0.2.0.0.5.3": {
         "attrs": {
           "data-ccp-props": "{\"134233118\":false,\"201341983\":0,\"335559685\":-20,\"335559737\":-20,\"335559739\":160,\"335559740\":257}"
-        }
-      },
-      "0.1.0.0.0.8": {
-        "attrs": {
-          "data-id": "ee5f9de",
-          "data-element_type": "section",
-          "data-e-type": "section"
-        }
-      },
-      "0.1.0.0.0.8.0.0": {
-        "attrs": {
-          "data-id": "1d980fd",
-          "data-element_type": "column",
-          "data-e-type": "column"
-        }
-      },
-      "0.1.0.0.0.8.0.0.0.0": {
-        "attrs": {
-          "data-id": "536e788",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "html.default"
-        }
-      },
-      "0.1.0.0.0.8.0.0.0.0.0.1": {
-        "attrs": {
-          "data-uuid": "z1D2wkYwJAENyrmpnZcDVs",
-          "data-v": "4",
-          "data-type": "inline"
-        },
-        "styleClass": "native-inline-c802420e4d08db5e"
-      },
-      "0.1.0.0.0.8.0.1": {
-        "attrs": {
-          "data-id": "1f073ea",
-          "data-element_type": "column",
-          "data-e-type": "column"
-        }
-      },
-      "0.1.0.0.0.8.0.1.0.0": {
-        "attrs": {
-          "data-id": "d5bfd02",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "heading.default"
-        }
-      },
-      "0.1.0.0.0.8.0.1.0.1": {
-        "attrs": {
-          "data-id": "afaf442",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "spacer.default"
-        }
-      },
-      "0.1.0.0.0.8.0.1.0.2": {
-        "attrs": {
-          "data-id": "1cd8740",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "text-editor.default"
-        }
-      },
-      "0.1.0.0.0.8.0.1.0.3": {
-        "attrs": {
-          "data-id": "a918ea3",
-          "data-element_type": "widget",
-          "data-e-type": "widget",
-          "data-widget_type": "spacer.default"
         }
       },
       "0.1.0.0.0.9": {
@@ -45994,26 +45754,12 @@
       },
       "0.1.0.0.0.12.0.0.0.1.0.0.1.0.0.1": {
         "attrs": {
-          "data-src": "https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq.jpg",
-          "data-srcset": "https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq.jpg 1280w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-18x10.jpg 18w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-1024x576.jpg 1024w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-1200x675.jpg 1200w"
-        },
-        "styleClass": "native-inline-0342e7ed1f582b8a"
-      },
-      "0.1.0.0.0.12.0.0.0.1.0.0.2.0.0.1": {
-        "attrs": {
-          "data-src": "https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_-.jpg",
-          "data-srcset": "https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_-.jpg 1280w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--18x10.jpg 18w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--1024x576.jpg 1024w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--1200x675.jpg 1200w"
-        },
-        "styleClass": "native-inline-0342e7ed1f582b8a"
-      },
-      "0.1.0.0.0.12.0.0.0.1.0.0.3.0.0.1": {
-        "attrs": {
           "data-src": "https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_.jpg",
           "data-srcset": "https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_.jpg 1280w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-18x10.jpg 18w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-1024x576.jpg 1024w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-1200x675.jpg 1200w"
         },
         "styleClass": "native-inline-0342e7ed1f582b8a"
       },
-      "0.1.0.0.0.12.0.0.0.1.0.0.4.0.0.1": {
+      "0.1.0.0.0.12.0.0.0.1.0.0.2.0.0.1": {
         "attrs": {
           "data-src": "https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards.jpg",
           "data-srcset": "https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards.jpg 788w, https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards-300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards-768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards-18x10.jpg 18w"
@@ -47952,26 +47698,12 @@
       },
       "0.1.0.0.0.4.0.0.0.1.0.0.1.0.0.1": {
         "attrs": {
-          "data-src": "https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq.jpg",
-          "data-srcset": "https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq.jpg 1280w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-18x10.jpg 18w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-1024x576.jpg 1024w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-1200x675.jpg 1200w"
-        },
-        "styleClass": "native-inline-0342e7ed1f582b8a"
-      },
-      "0.1.0.0.0.4.0.0.0.1.0.0.2.0.0.1": {
-        "attrs": {
-          "data-src": "https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_-.jpg",
-          "data-srcset": "https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_-.jpg 1280w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--18x10.jpg 18w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--1024x576.jpg 1024w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--1200x675.jpg 1200w"
-        },
-        "styleClass": "native-inline-0342e7ed1f582b8a"
-      },
-      "0.1.0.0.0.4.0.0.0.1.0.0.3.0.0.1": {
-        "attrs": {
           "data-src": "https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_.jpg",
           "data-srcset": "https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_.jpg 1280w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-18x10.jpg 18w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-1024x576.jpg 1024w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-1200x675.jpg 1200w"
         },
         "styleClass": "native-inline-0342e7ed1f582b8a"
       },
-      "0.1.0.0.0.4.0.0.0.1.0.0.4.0.0.1": {
+      "0.1.0.0.0.4.0.0.0.1.0.0.2.0.0.1": {
         "attrs": {
           "data-src": "https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards.jpg",
           "data-srcset": "https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards.jpg 788w, https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards-300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards-768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards-18x10.jpg 18w"
@@ -48755,26 +48487,12 @@
       },
       "0.1.0.0.0.7.0.0.0.1.0.0.1.0.0.1": {
         "attrs": {
-          "data-src": "https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq.jpg",
-          "data-srcset": "https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq.jpg 1280w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-18x10.jpg 18w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-1024x576.jpg 1024w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-1200x675.jpg 1200w"
-        },
-        "styleClass": "native-inline-0342e7ed1f582b8a"
-      },
-      "0.1.0.0.0.7.0.0.0.1.0.0.2.0.0.1": {
-        "attrs": {
-          "data-src": "https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_-.jpg",
-          "data-srcset": "https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_-.jpg 1280w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--18x10.jpg 18w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--1024x576.jpg 1024w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--1200x675.jpg 1200w"
-        },
-        "styleClass": "native-inline-0342e7ed1f582b8a"
-      },
-      "0.1.0.0.0.7.0.0.0.1.0.0.3.0.0.1": {
-        "attrs": {
           "data-src": "https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_.jpg",
           "data-srcset": "https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_.jpg 1280w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-18x10.jpg 18w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-1024x576.jpg 1024w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-1200x675.jpg 1200w"
         },
         "styleClass": "native-inline-0342e7ed1f582b8a"
       },
-      "0.1.0.0.0.7.0.0.0.1.0.0.4.0.0.1": {
+      "0.1.0.0.0.7.0.0.0.1.0.0.2.0.0.1": {
         "attrs": {
           "data-src": "https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards.jpg",
           "data-srcset": "https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards.jpg 788w, https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards-300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards-768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards-18x10.jpg 18w"
@@ -49768,26 +49486,12 @@
       },
       "0.1.0.0.0.1.0.0.0.0.0.0.8.0.0.0.1.0.0.1.0.0.1": {
         "attrs": {
-          "data-src": "https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq.jpg",
-          "data-srcset": "https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq.jpg 1280w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-18x10.jpg 18w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-1024x576.jpg 1024w, https://yourcnastory.org/wp-content/uploads/2023/09/WG0Y42zOT0K3eTYMrvWQ8qFEtM-jZRuq-1200x675.jpg 1200w"
-        },
-        "styleClass": "native-inline-0342e7ed1f582b8a"
-      },
-      "0.1.0.0.0.1.0.0.0.0.0.0.8.0.0.0.1.0.0.2.0.0.1": {
-        "attrs": {
-          "data-src": "https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_-.jpg",
-          "data-srcset": "https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_-.jpg 1280w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--18x10.jpg 18w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--1024x576.jpg 1024w, https://yourcnastory.org/wp-content/uploads/2023/09/IKma68d8CmvNnSK2Gg1fHyPlhHECs7_--1200x675.jpg 1200w"
-        },
-        "styleClass": "native-inline-0342e7ed1f582b8a"
-      },
-      "0.1.0.0.0.1.0.0.0.0.0.0.8.0.0.0.1.0.0.3.0.0.1": {
-        "attrs": {
           "data-src": "https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_.jpg",
           "data-srcset": "https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_.jpg 1280w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-18x10.jpg 18w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-1024x576.jpg 1024w, https://yourcnastory.org/wp-content/uploads/2023/09/e0qkrGuv-WXseiffzgvcCVDhNjhC2a_-1200x675.jpg 1200w"
         },
         "styleClass": "native-inline-0342e7ed1f582b8a"
       },
-      "0.1.0.0.0.1.0.0.0.0.0.0.8.0.0.0.1.0.0.4.0.0.1": {
+      "0.1.0.0.0.1.0.0.0.0.0.0.8.0.0.0.1.0.0.2.0.0.1": {
         "attrs": {
           "data-src": "https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards.jpg",
           "data-srcset": "https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards.jpg 788w, https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards-300x169.jpg 300w, https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards-768x432.jpg 768w, https://yourcnastory.org/wp-content/uploads/2024/11/financial-awards-18x10.jpg 18w"

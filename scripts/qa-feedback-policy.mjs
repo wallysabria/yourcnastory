@@ -254,16 +254,63 @@ export function applyQaFeedback($, main, path) {
         p.html('<a href="/train-and-gain/#contact_form">Contact CNAP Administrator.</a>');
     });
   }
-  // Remove only the two named blocks. Other videos and carousel arrows are on hold.
+  // Approved round 3: remove the three remaining webinar blocks and supporting links; keep deep-link anchors.
   if (path === '/employer-resources/') {
-    for (const id of ['directory-natps', 'webinar-facility-natps']) {
+    for (const id of [
+      'directory-natps',
+      'webinar-facility-natps',
+      'f-natp-application',
+      'webinar-contracting-natps',
+      'webinar-hosting-natps',
+    ]) {
       const section = main.find('section[id="' + id + '"]');
       if (section.length)
         section.replaceWith('<span id="' + id + '" data-preserved-anchor="true"></span>');
     }
   }
-  main.find('a[href*="employer-resources/#directory-natps"]').each((_, e) => {
-    const cell = $(e).closest('.wf-cell, .dt-owl-item-wrap');
-    if (cell.length) cell.remove();
-  });
+  main
+    .find('a[href]')
+    .filter((_, e) =>
+      /employer-resources\/#(?:directory-natps|f-natp-application|webinar-contracting-natps|webinar-hosting-natps)$/.test(
+        $(e).attr('href'),
+      ),
+    )
+    .each((_, e) => {
+      const cell = $(e).closest('.wf-cell, .dt-owl-item-wrap');
+      if (cell.length) cell.remove();
+    });
+  // Tracker 3, EN/ES row 17: keep wording, unlink discontinued certification.
+  if (
+    [
+      '/careerpaths/careers-in-social-services/',
+      '/es/carreras/carreras-en-servicios-sociales/',
+    ].includes(path)
+  ) {
+    main.find('a[href*="Social-Services-Designee-Certification-Program"]').each((_, e) => {
+      const a = $(e);
+      a.replaceWith($('<span>').append(a.contents()));
+    });
+  }
+  // Tracker 3, EN 32 / ES 20: match intrinsic image dimensions, never stretch/upscale.
+  if (['/certified-nurse-assistant-program/', '/es/programa-cna/'].includes(path)) {
+    main
+      .find('img')
+      .filter((_, e) =>
+        /CUSP-graphic-2024|CUSP-Graphic-ESP|QCHF-CUSP-Timeline/i.test($(e).attr('src') || ''),
+      )
+      .each((_, e) => {
+        const image = $(e),
+          src = image.attr('src');
+        const [width, height] = /QCHF-CUSP-Timeline/i.test(src)
+          ? [960, 540]
+          : /CUSP-Graphic-ESP/.test(src)
+            ? [1920, 1080]
+            : [1108, 625];
+        image
+          .attr('width', String(width))
+          .attr('height', String(height))
+          .attr('sizes', '(max-width: 767px) 100vw, 960px')
+          .addClass('qa-cusp-timeline');
+      });
+  }
 }

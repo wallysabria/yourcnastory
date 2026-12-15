@@ -44,14 +44,12 @@ test('Employer FAQ reveals actual answer and restores collapsed state', async ({
   await trigger.press('Enter');
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 });
-test('external embeds load original URLs only after activation', async ({ page }) => {
-  for (const [path, button, host] of [['/employer-resources/', 'Play video', 'play.vidyard.com']]) {
-    await page.route('**/*', (r) => (r.request().url().includes(host) ? r.abort() : r.continue()));
-    await page.goto(path);
-    await expect(page.locator('iframe')).toHaveCount(0);
-    await page.getByRole('button', { name: button, exact: true }).first().click();
-    await expect(page.locator('iframe')).toHaveAttribute('src', new RegExp(host));
-  }
+test('removed Employer Resources webinars no longer expose third-party players', async ({
+  page,
+}) => {
+  await page.goto('/employer-resources/');
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Play video', exact: true })).toHaveCount(0);
 });
 
 for (const width of [1440, 390])

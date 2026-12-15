@@ -155,3 +155,9 @@ Scope: workbook QCHF-Website_Migration_Feedback Tracker.xlsx and owner clarifica
 QA tracker round 2: approved official Earn and Learn naming in FAQ/Awards; campaign training typo and finder destinations; Awards Contact CNAP Administrator links to /train-and-gain/#contact_form; EN/ES timeline download controls removed while images/uploads remain. Remove only directory-natps and webinar-facility-natps blocks; preserve their anchor IDs.
 
 The remaining Employer menu CNA Training Providers link now leads to the existing finder, rather than the removed directory block. FAQ structured data is synchronized with the approved visible FAQ wording. Remove the empty Awards list box and duplicate example parenthesis identified in Employer rows 17/20.
+
+
+## 2026-12-15 - Feedback tracker 3 (owner approved)
+
+- EN/ES row 17: removed the discontinued Social Services Designee Certification Program hyperlink, retaining exact link wording as plain text.
+- Employer row 32: removed Development and Approval of a Facility Based NATP Application, Contracting with a Community Based NATP, and Become a Clinical Rotation Hosting Site, including their videos, descriptions, presentation buttons and PDF links. Owner explicitly confirmed supporting content includes PDF links. Original uploads remain untouched; old anchors remain. Removed matching menu/carousel entries so they do not lead to empty sections.
