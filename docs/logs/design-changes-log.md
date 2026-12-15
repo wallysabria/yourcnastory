@@ -228,3 +228,7 @@ Status: approved (owner requested proceeding). EN row 32 / ES row 20: correct ti
 ## 2026-12-15 - Employer chatbot (approved plan)
 
 Owner approved the Employer chatbot plan: reuse the existing launcher/dialog on English Employer pages, with Employer suggested questions and advisor/contact links. Mock prototype prepared; activation remains gated pending prompt/test approval and real-model results.
+
+
+## 2026-12-15 — Train and Gain award calculator — approved
+Owner approved in chat: English-only three-step training path → quantities/add-ons → itemized potential estimate on Train and Gain, including facilities not training yet. Covers completed/planned training, Earn and Learn and selected NATP/DSD/CUSP/clinical awards. No prior-award question; display one-time restrictions. Benefit: make award amounts and conditions easier to understand. Existing page copy, URLs, anchors, forms and video behavior preserved. Advisor Line and booking remain pending. Rates and conditions sourced from /cnap-awards/; amounts are illustrative estimates subject to CNAP confirmation, not eligibility decisions.

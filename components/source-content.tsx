@@ -1,3 +1,4 @@
+import { AwardCalculator } from './award-calculator';
 import { TrainingFinder } from './training-finder';
 import trainingData from '@/content/training/facilities.json';
 import employerUi from '@/content/ui/employer-placeholder.json';
@@ -39,6 +40,7 @@ export type PageLayout = {
   nodes: Record<string, NodeLayout>;
 };
 type Context = {
+  awardCalculator?: boolean;
   trainingProviderPage?: boolean;
   inFaqAnswer?: boolean;
   locale: Locale;
@@ -184,6 +186,13 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
           </div>,
           ...rendered.slice(end),
         ];
+    }
+    if (ctx.awardCalculator) {
+      const introEnd = node.children.findIndex(
+        (n) => n.type === 'element' && n.source?.elementorId === '6a3ab44',
+      );
+      if (introEnd >= 0)
+        rendered.splice(introEnd + 1, 0, <AwardCalculator key="award-calculator" />);
     }
     return rendered;
   };

@@ -1,0 +1,100 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { calculateAwards, initialInput, wholeQuantity } from '../lib/award-calculator';
+
+test('itemized awards handle separate quantities, supervisor limit, and inactive fields', () => {
+  const result = calculateAwards({
+    ...initialInput,
+    completed: '12',
+    planned: '8',
+    selected: {
+      approval: true,
+      dsd: true,
+      implementation: true,
+      credentials: true,
+      supervisor: true,
+      clinical: true,
+    },
+    quantities: { credentials: '3', supervisor: '4', clinical: '10' },
+  });
+  expect(result?.total).toBe(51050);
+  expect(result?.rows).toHaveLength(7);
+  expect(
+    calculateAwards({ ...initialInput, timing: 'planned', completed: '99', planned: '2' })?.total,
+  ).toBe(4000);
+  expect(
+    calculateAwards({ ...initialInput, timing: 'completed', completed: '2', planned: '99' })?.total,
+  ).toBe(4000);
+  expect(
+    calculateAwards({
+      ...initialInput,
+      selected: { supervisor: true },
+      quantities: { supervisor: '5' },
+    }),
+  ).toBeNull();
+  expect(
+    calculateAwards({
+      ...initialInput,
+      selected: { supervisor: false },
+      quantities: { supervisor: '5' },
+    })?.total,
+  ).toBe(0);
+  for (const value of ['-1', '1.5', '', 'Infinity', '1e4', '9007199254740991'])
+    expect(wholeQuantity(value)).toBeNull();
+  expect(calculateAwards({ ...initialInput, completed: '1000' })?.total).toBe(2000000);
+});
+for (const width of [1440, 390, 320])
+  test(`guided calculator, back/edit/reset, and accessibility at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto('/train-and-gain/');
+    const decline = page.getByRole('button', { name: 'Decline all optional tools', exact: true });
+    await decline.waitFor();
+    await decline.click();
+    const finder = page.locator('#award-calculator');
+    await expect(finder).toHaveCount(1);
+    expect(
+      await finder.evaluate((e) => parseFloat(getComputedStyle(e).paddingLeft)),
+    ).toBeGreaterThanOrEqual(16);
+    await expect(finder.getByRole('button', { name: 'Next', exact: false })).toBeDisabled();
+    await finder.getByRole('radio', { name: 'We don’t train CNAs yet', exact: false }).check();
+    await finder.getByRole('button', { name: 'Next', exact: false }).click();
+    await expect(finder.getByRole('heading', { name: 'Training and add-ons' })).toBeFocused();
+    await finder.getByLabel('CNAs already trained and certified').fill('12');
+    await finder.getByLabel('CNAs expected to complete training and certification').fill('8');
+    await finder
+      .getByRole('checkbox', { name: 'Second Director of Staff Development', exact: false })
+      .check();
+    await finder.getByRole('checkbox', { name: 'CUSP supervisor training', exact: false }).check();
+    await finder.getByLabel('Licensed-nurse supervisor training courses (up to 4)').fill('5');
+    await finder.getByRole('button', { name: 'See my estimate', exact: false }).click();
+    await expect(finder.getByRole('heading', { name: 'Training and add-ons' })).toBeVisible();
+    await finder.getByLabel('Licensed-nurse supervisor training courses (up to 4)').fill('4');
+    const a11y = await new AxeBuilder({ page }).include('#award-calculator').analyze();
+    expect(a11y.violations).toEqual([]);
+    await finder.screenshot({
+      path: `docs/evidence/award-calculator/inputs-${width}.png`,
+    });
+    await finder.getByRole('button', { name: 'See my estimate', exact: false }).click();
+    await expect(finder.getByRole('heading', { name: 'Your estimate' })).toBeFocused();
+    await expect(finder).toContainText('$45,000');
+    await expect(finder).toContainText('12 completed, 8 planned');
+    await expect(page.locator('#contact_form')).toHaveCount(1);
+    const resultA11y = await new AxeBuilder({ page }).include('#award-calculator').analyze();
+    expect(resultA11y.violations).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    );
+    await finder.screenshot({
+      path: `docs/evidence/award-calculator/result-${width}.png`,
+    });
+    await finder.getByRole('button', { name: 'Edit quantities' }).click();
+    await expect(finder.getByLabel('CNAs already trained and certified')).toHaveValue('12');
+    await finder.getByRole('button', { name: 'Back', exact: true }).click();
+    await expect(
+      finder.getByRole('radio', { name: 'We don’t train CNAs yet', exact: false }),
+    ).toBeChecked();
+    await finder.getByRole('button', { name: 'Next', exact: false }).click();
+    await finder.getByRole('button', { name: 'See my estimate', exact: false }).click();
+    await finder.getByRole('button', { name: 'Start again' }).click();
+    await expect(finder.getByRole('button', { name: 'Next', exact: false })).toBeDisabled();
+  });

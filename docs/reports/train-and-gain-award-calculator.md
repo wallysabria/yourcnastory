@@ -1,0 +1,25 @@
+# Train and Gain — guided award calculator
+
+Owner-approved scope, 2026-12-15: English only; /train-and-gain/ initially; three steps (training path, quantities/add-ons, itemized estimate); existing advisor anchor only. No booking, Advisor Line, live application, personal information, or persistence. No new dependencies.
+
+## Behavior
+
+Four training paths include facilities not training yet. All paths can estimate completed and planned training. Earn and Learn is $2,000 per trained/certified employee CNA, subject to CDPH-program, fee and wage requirements. Optional NATP approval, second DSD, CUSP implementation, CUSP credentials, CUSP supervisor courses and clinical hosting awards follow the published Awards page. Supervisor courses cap at four; CUSP counts certifications rather than employees. Inputs are nonnegative whole numbers, without an invented program cohort cap. Total arithmetic rejects unsafe integers.
+
+NATP approval is described as a maximum $2,000 for 2023-or-later approval/renewal; the source does not explicitly say one-time, so the interface does not invent that condition. DSD and CUSP implementation disclose their one-time restrictions. No prior-award question, as requested; existing awards and combinations remain subject to CNAP confirmation. Future-program results explain that required training, certification and program conditions must be met. An estimate is not a guarantee, application or eligibility determination.
+
+UI text and rates: content/ui/award-calculator.json. Calculation: lib/award-calculator.ts. Original source page JSON, URLs, anchors, forms and metadata unchanged. Component added after the existing introductory text through the source renderer; CSS module scoped above legacy resets. No external calls or new tracking. Chatbot knowledge remains the existing approved source JSON; calculator estimates are not chatbot knowledge or model decisions.
+
+## Verification
+
+- npm run lint — passed.
+- npm run build — passed, static pages generated.
+- npm run format:check — passed.
+- npm run content:verify — 53/53 passed.
+- npx playwright test tests/award-calculator.spec.ts --project=chromium --workers=1 — 4/4 passed. Independent arithmetic example: 20 CNAs + all add-ons (3 certifications, 4 supervisor courses, 10 clinical students) = $51,050. Invalid negative/fractional/unsafe values rejected; inactive timing fields excluded; no per-facility Earn and Learn ceiling. Browser checks cover back/edit/reset, selected path persistence, future-program wording, invalid supervisor quantity, totals and existing contact anchor.
+- Axe: zero violations in quantity and result states at 1440, 390 and 320px (scoped calculator checks, not a whole-site conformance certification).
+- Desktop/mobile screenshots visually inspected after correcting inherited spacing. Evidence: docs/evidence/award-calculator/.
+
+## Pending
+
+Owner review of prototype. Advisor Line, calendar/booking integration, other page refresh elements and deployment to the shared public review site remain separate work.

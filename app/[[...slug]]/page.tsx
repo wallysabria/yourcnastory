@@ -135,6 +135,7 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
                 ? block.nodes.map((node, i) =>
                     renderSourceNode(node, String(i), {
                       locale: route.locale,
+                      awardCalculator: route.path === '/train-and-gain/',
                       trainingProviderPage: route.id === '/cna-training-providers/',
                       layout,
                       headings,
