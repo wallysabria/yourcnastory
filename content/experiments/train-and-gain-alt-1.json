@@ -59,7 +59,9 @@
                             {
                               "type": "element",
                               "tag": "section",
-                              "attrs": {},
+                              "attrs": {
+                                "data-alt-1-hero": "true"
+                              },
                               "children": [
                                 {
                                   "type": "element",

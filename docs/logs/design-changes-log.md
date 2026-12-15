@@ -236,3 +236,7 @@ Owner approved in chat: English-only three-step training path → quantities/add
 
 ### 2026-12-15 — alt-1 review version — approved
 Owner requested saving the calculator version as alt-1 while leaving /train-and-gain/ unchanged. /train-and-gain-alt-1/ has an independent content snapshot and the calculator. Original navigation continues to /train-and-gain/. Alternative remains English-only, noindex and outside sitemap/search manifests; existing advisor/chatbot handoff context uses the approved original page. No redirect or replacement of the original.
+
+
+### 2026-12-15 — alt-1 slide 15 hero — approved
+Owner requested the alt-1 blue header follow slide 15: money-led headline, proof and testimonial left; first calculator question in a white widget card right, stacked on mobile. Full three-step flow stays in the card. Uses approved deck proof ($2M+/70 facilities, H1 2026; approximately three weeks after verification) and Pines quote. No 15-second video asset was supplied; show existing local facility image and quote rather than inventing a clip or duration. No Advisor Line or booking additions. Original Train and Gain remains unchanged.

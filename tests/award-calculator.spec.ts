@@ -55,6 +55,12 @@ for (const width of [1440, 390, 320])
     await decline.click();
     const finder = page.locator('#award-calculator');
     await expect(finder).toHaveCount(1);
+    await page
+      .locator('[data-alt-1-hero]')
+      .screenshot({ path: `docs/evidence/award-calculator/hero-${width}.png` });
+    expect(
+      (await new AxeBuilder({ page }).include('[data-alt-1-hero]').analyze()).violations,
+    ).toEqual([]);
     expect(
       await finder.evaluate((e) => parseFloat(getComputedStyle(e).paddingLeft)),
     ).toBeGreaterThanOrEqual(16);
@@ -121,11 +127,37 @@ test('alt-1 stays separate from the original and public discovery', async ({ pag
 });
 
 test('alt-1 snapshots original content without changing canonical route inventory', () => {
-  expect(altPage.blocks).toEqual(originalPage.blocks);
+  const clean = (value: unknown): unknown =>
+    JSON.parse(
+      JSON.stringify(value, (key, item) => (key === 'data-alt-1-hero' ? undefined : item)),
+    );
+  expect(clean(altPage.blocks)).toEqual(originalPage.blocks);
   expect(altPage.routeId).toBe('/train-and-gain-alt-1/');
   expect(originalPage.routeId).toBe('/train-and-gain/');
   expect(renderableRoutes().some((r) => r.path === '/train-and-gain-alt-1/')).toBe(false);
   expect(renderableReviewVersions().some((r) => r.path === '/train-and-gain-alt-1/')).toBe(true);
   expect(canRender(routeAt('/train-and-gain-alt-1/')!, false)).toBe(false);
   expect(routeAt('/train-and-gain-alt-1/')?.section).toBe('employers');
+});
+
+test('alt-1 hero pairs slide 15 copy with exactly one working finder', async ({ page }) => {
+  await page.goto('/train-and-gain-alt-1/');
+  const hero = page.locator('[data-alt-1-hero]');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(
+    'Get $2,000 for every CNA you train',
+  );
+  await expect(hero.locator('#award-calculator')).toHaveCount(1);
+  await expect(hero).toContainText('awarded to 70 facilities in the first half of 2026.');
+  await expect(page.locator('h1')).toHaveCount(1);
+  const left = await hero.locator('h1').boundingBox();
+  const right = await hero.locator('#award-calculator').boundingBox();
+  expect(right!.x).toBeGreaterThan(left!.x + left!.width);
+  await expect(hero.locator('iframe')).toHaveCount(0);
+  await expect(hero.getByRole('link', { name: 'Not sure? Ask CNAP' })).toHaveAttribute(
+    'href',
+    '#contact_form',
+  );
+  await page.goto('/train-and-gain/');
+  await expect(page.locator('[data-alt-1-hero]')).toHaveCount(0);
+  await expect(page.locator('#award-calculator')).toHaveCount(0);
 });

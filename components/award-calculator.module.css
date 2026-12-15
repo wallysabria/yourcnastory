@@ -287,3 +287,104 @@
     align-items: flex-start;
   }
 }
+
+:global(.page-content) .section.embedded {
+  padding: 26px;
+  background: white;
+  border: 1px solid #d5e1ed;
+  border-radius: 22px;
+  color: #254753;
+  box-shadow: 0 12px 40px #001b4930;
+  min-width: 0;
+}
+:global(.page-content) .embedded .card {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+:global(.page-content) .embedded .eyebrow {
+  float: right;
+  margin: 0;
+  color: #526879;
+  font-size: 12px;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+:global(.page-content) .embedded h2 {
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0058cb;
+  margin: 0 0 20px;
+}
+:global(.page-content) .embedded h3 {
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+:global(.page-content) .embedded .steps {
+  margin: 0 0 24px;
+  gap: 10px;
+}
+:global(.page-content) .embedded .steps li {
+  font-size: 11px;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+:global(.page-content) .embedded .steps li span {
+  width: 25px;
+  height: 25px;
+}
+:global(.page-content) .embedded .paths,
+:global(.page-content) .embedded .quantities {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+:global(.page-content) .embedded .choice {
+  padding: 13px;
+  gap: 10px;
+}
+:global(.page-content) .embedded .choice strong {
+  font-size: 14px;
+  line-height: 1.5;
+  display: block;
+}
+:global(.page-content) .embedded .choice small {
+  font-size: 12px;
+  margin-top: 3px;
+}
+:global(.page-content) .embedded legend {
+  font-size: 18px;
+  line-height: 1.5;
+}
+:global(.page-content) .embedded .check {
+  flex-wrap: wrap;
+}
+:global(.page-content) .embedded .check strong {
+  flex: 1;
+}
+:global(.page-content) .embedded .check span {
+  width: 100%;
+  margin-left: 32px;
+}
+:global(.page-content) .embedded .total {
+  font-size: 44px;
+}
+:global(.page-content) .embedded .actions {
+  gap: 12px;
+}
+:global(.page-content) .embedded .actions a {
+  font-size: 14px;
+}
+:global(.page-content) .embedded .privacy {
+  font-size: 11px;
+}
+@media (max-width: 400px) {
+  :global(.page-content) .section.embedded {
+    padding: 20px;
+  }
+  :global(.page-content) .embedded .eyebrow {
+    float: none;
+    margin-bottom: 8px;
+  }
+}

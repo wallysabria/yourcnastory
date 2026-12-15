@@ -1,6 +1,7 @@
 'use client';
 import { useRef, useState, type FormEvent } from 'react';
 import copy from '@/content/ui/award-calculator.json';
+import heroCopy from '@/content/ui/train-and-gain-alt-1-hero.json';
 import {
   calculateAwards,
   initialInput,
@@ -16,7 +17,7 @@ const money = (value: number) =>
     currency: 'USD',
     maximumFractionDigits: 0,
   }).format(value);
-export function AwardCalculator() {
+export function AwardCalculator({ embedded = false }: { embedded?: boolean }) {
   const [step, setStep] = useState(0);
   const [path, setPath] = useState<TrainingPath | ''>('');
   const [input, setInput] = useState<EstimateInput>(initialInput);
@@ -59,11 +60,15 @@ export function AwardCalculator() {
     </label>
   );
   return (
-    <section id="award-calculator" className={styles.section} aria-labelledby="award-finder-title">
+    <section
+      id="award-calculator"
+      className={[styles.section, embedded ? styles.embedded : ''].join(' ')}
+      aria-labelledby="award-finder-title"
+    >
       <div className={styles.wrap}>
-        <p className={styles.eyebrow}>{copy.eyebrow}</p>
-        <h2 id="award-finder-title">{copy.title}</h2>
-        <p>{copy.intro}</p>
+        <p className={styles.eyebrow}>{embedded ? heroCopy.duration : copy.eyebrow}</p>
+        <h2 id="award-finder-title">{embedded ? heroCopy.widgetTitle : copy.title}</h2>
+        {!embedded && <p>{copy.intro}</p>}
         <ol className={styles.steps} aria-label="Calculator progress">
           {copy.steps.map((label, i) => (
             <li key={label} aria-current={step === i ? 'step' : undefined}>
@@ -180,6 +185,20 @@ export function AwardCalculator() {
               )}
               {error && <p role="alert">{copy.validation}</p>}
               <div className={styles.actions}>
+                {embedded && step === 0 && (
+                  <a
+                    href={copy.contactHref}
+                    onClick={(event) => {
+                      const launcher = document.querySelector<HTMLButtonElement>('.chat-icon');
+                      if (launcher) {
+                        event.preventDefault();
+                        launcher.click();
+                      }
+                    }}
+                  >
+                    {heroCopy.help}
+                  </a>
+                )}
                 {step > 0 && (
                   <button type="button" onClick={() => move(step - 1)}>
                     {copy.back}

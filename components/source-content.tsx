@@ -1,4 +1,4 @@
-import { AwardCalculator } from './award-calculator';
+import { TrainAndGainAltHero } from './train-and-gain-alt-hero';
 import { TrainingFinder } from './training-finder';
 import trainingData from '@/content/training/facilities.json';
 import employerUi from '@/content/ui/employer-placeholder.json';
@@ -103,6 +103,8 @@ const tagNames = new Set(
 export function renderSourceNode(node: ContentNode, key: string, ctx: Context): ReactNode {
   if (node.type === 'text') return node.value;
   if (isLegacyChat(node)) return null;
+  if (ctx.awardCalculator && node.attrs['data-alt-1-hero'] === 'true')
+    return <TrainAndGainAltHero key={key} />;
   if (node.attrs['data-training-finder'] === 'true')
     return <TrainingFinder key={key} locale={ctx.locale} facilities={trainingData.facilities} />;
   if (node.tag === 'iframe') {
@@ -186,13 +188,6 @@ export function renderSourceNode(node: ContentNode, key: string, ctx: Context): 
           </div>,
           ...rendered.slice(end),
         ];
-    }
-    if (ctx.awardCalculator) {
-      const introEnd = node.children.findIndex(
-        (n) => n.type === 'element' && n.source?.elementorId === '6a3ab44',
-      );
-      if (introEnd >= 0)
-        rendered.splice(introEnd + 1, 0, <AwardCalculator key="award-calculator" />);
     }
     return rendered;
   };
