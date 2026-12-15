@@ -47,11 +47,11 @@
       "ui": {
         "en": {}
       },
-      "promptApproved": false,
+      "promptApproved": true,
       "evaluationApproved": false,
       "handoffPath": "/train-and-gain/#contact_form",
       "contactPath": "/contact-us/",
-      "testSetApproved": false
+      "testSetApproved": true
     }
   },
   "billing": {

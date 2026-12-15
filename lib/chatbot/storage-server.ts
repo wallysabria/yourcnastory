@@ -8,7 +8,9 @@ export function chatStorage() {
   if (
     !(
       (process.env.VERCEL_ENV === 'preview' &&
-        process.env.VERCEL_GIT_COMMIT_REF === 'phase-06-chatbot') ||
+        ['phase-06-chatbot', 'phase-09-employers-chatbot'].includes(
+          process.env.VERCEL_GIT_COMMIT_REF || '',
+        )) ||
       (process.env.VERCEL_ENV === 'production' &&
         process.env.CHAT_TEAM_TESTING === 'true' &&
         process.env.SITE_LAUNCH_APPROVED !== 'true')

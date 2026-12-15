@@ -1,5 +1,10 @@
 import { timingSafeEqual, createHash } from 'node:crypto';
 import fixtures from '@/tests/chatbot/regression.json';
+import employerFixtures from '@/tests/chatbot/employers-draft.json';
+import employerKnowledge from '@/content/chatbot/generated/employer-knowledge.json';
+import config from '@/content/chatbot/config.json';
+import { safetyReply } from '@/lib/chatbot/safety';
+import { sectionHandoff, employerLinks } from '@/lib/chatbot/handoffs';
 import knowledge from '@/content/chatbot/generated/knowledge.json';
 import { anthropicEvaluationProvider } from '@/lib/chatbot/anthropic-server';
 import { restTransport } from '@/lib/chatbot/storage';
@@ -9,11 +14,18 @@ export const runtime = 'nodejs';
 export const maxDuration = 60;
 const headers = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 export async function POST(request: Request) {
+  const employer = process.env.VERCEL_GIT_COMMIT_REF === 'phase-09-employers-chatbot';
+  const bot = employer ? 'employers' : 'careerSeekers';
+  const kb = employer ? employerKnowledge : knowledge;
+  if (employer && !(config.bots.employers.promptApproved && config.bots.employers.testSetApproved))
+    return new Response(null, { status: 404, headers });
   const expected = process.env.CHAT_EVALUATION_KEY;
   const given = request.headers.get('authorization')?.replace(/^Bearer /, '') || '';
   if (
     process.env.VERCEL_ENV !== 'preview' ||
-    process.env.VERCEL_GIT_COMMIT_REF !== 'phase-06-chatbot' ||
+    !['phase-06-chatbot', 'phase-09-employers-chatbot'].includes(
+      process.env.VERCEL_GIT_COMMIT_REF || '',
+    ) ||
     !expected ||
     expected.length < 40 ||
     Buffer.byteLength(given) !== Buffer.byteLength(expected) ||
@@ -54,7 +66,12 @@ export async function POST(request: Request) {
     ...fixtures.feedback,
     ...fixtures.handwritten,
   ];
-  const item = cases.find((c) => c.id === id);
+  const employerItem = employerFixtures.cases.find((c) => c.id === id);
+  const item = employer
+    ? employerItem
+      ? { ...employerItem, kind: 'conversation' }
+      : undefined
+    : cases.find((c) => c.id === id);
   if (!item) return new Response(null, { status: 404, headers });
   if (item.kind !== 'conversation')
     return Response.json({ id, status: 'non-model-check-required', kind: item.kind }, { headers });
@@ -65,7 +82,9 @@ export async function POST(request: Request) {
   const send = restTransport(url, token);
   const version = createHash('sha256')
     .update(
-      JSON.stringify(fixtures) + knowledge.version + (process.env.VERCEL_GIT_COMMIT_SHA || ''),
+      JSON.stringify(employer ? employerFixtures : fixtures) +
+        kb.version +
+        (process.env.VERCEL_GIT_COMMIT_SHA || ''),
     )
     .digest('hex')
     .slice(0, 24);
@@ -79,19 +98,31 @@ export async function POST(request: Request) {
     const started = Date.now();
     let result;
     try {
-      const answer = await anthropicEvaluationProvider().generate({
-        message: item.message,
-        locale: item.locale as 'en' | 'es',
-        sources: knowledge.sources as Source[],
-        history: [],
-      });
+      const locale = item.locale as 'en' | 'es';
+      const safety = safetyReply(item.message, locale);
+      const handoff = safety ? null : sectionHandoff(bot, redact(item.message), locale);
+      const answer =
+        safety ||
+        handoff?.answer ||
+        (await anthropicEvaluationProvider(bot).generate({
+          message: item.message,
+          locale: item.locale as 'en' | 'es',
+          sources: kb.sources as Source[],
+          history: employer
+            ? (employerItem?.history || []).map((h) => ({
+                role: h.role === 'assistant' ? ('assistant' as const) : ('user' as const),
+                text: h.text,
+              }))
+            : [],
+        }));
       result = {
         id,
         status: 'answered',
         locale: item.locale,
         answer: { ...answer, paragraphs: answer.paragraphs.map(redact) },
         latencyMs: Date.now() - started,
-        knowledgeVersion: knowledge.version,
+        links: safety ? [] : handoff?.links || employerLinks(bot),
+        knowledgeVersion: kb.version,
         model: 'claude-sonnet-5-5',
         correctness: 'requires-source-review',
       };

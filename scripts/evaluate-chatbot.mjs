@@ -7,10 +7,11 @@ const deployment=process.argv[2];
 if(!/^https:\/\/yourcnastory-[a-z0-9]+-wallysabrias-projects\.vercel\.app$/.test(deployment || ''))throw Error('Supply an exact private deployment URL.');
 const secret=fs.readFileSync('.env.chatbot-evaluation-auth.local','utf8').trim();
 if(!/^[a-f0-9]{64}$/.test(secret))throw Error('Invalid private evaluation authorization.');
-const fixtures=JSON.parse(fs.readFileSync('tests/chatbot/regression.json','utf8'));
-const all=[...fixtures.failed,...fixtures.sampled,...fixtures.feedback,...fixtures.handwritten];
+const employer=process.argv.includes('--employers');
+const fixtures=JSON.parse(fs.readFileSync(employer?'tests/chatbot/employers-draft.json':'tests/chatbot/regression.json','utf8'));
+const all=employer?fixtures.cases.map(c=>({...c,kind:'conversation'})):[...fixtures.failed,...fixtures.sampled,...fixtures.feedback,...fixtures.handwritten];
 const smoke=['sampled-1758','sampled-1305','hand-13','failed-042','failed-043','failed-047','sampled-1589'];
-const selected=process.argv.includes('--full')?all:all.filter(c=>smoke.includes(c.id));
+const selected=process.argv.includes('--full')||employer?all:all.filter(c=>smoke.includes(c.id));
 const output='_source/chatbot/evaluation-'+deployment.split('/')[2]+'.json';
 const rows=fs.existsSync(output)?JSON.parse(fs.readFileSync(output,'utf8')).results:[];
 const queue=selected.filter(c=>!rows.some(r=>r.id===c.id));
@@ -20,7 +21,7 @@ function invoke(args){return new Promise((resolve,reject)=>execFile(process.exec
 async function worker(){
  while(queue.length && !stopped){
   const item=queue.shift();let result;
-  if(!/^[a-z]+-\d+$/.test(item.id))throw Error('Invalid case identifier.');
+  if(!/^[a-z]+-(?:\d+|[a-z-]+)$/.test(item.id))throw Error('Invalid case identifier.');
   if(item.kind!=='conversation')result={id:item.id,status:'non-model-check-required',kind:item.kind};
   else{
    const requestFile='.env.chatbot-evaluation-request-'+item.id+'.local';
