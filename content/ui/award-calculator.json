@@ -1,0 +1,118 @@
+{
+  "eyebrow": "CNAP AWARD FINDER",
+  "title": "See what your facility could receive",
+  "intro": "Answer a few questions to estimate potential CNAP awards for completed training, planned training, or both. No contact details needed.",
+  "steps": ["Your training path", "Training and add-ons", "Your estimate"],
+  "pathQuestion": "How does your facility train CNAs today?",
+  "paths": [
+    {
+      "id": "facility",
+      "label": "We run our own CNA program",
+      "detail": "CDPH-approved, facility-based training"
+    },
+    {
+      "id": "alternative",
+      "label": "We pair online classes with clinicals here",
+      "detail": "An approved online training partner with on-site clinicals"
+    },
+    {
+      "id": "community",
+      "label": "We partner with a local CNA school",
+      "detail": "A CDPH-approved community-based training program"
+    },
+    {
+      "id": "future",
+      "label": "We don’t train CNAs yet",
+      "detail": "Explore a future program and the steps to get started"
+    }
+  ],
+  "futureNote": "You can estimate a future program. Earn and Learn requires a CDPH-approved training program or partnership, paid employee trainees, covered educational and competency testing fees, and wages during training. CNAP can help you understand the next steps.",
+  "timingLabel": "What would you like to estimate?",
+  "timings": [
+    {
+      "id": "completed",
+      "label": "Completed training"
+    },
+    {
+      "id": "planned",
+      "label": "Planned training"
+    },
+    {
+      "id": "both",
+      "label": "Completed and planned training"
+    }
+  ],
+  "quantityTitle": "How many CNAs will complete training and certification?",
+  "completedLabel": "CNAs already trained and certified",
+  "plannedLabel": "CNAs expected to complete training and certification",
+  "baseNote": "Earn and Learn: $2,000 per certified CNA. Trainees must be employees, with educational and competency testing fees covered and wages paid during training through a CDPH-approved NATP. No per-facility annual cap while funds are available.",
+  "addonsTitle": "Add other potential awards",
+  "addonsNote": "Select only awards whose requirements your facility meets or plans to meet. Keep each quantity separate; selecting an add-on does not confirm eligibility.",
+  "addons": [
+    {
+      "id": "approval",
+      "label": "NATP approval or renewal",
+      "rate": 2000,
+      "unit": "award",
+      "eligibility": "Maximum $2,000 for a 2023 or later CDPH facility-based or alternative NATP approval or renewal. Documentation: facility W-9 and original 280A approval form."
+    },
+    {
+      "id": "dsd",
+      "label": "Second Director of Staff Development",
+      "rate": 2000,
+      "unit": "award",
+      "eligibility": "One-time $2,000 award per facility with two or more DSDs. Documentation: facility W-9, employee I-9s, and both DSD certifications."
+    },
+    {
+      "id": "implementation",
+      "label": "CUSP implementation",
+      "rate": 2000,
+      "unit": "award",
+      "eligibility": "One-time $2,000 after at least one CNA and one supervisor complete training. Agree to allow all qualifying CNA employees to participate, consider incremental standardized wage increases for each CUSP level, and acknowledge a new hire’s existing CUSP level. Documentation: facility W-9."
+    },
+    {
+      "id": "credentials",
+      "label": "CUSP credentialing",
+      "rate": 600,
+      "unit": "certification",
+      "quantityLabel": "Completed or planned CUSP level II–IV certifications",
+      "eligibility": "$600 per successfully completed CUSP level II–IV certification. Count certifications, not employees: one CNA may complete more than one level."
+    },
+    {
+      "id": "supervisor",
+      "label": "CUSP supervisor training",
+      "rate": 750,
+      "unit": "course",
+      "max": 4,
+      "quantityLabel": "Licensed-nurse supervisor training courses (up to 4)",
+      "eligibility": "$750 per training course, up to four courses per facility, for a designated licensed nurse supervisor trainer overseeing CUSP skill competency checks."
+    },
+    {
+      "id": "clinical",
+      "label": "Clinical rotation hosting",
+      "rate": 25,
+      "unit": "student",
+      "quantityLabel": "Students hosted or planned to be hosted",
+      "eligibility": "$25 per student hosted since January 1, 2023, at a facility certified to host clinical rotations. Planned hosting must meet the same requirements. Documentation: facility W-9 and a student/date list on CNA school letterhead."
+    }
+  ],
+  "next": "Next",
+  "back": "Back",
+  "calculate": "See my estimate",
+  "reset": "Start again",
+  "edit": "Edit quantities",
+  "resultTitle": "Your potential award estimate",
+  "baseLabel": "Earn and Learn",
+  "completedSummary": "completed",
+  "plannedSummary": "planned",
+  "zero": "No awards selected yet. Go back to enter training quantities or select an add-on.",
+  "disclaimer": "This is an estimate, not an eligibility decision, application, funding reservation, or guarantee. Planned training must be completed and certified where required. One-time awards cannot be claimed again, and supervisor awards are limited to four courses per facility. CNAP must confirm eligibility, prior awards, award combinations, timing, and available program funds. Do not count the same activity twice.",
+  "contact": "Discuss your estimate with a Program Advisor",
+  "rulesLink": "Review award eligibility and documents",
+  "contactHref": "#contact_form",
+  "rulesHref": "/cnap-awards/",
+  "validation": "Enter a whole number of zero or more for each quantity. Supervisor courses cannot exceed four.",
+  "assumptionsTitle": "Requirements behind this estimate",
+  "timingSummary": "Training included",
+  "privacy": "Your entries stay in this calculator and are not submitted or saved."
+}

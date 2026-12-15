@@ -1,0 +1,390 @@
+:global(.page-content) .section {
+  background: #f3f7fc;
+  padding: clamp(32px, 5vw, 72px) 20px;
+  color: #254753;
+  scroll-margin-top: 140px;
+}
+:global(.page-content) .wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+:global(.page-content) .section h2 {
+  font-size: clamp(27px, 3vw, 38px);
+  line-height: 1.2;
+  margin: 12px 0;
+}
+:global(.page-content) .section h3 {
+  font-size: 25px;
+  line-height: 1.3;
+  margin: 0 0 24px;
+}
+:global(.page-content) .section p {
+  line-height: 1.6;
+}
+:global(.page-content) .eyebrow {
+  color: #0058cb;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+:global(.page-content) .steps {
+  display: flex;
+  gap: 16px;
+  padding: 0;
+  margin: 28px 0;
+  list-style: none;
+}
+:global(.page-content) .steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  font-size: 14px;
+}
+:global(.page-content) .steps li span {
+  display: grid;
+  place-items: center;
+  border: 1px solid #a1b7ca;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+:global(.page-content) .steps li[aria-current] {
+  color: #0058cb;
+  font-weight: 700;
+}
+:global(.page-content) .steps li[aria-current] span {
+  background: #0058cb;
+  color: white;
+  border-color: #0058cb;
+}
+:global(.page-content) .card {
+  background: white;
+  border: 1px solid #d5e1ed;
+  border-radius: 20px;
+  padding: clamp(20px, 4vw, 44px);
+  box-shadow: 0 8px 28px #183d6010;
+}
+:global(.page-content) .card fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 28px;
+  min-width: 0;
+}
+:global(.page-content) .card legend {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+:global(.page-content) .paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+:global(.page-content) .choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid #b4c7d9;
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+}
+:global(.page-content) .choice:has(input:checked) {
+  background: #edf5ff;
+  border-color: #0058cb;
+  box-shadow: inset 0 0 0 1px #0058cb;
+}
+.choice small,
+:global(.page-content) .breakdown small {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.card input[type='radio'],
+:global(.page-content) .card input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: #0058cb;
+  margin: 2px 0;
+}
+:global(.page-content) .quantities {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.quantity,
+:global(.page-content) .timing {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.quantity input,
+:global(.page-content) .timing select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 460px;
+  border: 1px solid #8da6ba;
+  background: white;
+  color: #254753;
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 48px;
+  font: inherit;
+}
+:global(.page-content) .timing {
+  margin: 24px 0;
+}
+:global(.page-content) .addons {
+  display: grid;
+  gap: 14px;
+}
+:global(.page-content) .addon {
+  border: 1px solid #d5e1ed;
+  border-radius: 12px;
+  padding: 18px;
+}
+:global(.page-content) .addon p {
+  font-size: 14px;
+  margin: 10px 0;
+}
+:global(.page-content) .check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  min-height: 32px;
+}
+:global(.page-content) .check span {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: #0058cb;
+  font-weight: 600;
+}
+:global(.page-content) .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+.actions button,
+:global(.page-content) .actions a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  padding: 12px 20px;
+  border-radius: 28px;
+  font: inherit;
+  font-weight: 600;
+}
+:global(.page-content) .actions button {
+  cursor: pointer;
+  border: 1px solid #0058cb;
+  background: white;
+  color: #0058cb;
+}
+:global(.page-content) .actions .primary {
+  background: #0058cb;
+  color: white;
+  border: 1px solid #0058cb;
+  text-decoration: none;
+  gap: 8px;
+}
+:global(.page-content) .actions .primary:hover {
+  background: #003f96;
+}
+:global(.page-content) .actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+:global(.page-content) .section :focus-visible {
+  outline: 3px solid #0058cb;
+  outline-offset: 4px;
+}
+:global(.page-content) .section h3:focus {
+  outline: 2px solid #0058cb;
+  outline-offset: 8px;
+}
+:global(.page-content) .total {
+  font-size: clamp(38px, 7vw, 64px);
+  line-height: 1.2 !important;
+  color: #0058cb;
+  font-weight: 700;
+  margin: 10px 0 24px;
+  overflow-wrap: anywhere;
+}
+:global(.page-content) .breakdown {
+  margin: 28px 0;
+}
+:global(.page-content) .breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid #d5e1ed;
+}
+:global(.page-content) .breakdown dd {
+  margin: 0;
+  font-weight: 700;
+  color: #0058cb;
+  white-space: nowrap;
+}
+:global(.page-content) .notice {
+  background: #edf5ff;
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+:global(.page-content) .requirements summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 600;
+}
+:global(.page-content) .privacy {
+  font-size: 13px;
+  margin: 24px 0 0;
+}
+@media (max-width: 600px) {
+  :global(.page-content) .section {
+    padding: 32px 16px;
+  }
+  .paths,
+  :global(.page-content) .quantities {
+    grid-template-columns: 1fr;
+  }
+  :global(.page-content) .steps {
+    gap: 8px;
+  }
+  :global(.page-content) .steps li {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 12px;
+  }
+  :global(.page-content) .check {
+    flex-wrap: wrap;
+  }
+  :global(.page-content) .check strong {
+    flex: 1;
+  }
+  :global(.page-content) .check span {
+    width: 100%;
+    margin-left: 32px;
+  }
+  :global(.page-content) .actions .primary {
+    width: 100%;
+  }
+  :global(.page-content) .breakdown > div {
+    align-items: flex-start;
+  }
+}
+
+:global(.page-content) .section.embedded {
+  padding: 26px;
+  background: white;
+  border: 1px solid #d5e1ed;
+  border-radius: 22px;
+  color: #254753;
+  box-shadow: 0 12px 40px #001b4930;
+  min-width: 0;
+}
+:global(.page-content) .embedded .card {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+:global(.page-content) .embedded .eyebrow {
+  float: right;
+  margin: 0;
+  color: #526879;
+  font-size: 12px;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+:global(.page-content) .embedded h2 {
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0058cb;
+  margin: 0 0 20px;
+}
+:global(.page-content) .embedded h3 {
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+:global(.page-content) .embedded .steps {
+  margin: 0 0 24px;
+  gap: 10px;
+}
+:global(.page-content) .embedded .steps li {
+  font-size: 11px;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+:global(.page-content) .embedded .steps li span {
+  width: 25px;
+  height: 25px;
+}
+:global(.page-content) .embedded .paths,
+:global(.page-content) .embedded .quantities {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+:global(.page-content) .embedded .choice {
+  padding: 13px;
+  gap: 10px;
+}
+:global(.page-content) .embedded .choice strong {
+  font-size: 14px;
+  line-height: 1.5;
+  display: block;
+}
+:global(.page-content) .embedded .choice small {
+  font-size: 12px;
+  margin-top: 3px;
+}
+:global(.page-content) .embedded legend {
+  font-size: 18px;
+  line-height: 1.5;
+}
+:global(.page-content) .embedded .check {
+  flex-wrap: wrap;
+}
+:global(.page-content) .embedded .check strong {
+  flex: 1;
+}
+:global(.page-content) .embedded .check span {
+  width: 100%;
+  margin-left: 32px;
+}
+:global(.page-content) .embedded .total {
+  font-size: 44px;
+}
+:global(.page-content) .embedded .actions {
+  gap: 12px;
+}
+:global(.page-content) .embedded .actions a {
+  font-size: 14px;
+}
+:global(.page-content) .embedded .privacy {
+  font-size: 11px;
+}
+@media (max-width: 400px) {
+  :global(.page-content) .section.embedded {
+    padding: 20px;
+  }
+  :global(.page-content) .embedded .eyebrow {
+    float: none;
+    margin-bottom: 8px;
+  }
+}

@@ -11,7 +11,13 @@ import type { CSSProperties } from 'react';
 import type { ContentNode } from '@/lib/content-schema';
 import { notFound } from 'next/navigation';
 import { metadataFor } from '@/lib/metadata';
-import { renderableRoutes, routeAt, canRender } from '@/lib/routing';
+import {
+  renderableRoutes,
+  renderableReviewVersions,
+  reviewVersionFor,
+  routeAt,
+  canRender,
+} from '@/lib/routing';
 const cuspStyles = readFileSync(path.join(process.cwd(), 'public/styles/cusp-refresh.css'), 'utf8');
 const awardsStyles = readFileSync(
   path.join(process.cwd(), 'public/styles/awards-refresh.css'),
@@ -23,12 +29,23 @@ const trainingFinderStyles = readFileSync(
 );
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return renderableRoutes().map((route) => ({ slug: route.path.split('/').filter(Boolean) }));
+  return [...renderableRoutes(), ...renderableReviewVersions()].map((route) => ({
+    slug: route.path.split('/').filter(Boolean),
+  }));
 }
 export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug = [] } = await params;
   const route = routeAt('/' + slug.join('/'));
-  return route ? metadataFor(route) : {};
+  if (!route) return {};
+  const metadata = metadataFor(route);
+  const version = reviewVersionFor(route.path);
+  return version
+    ? {
+        ...metadata,
+        robots: { index: false, follow: false },
+        alternates: { canonical: version.sourcePath },
+      }
+    : metadata;
 }
 export default async function Page({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug = [] } = await params;
@@ -36,10 +53,12 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
   if (!route || !canRender(route)) notFound();
   const page = contentAt(route.path);
   if (!page) notFound();
-  const layout = (layouts as unknown as Record<string, PageLayout>)[route.path];
+  const version = reviewVersionFor(route.path);
+  const layoutPath = version?.sourcePath || route.path;
+  const layout = (layouts as unknown as Record<string, PageLayout>)[layoutPath];
   const measurement = (
     metrics as Record<string, { desktop: { headerSpace: number }; mobile: { headerSpace: number } }>
-  )[route.path];
+  )[layoutPath];
   const headings: Record<string, number> = {};
   let previousLevel = 0;
   const headingEntries: { key: string; level: number; text: string; tag: string; id?: string }[] =
@@ -101,7 +120,7 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
         />
       )}
       <link rel="stylesheet" href="/styles/source/fonts.css" precedence="content-fonts" />
-      {(styleBundles as Record<string, string[]>)[route.path].map((url) => (
+      {(styleBundles as Record<string, string[]>)[layoutPath].map((url) => (
         <link key={url} rel="stylesheet" href={url} precedence="source-content" />
       ))}
       {route.path === '/cusp-upskilling/' && (
@@ -126,7 +145,8 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
           }
           style={style}
           data-template={layout.template}
-          data-pagefind-body
+          data-pagefind-body={!version || undefined}
+          data-pagefind-ignore={version ? 'all' : undefined}
           data-pagefind-meta={'title:' + route.metadata?.title}
         >
           <div id="page">
@@ -135,6 +155,7 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
                 ? block.nodes.map((node, i) =>
                     renderSourceNode(node, String(i), {
                       locale: route.locale,
+                      awardCalculator: route.path === '/train-and-gain-alt-1/',
                       trainingProviderPage: route.id === '/cna-training-providers/',
                       layout,
                       headings,

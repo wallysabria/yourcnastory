@@ -5,7 +5,13 @@ import { employerApproved } from '@/lib/chatbot/bots';
 import '../chatbot.css';
 import localFont from 'next/font/local';
 import { globalContent } from '@/lib/global-content';
-import { employersEnabled, counterpartFor, routeAt, routeFor } from '@/lib/routing';
+import {
+  employersEnabled,
+  counterpartFor,
+  routeAt,
+  routeFor,
+  reviewVersionFor,
+} from '@/lib/routing';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import '../globals.css';
@@ -55,7 +61,7 @@ export default async function RootLayout({
             teamTestingEnabled() && (
               <ChatEntry
                 locale={locale}
-                page={route.path}
+                page={reviewVersionFor(route.path)?.sourcePath || route.path}
                 bot={route.section === 'employers' ? 'employers' : 'careerSeekers'}
               />
             )}

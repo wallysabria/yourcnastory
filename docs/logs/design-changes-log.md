@@ -228,3 +228,23 @@ Status: approved (owner requested proceeding). EN row 32 / ES row 20: correct ti
 ## 2026-12-15 - Employer chatbot (approved plan)
 
 Owner approved the Employer chatbot plan: reuse the existing launcher/dialog on English Employer pages, with Employer suggested questions and advisor/contact links. Mock prototype prepared; activation remains gated pending prompt/test approval and real-model results.
+
+
+## 2026-12-15 — Train and Gain award calculator — approved
+Owner approved in chat: English-only three-step training path → quantities/add-ons → itemized potential estimate on Train and Gain, including facilities not training yet. Covers completed/planned training, Earn and Learn and selected NATP/DSD/CUSP/clinical awards. No prior-award question; display one-time restrictions. Benefit: make award amounts and conditions easier to understand. Existing page copy, URLs, anchors, forms and video behavior preserved. Advisor Line and booking remain pending. Rates and conditions sourced from /cnap-awards/; amounts are illustrative estimates subject to CNAP confirmation, not eligibility decisions.
+
+
+### 2026-12-15 — alt-1 review version — approved
+Owner requested saving the calculator version as alt-1 while leaving /train-and-gain/ unchanged. /train-and-gain-alt-1/ has an independent content snapshot and the calculator. Original navigation continues to /train-and-gain/. Alternative remains English-only, noindex and outside sitemap/search manifests; existing advisor/chatbot handoff context uses the approved original page. No redirect or replacement of the original.
+
+
+### 2026-12-15 — alt-1 slide 15 hero — approved
+Owner requested the alt-1 blue header follow slide 15: money-led headline, proof and testimonial left; first calculator question in a white widget card right, stacked on mobile. Full three-step flow stays in the card. Uses approved deck proof ($2M+/70 facilities, H1 2026; approximately three weeks after verification) and Pines quote. No 15-second video asset was supplied; show existing local facility image and quote rather than inventing a clip or duration. No Advisor Line or booking additions. Original Train and Gain remains unchanged.
+
+
+### 2026-12-15 — alt-1 site styling consistency — approved
+Owner clarified: use original Train and Gain background and shared site logo/navigation; PDF guides content and calculator layout only. Restored original 90-degree token-based gradient and 40% overlay-blended local wave asset, centered on desktop/bottom-left on mobile. Shared header component unchanged.
+
+
+### 2026-12-15 — restore lower alt-1 calculator — approved
+Owner explicitly requested duplicating the calculator: retain the header widget and restore the full block after the Earn and Learn introductory content. Separate instance IDs keep fields, eligibility descriptions and radio groups associated correctly. Both calculators work independently. Original Train and Gain remains unchanged.
