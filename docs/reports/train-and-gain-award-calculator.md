@@ -39,3 +39,10 @@ Owner requested applying slide 15 to alt-1. Blue brand header now has the money-
 No supplied 15-second testimonial clip exists, so no invented clip, duration, autoplay or provider request was added. Booking and Advisor Line remain pending. Broader page refresh elements are unchanged.
 
 Verification: lint, production build and format check passed; 53/53 original source-content checks passed; seven calculator/hero/isolation browser and arithmetic tests passed. Hero/card axe scans had zero violations in tested states at 1440, 390 and 320px. Desktop/mobile hero screenshots visually reviewed after correcting inherited quote styles and background contrast. Original Train and Gain page/layout/metrics diff against main remains empty.
+
+
+## Original background and shared header, 2026-12-15
+
+Per owner clarification, PDF reference applies to content/calculator layout only. Replaced alt-1 custom gradient treatment with the exact original Train and Gain 90-degree gradient using existing design tokens, plus the same local wave overlay (40% opacity, overlay blend, cover/no-repeat, centered on desktop and bottom-left on mobile). Retains shared SiteHeader unchanged.
+
+Verification: lint, build, format check passed. Existing seven calculator/hero/isolation checks passed; new desktop and mobile comparisons pass for gradient, overlay asset/position/size/opacity/blend, header classes/heights/fonts, all logo assets/dimensions and navigation labels/URLs. CSS zero positions normalized for equivalent 0px/0% serialization. Hero screenshots visually inspected. Original source page and global header remain unchanged.

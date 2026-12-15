@@ -161,3 +161,52 @@ test('alt-1 hero pairs slide 15 copy with exactly one working finder', async ({ 
   await expect(page.locator('[data-alt-1-hero]')).toHaveCount(0);
   await expect(page.locator('#award-calculator')).toHaveCount(0);
 });
+
+for (const width of [1440, 390])
+  test(`alt-1 matches the original background and shared header at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    const states = [];
+    for (const route of ['/train-and-gain/', '/train-and-gain-alt-1/']) {
+      await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
+      states.push(
+        await page.evaluate((alt) => {
+          const hero = document.querySelector(
+            alt ? '[data-alt-1-hero]' : '.elementor-element-0d44549',
+          )!;
+          const overlay = hero.querySelector(
+            alt ? '[data-alt-1-background-overlay]' : '.elementor-background-overlay',
+          )!;
+          const style = getComputedStyle(overlay);
+          const header = document.querySelector('.site-header')!;
+          return {
+            background: getComputedStyle(hero).backgroundImage,
+            overlay: {
+              image: style.backgroundImage,
+              position: style.backgroundPosition.replace(/^0px /, '0% '),
+              size: style.backgroundSize,
+              repeat: style.backgroundRepeat,
+              opacity: style.opacity,
+              blend: style.mixBlendMode,
+            },
+            header: {
+              classes: header.className,
+              height: header.getBoundingClientRect().height,
+              font: getComputedStyle(header).fontFamily,
+              logos: Array.from(header.querySelectorAll('img')).map((i) => ({
+                src: i.getAttribute('src'),
+                width: i.getAttribute('width'),
+                height: i.getAttribute('height'),
+                display: getComputedStyle(i).display,
+              })),
+              links: Array.from(header.querySelectorAll('a')).map((a) => ({
+                text: a.textContent?.trim(),
+                href: a.getAttribute('href'),
+              })),
+            },
+          };
+        }, route.includes('alt-1')),
+      );
+    }
+    expect(states[1]).toEqual(states[0]);
+  });

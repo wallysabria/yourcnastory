@@ -5,6 +5,7 @@ import styles from './train-and-gain-alt-hero.module.css';
 export function TrainAndGainAltHero() {
   return (
     <section className={styles.hero} aria-labelledby="alt-1-hero-title" data-alt-1-hero>
+      <div className={styles.overlay} data-alt-1-background-overlay aria-hidden="true" />
       <div className={styles.grid}>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>{copy.eyebrow}</p>

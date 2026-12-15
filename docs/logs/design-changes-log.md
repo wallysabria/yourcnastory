@@ -240,3 +240,7 @@ Owner requested saving the calculator version as alt-1 while leaving /train-and-
 
 ### 2026-12-15 — alt-1 slide 15 hero — approved
 Owner requested the alt-1 blue header follow slide 15: money-led headline, proof and testimonial left; first calculator question in a white widget card right, stacked on mobile. Full three-step flow stays in the card. Uses approved deck proof ($2M+/70 facilities, H1 2026; approximately three weeks after verification) and Pines quote. No 15-second video asset was supplied; show existing local facility image and quote rather than inventing a clip or duration. No Advisor Line or booking additions. Original Train and Gain remains unchanged.
+
+
+### 2026-12-15 — alt-1 site styling consistency — approved
+Owner clarified: use original Train and Gain background and shared site logo/navigation; PDF guides content and calculator layout only. Restored original 90-degree token-based gradient and 40% overlay-blended local wave asset, centered on desktop/bottom-left on mobile. Shared header component unchanged.
