@@ -46,3 +46,10 @@ Verification: lint, production build and format check passed; 53/53 original sou
 Per owner clarification, PDF reference applies to content/calculator layout only. Replaced alt-1 custom gradient treatment with the exact original Train and Gain 90-degree gradient using existing design tokens, plus the same local wave overlay (40% opacity, overlay blend, cover/no-repeat, centered on desktop and bottom-left on mobile). Retains shared SiteHeader unchanged.
 
 Verification: lint, build, format check passed. Existing seven calculator/hero/isolation checks passed; new desktop and mobile comparisons pass for gradient, overlay asset/position/size/opacity/blend, header classes/heights/fonts, all logo assets/dimensions and navigation labels/URLs. CSS zero positions normalized for equivalent 0px/0% serialization. Hero screenshots visually inspected. Original source page and global header remain unchanged.
+
+
+## Restored lower calculator, 2026-12-15
+
+Owner explicitly requested duplicating the calculator on alt-1. Restored the full block after the Earn and Learn introductory content (source section 6a3ab44); retained compact header widget. Lower anchor: #award-calculator-details; header anchor: #award-calculator. Unique instance-prefixed heading/field/description IDs and radio-group names avoid cross-labeling. Each instance retains independent state and uses the same calculation logic.
+
+Verification: lint, production build and format check passed. Eleven browser/arithmetic/layout/isolation tests passed, including separate $4,000 and $6,000 estimates in the two instances, no duplicate calculator IDs, correctly associated labels, lower-block placement, scoped axe scans with no violations and no horizontal overflow on desktop/mobile. New lower-block screenshots visually inspected. Original page/layout/metrics diff against main remains empty.

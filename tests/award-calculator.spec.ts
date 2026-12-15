@@ -210,3 +210,52 @@ for (const width of [1440, 390])
     }
     expect(states[1]).toEqual(states[0]);
   });
+
+for (const width of [1440, 390])
+  test(`both alt-1 calculators work independently with unique labels at ${width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto('/train-and-gain-alt-1/');
+    await page.getByRole('button', { name: 'Decline all optional tools', exact: true }).click();
+    const hero = page.locator('#award-calculator'),
+      lower = page.locator('#award-calculator-details');
+    await expect(hero).toHaveCount(1);
+    await expect(lower).toHaveCount(1);
+    const intro = page.locator('.elementor-element-6a3ab44');
+    expect((await lower.boundingBox())!.y).toBeGreaterThanOrEqual(
+      (await intro.boundingBox())!.y + (await intro.boundingBox())!.height - 1,
+    );
+    for (const [finder, count] of [
+      [hero, '2'],
+      [lower, '3'],
+    ] as const) {
+      await finder.getByRole('radio', { name: 'We run our own CNA program', exact: false }).check();
+      await finder.getByRole('button', { name: 'Next', exact: false }).click();
+      await finder.getByLabel('CNAs already trained and certified').fill(count);
+    }
+    expect(
+      await page.evaluate(() => {
+        const ids = Array.from(
+          document.querySelectorAll('#award-calculator [id],#award-calculator-details [id]'),
+        ).map((e) => e.id);
+        return ids.length === new Set(ids).size;
+      }),
+    ).toBe(true);
+    expect(
+      (
+        await new AxeBuilder({ page })
+          .include('#award-calculator')
+          .include('#award-calculator-details')
+          .analyze()
+      ).violations,
+    ).toEqual([]);
+    await hero.getByRole('button', { name: 'See my estimate', exact: false }).click();
+    await lower.getByRole('button', { name: 'See my estimate', exact: false }).click();
+    await expect(hero).toContainText('$4,000');
+    await expect(lower).toContainText('$6,000');
+    await lower.screenshot({ path: `docs/evidence/award-calculator/lower-restored-${width}.png` });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    );
+  });

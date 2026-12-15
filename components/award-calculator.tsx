@@ -17,7 +17,14 @@ const money = (value: number) =>
     currency: 'USD',
     maximumFractionDigits: 0,
   }).format(value);
-export function AwardCalculator({ embedded = false }: { embedded?: boolean }) {
+export function AwardCalculator({
+  embedded = false,
+  id = 'award-calculator',
+}: {
+  embedded?: boolean;
+  id?: string;
+}) {
+  const fieldId = (suffix: string) => id + '-' + suffix;
   const [step, setStep] = useState(0);
   const [path, setPath] = useState<TrainingPath | ''>('');
   const [input, setInput] = useState<EstimateInput>(initialInput);
@@ -44,10 +51,10 @@ export function AwardCalculator({ embedded = false }: { embedded?: boolean }) {
     change: (value: string) => void,
     max?: number,
   ) => (
-    <label className={styles.quantity} htmlFor={id}>
+    <label className={styles.quantity} htmlFor={fieldId(id)}>
       {label}
       <input
-        id={id}
+        id={fieldId(id)}
         type="number"
         inputMode="numeric"
         min="0"
@@ -61,13 +68,13 @@ export function AwardCalculator({ embedded = false }: { embedded?: boolean }) {
   );
   return (
     <section
-      id="award-calculator"
+      id={id}
       className={[styles.section, embedded ? styles.embedded : ''].join(' ')}
-      aria-labelledby="award-finder-title"
+      aria-labelledby={fieldId('title')}
     >
       <div className={styles.wrap}>
         <p className={styles.eyebrow}>{embedded ? heroCopy.duration : copy.eyebrow}</p>
-        <h2 id="award-finder-title">{embedded ? heroCopy.widgetTitle : copy.title}</h2>
+        <h2 id={fieldId('title')}>{embedded ? heroCopy.widgetTitle : copy.title}</h2>
         {!embedded && <p>{copy.intro}</p>}
         <ol className={styles.steps} aria-label="Calculator progress">
           {copy.steps.map((label, i) => (
@@ -91,7 +98,7 @@ export function AwardCalculator({ embedded = false }: { embedded?: boolean }) {
                       <label key={option.id} className={styles.choice}>
                         <input
                           type="radio"
-                          name="training-path"
+                          name={fieldId('training-path')}
                           value={option.id}
                           checked={path === option.id}
                           onChange={() => setPath(option.id as TrainingPath)}
@@ -108,10 +115,10 @@ export function AwardCalculator({ embedded = false }: { embedded?: boolean }) {
               ) : (
                 <>
                   {path === 'future' && <p className={styles.notice}>{copy.futureNote}</p>}
-                  <label className={styles.timing} htmlFor="award-timing">
+                  <label className={styles.timing} htmlFor={fieldId('timing')}>
                     {copy.timingLabel}
                     <select
-                      id="award-timing"
+                      id={fieldId('timing')}
                       value={input.timing}
                       onChange={(e) => setInput({ ...input, timing: e.target.value as Timing })}
                     >
@@ -148,7 +155,7 @@ export function AwardCalculator({ embedded = false }: { embedded?: boolean }) {
                               <input
                                 type="checkbox"
                                 checked={!!input.selected[id]}
-                                aria-describedby={'eligibility-' + id}
+                                aria-describedby={fieldId('eligibility-' + id)}
                                 onChange={(e) =>
                                   setInput({
                                     ...input,
@@ -162,7 +169,7 @@ export function AwardCalculator({ embedded = false }: { embedded?: boolean }) {
                                 {addon.unit !== 'award' ? ' / ' + addon.unit : ''}
                               </span>
                             </label>
-                            <p id={'eligibility-' + id}>{addon.eligibility}</p>
+                            <p id={fieldId('eligibility-' + id)}>{addon.eligibility}</p>
                             {input.selected[id] &&
                               addon.quantityLabel &&
                               quantity(

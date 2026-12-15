@@ -244,3 +244,7 @@ Owner requested the alt-1 blue header follow slide 15: money-led headline, proof
 
 ### 2026-12-15 — alt-1 site styling consistency — approved
 Owner clarified: use original Train and Gain background and shared site logo/navigation; PDF guides content and calculator layout only. Restored original 90-degree token-based gradient and 40% overlay-blended local wave asset, centered on desktop/bottom-left on mobile. Shared header component unchanged.
+
+
+### 2026-12-15 — restore lower alt-1 calculator — approved
+Owner explicitly requested duplicating the calculator: retain the header widget and restore the full block after the Earn and Learn introductory content. Separate instance IDs keep fields, eligibility descriptions and radio groups associated correctly. Both calculators work independently. Original Train and Gain remains unchanged.
