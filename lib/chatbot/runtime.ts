@@ -4,8 +4,10 @@ import { timingSafeEqual, createHmac, randomUUID } from 'node:crypto';
 import config from '@/content/chatbot/config.json';
 import knowledge from '@/content/chatbot/generated/knowledge.json';
 import routes from '@/content/routing/slug-map.json';
-import { checkedAnswer, csvCell, expiry, redact, type Source, type Locale } from './policy';
-import { mockProvider } from './providers';
+import { checkedAnswer, csvCell, expiry, redact, type Locale } from './policy';
+import { mockProvider, employerMockProvider } from './providers';
+import { botForPage, sourcesFor, type BotId } from './bots';
+import { sectionHandoff, employerLinks } from './handoffs';
 import { safetyReply } from './safety';
 import { nearbyFacilityReply } from './facilities';
 export function mockAuthorized(key: string | null) {
@@ -45,6 +47,7 @@ export const requestSchema = z
   })
   .strict();
 type Row = {
+  bot: BotId;
   session: string;
   at: string;
   expires: string;
@@ -58,6 +61,7 @@ type Row = {
   mock: true;
 };
 type Session = {
+  bot: BotId;
   startedAt: number;
   expires: number;
   turns: number;
@@ -81,12 +85,13 @@ function prune() {
 function signature(id: string) {
   return createHmac('sha256', process.env.CHAT_MOCK_TEST_KEY!).update(id).digest('hex');
 }
-export function sessionFor(cookie: string | null) {
+export function sessionFor(cookie: string | null, bot: BotId = 'careerSeekers') {
+  const cookieName = bot === 'employers' ? 'ycna_chat_mock_employers' : 'ycna_chat_mock';
   prune();
   const token =
     cookie
       ?.split(';')
-      .find((p) => p.trim().startsWith('ycna_chat_mock='))
+      .find((p) => p.trim().startsWith(cookieName + '='))
       ?.trim()
       .split('=')[1] || '';
   const [id, mac] = token.split('.');
@@ -96,12 +101,13 @@ export function sessionFor(cookie: string | null) {
     mac &&
     /^[a-f0-9]{64}$/.test(mac) &&
     timingSafeEqual(Buffer.from(mac), Buffer.from(signature(id))) &&
-    store.sessions.has(id)
+    store.sessions.get(id)?.bot === bot
   )
-    return { id, token };
+    return { id, token, cookieName };
   if (store.sessions.size >= 100) throw Error('Mock capacity');
   const next = randomUUID();
   store.sessions.set(next, {
+    bot,
     startedAt: Date.now(),
     expires: Date.now() + 86400000,
     turns: 0,
@@ -110,15 +116,17 @@ export function sessionFor(cookie: string | null) {
     busy: false,
     history: [],
   });
-  return { id: next, token: next + '.' + signature(next) };
+  return { id: next, token: next + '.' + signature(next), cookieName };
 }
 export async function mockChat(
   id: string,
   input: { message: string; locale: Locale; page: string },
 ) {
-  const route = routes.find((r) => r.path === input.page && r.section !== 'employers');
-  if (!route) throw Error('Unknown scope');
+  const route = routes.find((r) => r.path === input.page);
+  const bot = botForPage(input.page, input.locale);
+  if (!route || !bot) throw Error('Unknown scope');
   const s = store.sessions.get(id)!;
+  if (!s || s.bot !== bot) throw Error('Wrong bot session');
   if (s.busy || s.turns >= config.maxUserTurns) throw Error('Mock session limit');
   if (Date.now() - s.hour > 3600000) {
     s.hour = Date.now();
@@ -136,11 +144,16 @@ export async function mockChat(
       if (!limit.allowed) throw Error('Mock request limit');
     }
     const question = redact(input.message);
-    const sources = knowledge.sources as Source[];
+    const sources = sourcesFor(bot);
+    const safety = safetyReply(input.message, input.locale);
+    const handoff = safety ? null : sectionHandoff(bot, question, input.locale);
     const reply = checkedAnswer(
-      safetyReply(input.message, input.locale) ||
-        nearbyFacilityReply(input.message, input.locale, sources, s.history) ||
-        (await mockProvider.generate({
+      safety ||
+        handoff?.answer ||
+        (bot === 'careerSeekers'
+          ? nearbyFacilityReply(input.message, input.locale, sources, s.history)
+          : null) ||
+        (await (bot === 'employers' ? employerMockProvider : mockProvider).generate({
           message: question,
           locale: input.locale,
           sources,
@@ -151,6 +164,7 @@ export async function mockChat(
     );
     if (durable)
       await durable.saveTurn({
+        bot,
         id: randomUUID(),
         sessionId: id,
         sessionStartedAt: s.startedAt,
@@ -164,10 +178,11 @@ export async function mockChat(
       });
     s.history.push(
       { role: 'user', text: question },
-      { role: 'assistant', text: reply.paragraphs.join('\n\n') },
+      { role: 'assistant', text: redact(reply.paragraphs.join('\n\n')) },
     );
     if (store.rows.length >= 6000) throw Error('Mock log capacity');
     store.rows.push({
+      bot,
       session: id,
       at: new Date(at).toISOString(),
       expires: new Date(expiry(at)).toISOString(),
@@ -182,6 +197,7 @@ export async function mockChat(
     });
     return {
       ...reply,
+      links: safety ? [] : handoff?.links || employerLinks(bot),
       citations: reply.sourceIds.map((id) => {
         const source = sources.find((s) => s.id === id)!;
         return { label: source.title, href: source.path };
@@ -193,11 +209,15 @@ export async function mockChat(
     s.busy = false;
   }
 }
-export function mockReview(query = '') {
+export function mockReview(query = '', bot?: BotId) {
   prune();
   const term = query.slice(0, 200).toLowerCase();
   const rows = store.rows
-    .filter((r) => !term || r.question.toLowerCase().includes(term) || r.outcome.includes(term))
+    .filter(
+      (r) =>
+        (!bot || r.bot === bot) &&
+        (!term || r.question.toLowerCase().includes(term) || r.outcome.includes(term)),
+    )
     .slice(-200);
   const outcomes: Record<string, number> = {};
   for (const r of rows) outcomes[r.outcome] = (outcomes[r.outcome] || 0) + 1;

@@ -4,13 +4,14 @@ import { nearbyFacilityReply } from './facilities';
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
 import config from '@/content/chatbot/config.json';
-import knowledge from '@/content/chatbot/generated/knowledge.json';
+import { botForPage, sourcesFor, employerApproved } from './bots';
+import { sectionHandoff, employerLinks } from './handoffs';
 import routes from '@/content/routing/slug-map.json';
 import { anthropicTeamProvider } from './anthropic-server';
 import { teamTestingEnabled } from './team-config';
 import { chatStorage } from './storage-server';
 import { restTransport } from './storage';
-import { redact, type Source } from './policy';
+import { redact } from './policy';
 const headers = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 const schema = z
   .object({
@@ -48,23 +49,27 @@ export async function teamChat(request: Request) {
     }
     const body = Buffer.concat(chunks).toString('utf8');
     const input = schema.parse(JSON.parse(body));
-    const page = routes.find((r) => r.path === input.page && r.section !== 'employers');
+    const page = routes.find((r) => r.path === input.page);
     if (!page) throw Error();
+    const bot = botForPage(input.page, input.locale);
+    if (!bot || (bot === 'employers' && !employerApproved())) throw Error();
+    const sources = sourcesFor(bot);
+    const cookieName = bot === 'employers' ? 'ycna_chat_employers' : 'ycna_chat';
     const secret =
       process.env.CHAT_SESSION_SECRET ||
       (process.env.VERCEL_ENV === 'preview' ? process.env.CHAT_EVALUATION_KEY : '');
     if (!secret || secret.length < 40) throw Error();
     const mac = (s: string) =>
       createHmac('sha256', secret)
-        .update('chat-session:' + s)
+        .update((bot === 'employers' ? 'chat-session:employers:' : 'chat-session:') + s)
         .digest('hex');
     const token =
       request.headers
         .get('cookie')
         ?.split(';')
         .map((s) => s.trim())
-        .find((s) => s.startsWith('ycna_chat='))
-        ?.slice(10) || '';
+        .find((s) => s.startsWith(cookieName + '='))
+        ?.slice(cookieName.length + 1) || '';
     let [id, started, signature] = token.split('.');
     const now = Date.now();
     if (
@@ -94,7 +99,7 @@ export async function teamChat(request: Request) {
       !(await storage.consumeRateLimit(mac(id), 120)).allowed
     )
       return Response.json({ code: 'unavailable' }, { status: 429, headers });
-    const key = 'ycna:chat:preview:team-session:' + id;
+    const key = 'ycna:chat:preview:team-session:' + (bot === 'employers' ? 'employers:' : '') + id;
     if ((await send(['SET', key + ':lock', 'locked', 'NX', 'EX', 90])) !== 'OK')
       return Response.json({ code: 'unavailable' }, { status: 429, headers });
     try {
@@ -102,16 +107,22 @@ export async function teamChat(request: Request) {
       const history = historySchema.parse(typeof saved === 'string' ? JSON.parse(saved) : []);
       if (history.length >= config.maxUserTurns * 2) throw Error();
       const question = redact(input.message);
+      const safety = safetyReply(input.message, input.locale);
+      const handoff = safety ? null : sectionHandoff(bot, question, input.locale);
       const reply =
-        safetyReply(input.message, input.locale) ||
-        nearbyFacilityReply(input.message, input.locale, knowledge.sources as Source[], history) ||
-        (await anthropicTeamProvider().generate({
+        safety ||
+        handoff?.answer ||
+        (bot === 'careerSeekers'
+          ? nearbyFacilityReply(input.message, input.locale, sources, history)
+          : null) ||
+        (await anthropicTeamProvider(bot).generate({
           message: question,
           locale: input.locale,
-          sources: knowledge.sources as Source[],
+          sources,
           history,
         }));
       await storage.saveTurn({
+        bot,
         id: randomUUID(),
         sessionId: id,
         sessionStartedAt: Number(started),
@@ -131,15 +142,16 @@ export async function teamChat(request: Request) {
       return Response.json(
         {
           ...reply,
+          links: safety ? [] : handoff?.links || employerLinks(bot),
           citations: reply.sourceIds.map((sourceId) => {
-            const source = knowledge.sources.find((s) => s.id === sourceId)!;
+            const source = sources.find((s) => s.id === sourceId)!;
             return { label: source.title, href: source.path };
           }),
         },
         {
           headers: {
             ...headers,
-            'Set-Cookie': `ycna_chat=${id}.${started}.${signature}; HttpOnly; SameSite=Strict; Path=/api/chat; Max-Age=86400${url.protocol === 'https:' ? '; Secure' : ''}`,
+            'Set-Cookie': `${cookieName}=${id}.${started}.${signature}; HttpOnly; SameSite=Strict; Path=/api/chat; Max-Age=86400${url.protocol === 'https:' ? '; Secure' : ''}`,
           },
         },
       );

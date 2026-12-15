@@ -1,0 +1,45 @@
+{
+  "deployment": "https://yourcnastory-9qnc2fhk8-wallysabrias-projects.vercel.app",
+  "checks": [
+    {
+      "id": "employer-awards",
+      "bot": "employers",
+      "outcome": "answered",
+      "citations": [
+        "/cnap-awards/",
+        "/train-and-gain/",
+        "/faqs/",
+        "/contact-us/"
+      ],
+      "signedSession": true
+    },
+    {
+      "id": "employer-followup",
+      "bot": "employers",
+      "outcome": "answered",
+      "citations": [
+        "/cnap-awards/",
+        "/faqs/",
+        "/train-and-gain/",
+        "/contact-us/"
+      ],
+      "signedSession": true
+    },
+    {
+      "id": "employer-safety",
+      "bot": "employers",
+      "outcome": "handoff",
+      "citations": [],
+      "signedSession": true
+    },
+    {
+      "id": "career-finder",
+      "bot": "careerSeekers",
+      "outcome": "answered",
+      "citations": [
+        "/find-a-training-facility/"
+      ],
+      "signedSession": true
+    }
+  ]
+}

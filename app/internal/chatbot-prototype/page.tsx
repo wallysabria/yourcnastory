@@ -10,9 +10,11 @@ export const metadata = {
 export default async function Prototype({
   searchParams,
 }: {
-  searchParams: Promise<{ locale?: string }>;
+  searchParams: Promise<{ locale?: string; bot?: string }>;
 }) {
   if (!mockAuthorized((await headers()).get('x-chat-mock-key'))) notFound();
-  const locale = (await searchParams).locale === 'es' ? 'es' : 'en';
-  return <ChatPrototype locale={locale} />;
+  const query = await searchParams;
+  const bot = query.bot === 'employers' ? 'employers' : 'careerSeekers';
+  const locale = bot === 'employers' ? 'en' : query.locale === 'es' ? 'es' : 'en';
+  return <ChatPrototype locale={locale} bot={bot} />;
 }

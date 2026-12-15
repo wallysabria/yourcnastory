@@ -42,6 +42,7 @@ export function createAnthropicProvider(options: {
   apiKey: string;
   modelId: string;
   system: string;
+  bot?: 'careerSeekers' | 'employers';
   monthlyUsd: number;
   visitorContactEmail: string;
   ledger: Ledger;
@@ -70,10 +71,12 @@ export function createAnthropicProvider(options: {
           throw new ChatProviderError();
         const safety = safetyReply(input.message, input.locale);
         if (safety) return safety;
-        const retired = retiredBoardReply(input.message, input.locale, input.sources);
+        const retired = retiredBoardReply(input.message, input.locale, input.sources, options.bot);
         if (retired) return retired;
         const sources = input.sources.filter(
-          (s) => s.locale === input.locale && s.scope !== 'employers',
+          (s) =>
+            s.locale === input.locale &&
+            (options.bot === 'employers' ? s.scope === 'employers' : s.scope !== 'employers'),
         );
         if (!sources.length) throw new ChatProviderError();
         const schema = {

@@ -56,6 +56,7 @@ const identifier = z.uuid();
 const positive = z.number().int().positive().max(1_000_000_000_000);
 const turnInput = z
   .object({
+    bot: z.enum(['careerSeekers', 'employers']).optional(),
     id: identifier,
     sessionId: identifier,
     sessionStartedAt: z.number().int().positive(),
@@ -75,7 +76,10 @@ export const storageScripts = {
 if tonumber(ARGV[2]) <= ms then return 0 end
 local old = redis.call('GET', KEYS[1]); if old then if old == ARGV[1] then return 2 else return 0 end end
 redis.call('SET', KEYS[1], ARGV[1], 'PXAT', ARGV[2])
-redis.call('ZADD', KEYS[2], ARGV[3], ARGV[4]); redis.call('PEXPIREAT', KEYS[2], ARGV[2]); return 1`,
+redis.call('ZADD', KEYS[2], ARGV[3], ARGV[4]); redis.call('PEXPIREAT', KEYS[2], ARGV[2]);
+redis.call('ZADD', KEYS[3], ARGV[3], ARGV[4]);
+redis.call('ZREMRANGEBYSCORE',KEYS[3],'-inf',ms-31622400000)
+local ttl=redis.call('PTTL',KEYS[3]); if ttl < 0 or ms+ttl < tonumber(ARGV[2]) then redis.call('PEXPIREAT', KEYS[3], ARGV[2]) end; return 1`,
   rate: `local current = tonumber(redis.call('GET', KEYS[1]) or '0')
 if current >= tonumber(ARGV[1]) then return {0,current,redis.call('TTL',KEYS[1])} end
 local count=redis.call('INCR',KEYS[1]); if count == 1 then redis.call('EXPIRE',KEYS[1],ARGV[2]) end
@@ -119,6 +123,7 @@ export class UpstashChatStorage {
     if (parsed.sessionStartedAt > now || expiresAt <= now) throw new ChatStorageError();
     const record = {
       ...parsed,
+      bot: parsed.bot || 'careerSeekers',
       question: redact(parsed.question),
       answer: redact(parsed.answer),
       at: now,
@@ -126,7 +131,11 @@ export class UpstashChatStorage {
     };
     const result = await this.eval(
       storageScripts.save,
-      [this.key('turn', parsed.id), this.key('session', parsed.sessionId)],
+      [
+        this.key('turn', parsed.id),
+        this.key('session', parsed.sessionId),
+        this.key('review', 'turns'),
+      ],
       [JSON.stringify(record), expiresAt, now, parsed.id],
     );
     if (result !== 1 && result !== 2) throw new ChatStorageError();
@@ -144,6 +153,18 @@ export class UpstashChatStorage {
     } catch {
       throw new ChatStorageError();
     }
+  }
+  async recentTurns(limit = 250) {
+    z.number().int().min(1).max(250).parse(limit);
+    const ids = z
+      .array(identifier)
+      .max(250)
+      .parse(await this.send(['ZREVRANGE', this.key('review', 'turns'), 0, limit - 1]));
+    const rows = [];
+    for (let i = 0; i < ids.length; i += 10) {
+      rows.push(...(await Promise.all(ids.slice(i, i + 10).map((id) => this.readTurn(id)))));
+    }
+    return rows.filter((r) => r !== null);
   }
   async timeToLive(id: string) {
     identifier.parse(id);

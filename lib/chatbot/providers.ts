@@ -65,3 +65,35 @@ export const providers: Record<string, Provider> = {
     },
   },
 };
+
+/** Employer structural test double; never a model-quality result. */
+export const employerMockProvider: Provider = {
+  name: 'mock',
+  async generate({ locale, sources, message }) {
+    const page = /award/i.test(message)
+      ? '/cnap-awards/'
+      : /cusp/i.test(message)
+        ? '/cusp-upskilling/'
+        : /advisor|contact|apply/i.test(message)
+          ? '/train-and-gain/'
+          : '/employers/';
+    const source = sources.find(
+      (s) => s.path === page && s.scope === 'employers' && s.locale === 'en',
+    );
+    if (!source) throw Error('Missing Employer mock source');
+    return {
+      locale,
+      paragraphs: [
+        source.text
+          .split('\n')
+          .filter((t) => t.length > 45)
+          .slice(0, 2)
+          .join(' ')
+          .slice(0, 900) || source.title,
+      ],
+      sourceIds: [source.id],
+      outcome: 'partial',
+      suggestions: false,
+    };
+  },
+};

@@ -1,0 +1,6 @@
+{
+  "month": "2026-12",
+  "sharedCapUsd": 150,
+  "sharedReservedAndSpentUsd": 13.182081,
+  "includes": "Both bots and all testing; meter includes unsettled reservations, not a provider invoice."
+}

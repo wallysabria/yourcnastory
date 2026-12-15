@@ -1,3 +1,4 @@
+import { botForPage } from '@/lib/chatbot/bots';
 import { teamTestingEnabled } from '@/lib/chatbot/team-config';
 import { teamChat } from '@/lib/chatbot/team-runtime';
 import {
@@ -39,12 +40,14 @@ export async function POST(request: Request) {
       return Response.json({ code: 'unavailable' }, { status: 413, headers });
     const parsed = requestSchema.safeParse(JSON.parse(text));
     if (!parsed.success) return Response.json({ code: 'unavailable' }, { status: 400, headers });
-    const session = sessionFor(request.headers.get('cookie'));
+    const bot = botForPage(parsed.data.page, parsed.data.locale);
+    if (!bot) return Response.json({ code: 'unavailable' }, { status: 400, headers });
+    const session = sessionFor(request.headers.get('cookie'), bot);
     const reply = await mockChat(session.id, parsed.data);
     return Response.json(reply, {
       headers: {
         ...headers,
-        'Set-Cookie': `ycna_chat_mock=${session.token}; HttpOnly; SameSite=Strict; Path=/api/chat/; Max-Age=86400${new URL(request.url).protocol === 'https:' ? '; Secure' : ''}`,
+        'Set-Cookie': `${session.cookieName}=${session.token}; HttpOnly; SameSite=Strict; Path=/api/chat/; Max-Age=86400${new URL(request.url).protocol === 'https:' ? '; Secure' : ''}`,
       },
     });
   } catch {

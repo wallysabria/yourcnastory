@@ -7,6 +7,7 @@ tests/*
 !tests/chatbot/
 tests/chatbot/*
 !tests/chatbot/regression.json
+!tests/chatbot/employers-draft.json
 .env*
 node_modules/
 .next/
