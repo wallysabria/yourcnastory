@@ -1,0 +1,26 @@
+{
+  "title": "Your CNAP Assistant",
+  "greeting": "Have Questions? Chat with us!",
+  "open": "Open chat",
+  "close": "Close chat",
+  "dismiss": "Dismiss greeting",
+  "send": "Send",
+  "input": "Your question",
+  "notice": "Chats are logged. Please do not share personal information.",
+  "privacy": "Privacy policy",
+  "mock": "Private mock prototype — not a live AI answer. Do not enter personal information.",
+  "unavailable": "The assistant is temporarily unavailable. Please contact info@yourcnastory.org.",
+  "unclear": "I didn’t quite catch that. Try one of these questions, or contact info@yourcnastory.org for help.",
+  "handoff": "I can help with CNAP information for employers and facility administrators. For personal assistance, contact info@yourcnastory.org.",
+  "next": "Explore the related page below or choose another question.",
+  "questions": [
+    "How can CNAP help our facility?",
+    "What financial awards are available?",
+    "How do we establish an Earn and Learn program?",
+    "What is CUSP?",
+    "How do I contact a program advisor?"
+  ],
+  "advisor": "Connect with a program advisor",
+  "contact": "Contact Us",
+  "careerHandoff": "For help starting your own CNA career or finding training, visit the Career Seekers section. For personal assistance, contact info@yourcnastory.org."
+}

@@ -1,23 +1,27 @@
 'use client';
 import { useRef, useState, useSyncExternalStore } from 'react';
-import ui from '@/content/chatbot/ui.json';
+import { uiFor } from '@/lib/chatbot/bot-ui';
+import type { BotId } from '@/lib/chatbot/bots';
 import type { Locale } from '@/lib/chatbot/policy';
 type Reply = {
   paragraphs: string[];
   citations: { label: string; href: string }[];
   suggestions: boolean;
   outcome?: string;
+  links?: { label: string; href: string }[];
 };
 export function ChatPrototype({
   locale,
   page,
   standalone = true,
+  bot = 'careerSeekers',
 }: {
   locale: Locale;
   page?: string;
   standalone?: boolean;
+  bot?: BotId;
 }) {
-  const t = ui[locale];
+  const t = uiFor(bot, locale);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const greeting = useSyncExternalStore(
@@ -43,7 +47,13 @@ export function ChatPrototype({
         body: JSON.stringify({
           message: question,
           locale,
-          page: page || (locale === 'es' ? '/es/aspirantes/' : '/career-seekers/'),
+          page:
+            page ||
+            (bot === 'employers'
+              ? '/employers/'
+              : locale === 'es'
+                ? '/es/aspirantes/'
+                : '/career-seekers/'),
         }),
       });
       if (response.ok) reply = await response.json();
@@ -152,7 +162,7 @@ export function ChatPrototype({
                   {p}
                 </p>
               ))}
-              {r.reply.citations.map((c) => (
+              {[...r.reply.citations, ...(r.reply.links || [])].map((c) => (
                 <p key={c.href}>
                   <a href={c.href}>{c.label}</a>
                 </p>

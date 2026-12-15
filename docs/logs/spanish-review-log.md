@@ -400,3 +400,9 @@ New interface strings supporting the owner-requested ZIP search (page copy uncha
 ## 2026-12-15 - Feedback tracker 3, Spanish row 17
 
 Owner-approved removal of discontinued program hyperlink: retained its exact Spanish text as plain text. No Spanish wording changed or added. Spanish row 20 retains both existing graphics with corrected responsive sizing.
+
+
+## 2026-12-15 - Career Seekers handoff to Employers
+
+New chatbot interface wording (English-only Employer destination): Para obtener información sobre CNAP para empleadores y administradores de centros, visita la sección Employers, disponible en inglés. Para asistencia personal, escribe a info@yourcnastory.org.
+No Spanish page copy changed.

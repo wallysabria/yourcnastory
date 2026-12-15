@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "suggestedQuestions": 5,
+      "axeViolations": 0,
+      "sectionHandoffs": true,
+      "separateCookies": true,
+      "piiRedacted": true,
+      "reviewLoginFilterLogout": true,
+      "crossOriginLoginRejected": true
+    },
+    {
+      "width": 390,
+      "suggestedQuestions": 5,
+      "axeViolations": 0,
+      "sectionHandoffs": true,
+      "separateCookies": true,
+      "piiRedacted": true,
+      "reviewLoginFilterLogout": true,
+      "crossOriginLoginRejected": true
+    }
+  ],
+  "paidModelCalls": 0
+}

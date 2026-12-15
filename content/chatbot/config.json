@@ -22,17 +22,36 @@
     "employers": {
       "enabled": false,
       "sourceSection": "employers",
-      "systemPrompt": "",
+      "systemPrompt": "content/chatbot/employer-system.md",
       "sources": [],
-      "pages": [],
+      "pages": [
+        "/cna-certifications/",
+        "/employer-resources/",
+        "/cnap-awards/",
+        "/faqs/",
+        "/cusp-upskilling/",
+        "/employers/",
+        "/train-and-gain/",
+        "/advocate/",
+        "/contact-us/"
+      ],
       "suggestedQuestions": {
-        "en": [],
-        "es": []
+        "en": [
+          "How can CNAP help our facility?",
+          "What financial awards are available?",
+          "How do we establish an Earn and Learn program?",
+          "What is CUSP?",
+          "How do I contact a program advisor?"
+        ]
       },
       "ui": {
-        "en": {},
-        "es": {}
-      }
+        "en": {}
+      },
+      "promptApproved": false,
+      "evaluationApproved": false,
+      "handoffPath": "/train-and-gain/#contact_form",
+      "contactPath": "/contact-us/",
+      "testSetApproved": false
     }
   },
   "billing": {

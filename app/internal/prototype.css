@@ -167,3 +167,27 @@ a {
     transition: none !important;
   }
 }
+
+.chat-review {
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 24px;
+}
+.chat-review article {
+  border-top: 1px solid #cad8e4;
+  padding: 18px 0;
+}
+.chat-review form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.chat-review input,
+.chat-review select {
+  max-width: 100%;
+  padding: 10px;
+}
+.chat-review pre {
+  white-space: pre-wrap;
+}

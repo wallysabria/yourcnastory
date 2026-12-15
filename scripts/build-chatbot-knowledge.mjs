@@ -95,3 +95,5 @@ console.log(
     employerSources: 0,
   }),
 );
+
+await import('./build-employer-chatbot-knowledge.mjs');

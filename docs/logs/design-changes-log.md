@@ -223,3 +223,8 @@ Chat-window titles updated to owner-supplied "Your CNAP Assistant" / "Tu Asisten
 ## 2026-12-15 - Feedback tracker 3 timeline proportions
 
 Status: approved (owner requested proceeding). EN row 32 / ES row 20: correct timeline image dimensions and prevent stretching/upscaling at desktop and mobile sizes. Existing artwork retained. English source is 960 by 540; no sharper replacement is fabricated.
+
+
+## 2026-12-15 - Employer chatbot (approved plan)
+
+Owner approved the Employer chatbot plan: reuse the existing launcher/dialog on English Employer pages, with Employer suggested questions and advisor/contact links. Mock prototype prepared; activation remains gated pending prompt/test approval and real-model results.
