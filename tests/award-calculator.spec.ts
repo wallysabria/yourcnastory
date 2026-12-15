@@ -1,3 +1,6 @@
+import originalPage from '../content/pages/train-and-gain.json' with { type: 'json' };
+import altPage from '../content/experiments/train-and-gain-alt-1.json' with { type: 'json' };
+import { routeAt, renderableRoutes, renderableReviewVersions, canRender } from '../lib/routing';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { calculateAwards, initialInput, wholeQuantity } from '../lib/award-calculator';
@@ -46,7 +49,7 @@ test('itemized awards handle separate quantities, supervisor limit, and inactive
 for (const width of [1440, 390, 320])
   test(`guided calculator, back/edit/reset, and accessibility at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
-    await page.goto('/train-and-gain/');
+    await page.goto('/train-and-gain-alt-1/');
     const decline = page.getByRole('button', { name: 'Decline all optional tools', exact: true });
     await decline.waitFor();
     await decline.click();
@@ -98,3 +101,31 @@ for (const width of [1440, 390, 320])
     await finder.getByRole('button', { name: 'Start again' }).click();
     await expect(finder.getByRole('button', { name: 'Next', exact: false })).toBeDisabled();
   });
+
+test('alt-1 stays separate from the original and public discovery', async ({ page, request }) => {
+  await page.goto('/train-and-gain/');
+  await expect(page.locator('#award-calculator')).toHaveCount(0);
+  await page.goto('/train-and-gain-alt-1/');
+  await expect(page.locator('#award-calculator')).toHaveCount(1);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://yourcnastory.org/train-and-gain/',
+  );
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  await expect(page.locator('.language-menu')).toHaveCount(0);
+  const html = await request.get('/train-and-gain-alt-1/');
+  expect(html.headers()['x-robots-tag']).toContain('noindex');
+  const sitemap = await request.get('/sitemaps/en.xml');
+  expect(await sitemap.text()).not.toContain('/train-and-gain-alt-1/');
+});
+
+test('alt-1 snapshots original content without changing canonical route inventory', () => {
+  expect(altPage.blocks).toEqual(originalPage.blocks);
+  expect(altPage.routeId).toBe('/train-and-gain-alt-1/');
+  expect(originalPage.routeId).toBe('/train-and-gain/');
+  expect(renderableRoutes().some((r) => r.path === '/train-and-gain-alt-1/')).toBe(false);
+  expect(renderableReviewVersions().some((r) => r.path === '/train-and-gain-alt-1/')).toBe(true);
+  expect(canRender(routeAt('/train-and-gain-alt-1/')!, false)).toBe(false);
+  expect(routeAt('/train-and-gain-alt-1/')?.section).toBe('employers');
+});

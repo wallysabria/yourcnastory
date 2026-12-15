@@ -1,3 +1,4 @@
+import trainAndGainAlt1 from '../content/experiments/train-and-gain-alt-1.json' with { type: 'json' };
 import { pageSchema } from './content-schema';
 import page0 from '../content/pages/careerpaths--careers-in-certified-nurse-assistant.json' with { type: 'json' };
 import page1 from '../content/pages/careerpaths--careers-in-nursing.json' with { type: 'json' };
@@ -53,6 +54,7 @@ import page50 from '../content/pages/es--carreras-en-demanda.json' with { type: 
 import page51 from '../content/pages/es--vocacion.json' with { type: 'json' };
 import page52 from '../content/pages/contact-us.json' with { type: 'json' };
 const pages: Record<string, unknown> = {
+  '/train-and-gain-alt-1/': trainAndGainAlt1,
   '/careerpaths/careers-in-certified-nurse-assistant/': page0,
   '/careerpaths/careers-in-nursing/': page1,
   '/careerpaths/careers-in-support-services/': page2,

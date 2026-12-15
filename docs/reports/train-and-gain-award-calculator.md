@@ -23,3 +23,10 @@ UI text and rates: content/ui/award-calculator.json. Calculation: lib/award-calc
 ## Pending
 
 Owner review of prototype. Advisor Line, calendar/booking integration, other page refresh elements and deployment to the shared public review site remain separate work.
+
+
+## Owner correction: alt-1, 2026-12-15
+
+The prototype now lives at /train-and-gain-alt-1/, backed by an independent snapshot under content/experiments/. Original /train-and-gain/ has no calculator and retains its original page JSON, layout and menu destinations. Shared layout styles are reused without editing the original data. Review-version routing is separate from public route/sitemap/search/chatbot knowledge manifests. Alt-1 has permanent noindex metadata and X-Robots-Tag (including after launch), canonical to the original, English-only Employer header and original Employer chatbot context. No booking/phone additions. Future alt-1 content edits should modify its independent content snapshot, not the original page.
+
+Alt-1 verification: production build passed (71 generated pages); lint and formatting passed; calculator browser/arithmetic/isolation suite 6/6 passed. Separate-route checks cover original calculator absence, alt calculator presence, English-only menu, canonical/noindex metadata and headers, sitemap exclusion, independent snapshot equality at creation and Employer gating. git diff origin/main for original Train and Gain JSON and layout/metrics/style-bundle data returned no changes.

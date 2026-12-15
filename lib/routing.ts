@@ -1,3 +1,4 @@
+import reviewVersions from '@/content/routing/review-versions.json' with { type: 'json' };
 import employerRelease from '@/content/routing/employer-release.json' with { type: 'json' };
 import source from '@/content/routing/slug-map.json' with { type: 'json' };
 import reserved from '@/content/routing/reserved-routes.json' with { type: 'json' };
@@ -9,8 +10,32 @@ export const employersEnabled =
 export function normalizePath(path: string): string {
   return path === '/' ? '/' : path.replace(/\/$/, '') + '/';
 }
+export function reviewVersionFor(path: string) {
+  return reviewVersions.find((version) => version.path === normalizePath(path));
+}
 export function routeAt(path: string): RouteRecord | undefined {
-  return routes.find((route) => route.path === normalizePath(path));
+  const normalized = normalizePath(path);
+  const version = reviewVersionFor(normalized);
+  const route = routes.find((route) => route.path === (version?.sourcePath || normalized));
+  if (!version || !route) return route;
+  return {
+    ...route,
+    id: version.path,
+    path: version.path,
+    counterpart: null,
+    metadata: route.metadata
+      ? {
+          ...route.metadata,
+          title: route.metadata.title + ' — ' + version.label,
+          robots: 'noindex, nofollow',
+        }
+      : null,
+  };
+}
+export function renderableReviewVersions(): RouteRecord[] {
+  return reviewVersions
+    .map((version) => routeAt(version.path)!)
+    .filter((route) => canRender(route));
 }
 export function routeFor(id: string, locale: Locale): RouteRecord | undefined {
   return routes.find((route) => route.id === id && route.locale === locale);
@@ -21,7 +46,9 @@ export function counterpartFor(route: RouteRecord): RouteRecord | undefined {
 export function canRender(route: RouteRecord, enabled = employersEnabled): boolean {
   return (
     route.section !== 'employers' ||
-    (enabled && route.locale === 'en' && employerRelease.approved.includes(route.path))
+    (enabled &&
+      route.locale === 'en' &&
+      employerRelease.approved.includes(reviewVersionFor(route.path)?.sourcePath || route.path))
   );
 }
 export function renderableRoutes(): RouteRecord[] {
