@@ -248,3 +248,7 @@ Owner clarified: use original Train and Gain background and shared site logo/nav
 
 ### 2026-12-15 — restore lower alt-1 calculator — approved
 Owner explicitly requested duplicating the calculator: retain the header widget and restore the full block after the Earn and Learn introductory content. Separate instance IDs keep fields, eligibility descriptions and radio groups associated correctly. Both calculators work independently. Original Train and Gain remains unchanged.
+
+
+## 2026-12-16 — CUSP course summary — approved
+Owner-approved Tracker 5 addition: two compact, accessible CNA/Supervisor tables in the existing Micro-Certification/Training accordion, using current CUSP colors and spacing. Benefit: make time/cost comparison easy to scan. New duration FAQ uses existing accordion presentation. No broader layout or navigation changes.

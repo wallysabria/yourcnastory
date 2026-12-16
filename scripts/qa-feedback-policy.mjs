@@ -1,6 +1,77 @@
+import cuspCourses from '../content/employers/cusp-courses.json' with { type: 'json' };
 // Owner-approved feedback tracker changes, 2026-12-01. Shared by extraction and parity.
 export function applyQaFeedback($, main, path) {
   const es = path.startsWith('/es/');
+  // Tracker 5, Employer rows 34–35; owner confirmed Level IV supervisor cost $359.
+  const safe = (value) =>
+    String(value)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+  if (path === '/cusp-upskilling/') {
+    const intro = main
+      .find('.the7-e-tab-content')
+      .filter((_, el) => $(el).text().includes('Micro-certification modules are provided'))
+      .first();
+    if (intro.length && !intro.find('.qa-cusp-course-summary').length) {
+      const tables = cuspCourses.groups
+        .map(
+          (group) =>
+            '<table><caption>' +
+            safe(group.title) +
+            '</caption><thead><tr>' +
+            cuspCourses.headers
+              .map((header) => '<th scope="col">' + safe(header) + '</th>')
+              .join('') +
+            '</tr></thead><tbody>' +
+            group.courses
+              .map(
+                (course) =>
+                  '<tr><th scope="row">' +
+                  safe(course.level) +
+                  '</th><td>' +
+                  course.hours +
+                  (course.hours === 1 ? ' hour' : ' hours') +
+                  '</td><td>$' +
+                  course.cost +
+                  '</td></tr>',
+              )
+              .join('') +
+            '</tbody></table>',
+        )
+        .join('');
+      intro.append('<div class="qa-cusp-course-summary">' + tables + '</div>');
+    }
+  }
+  if (path === '/faqs/' && !main.find('.qa-cusp-duration-faq').length) {
+    const last = main
+      .find('.elementor-accordion-title')
+      .filter(
+        (_, el) =>
+          $(el).text().trim() === 'What is CARES Healthcare Interactive, and what do they do?',
+      )
+      .closest('.elementor-accordion-item');
+    if (last.length) {
+      const item = last.clone().addClass('qa-cusp-duration-faq');
+      item.find('[data-qa-key]').addBack('[data-qa-key]').removeAttr('data-qa-key');
+      item
+        .find('.elementor-tab-title')
+        .attr('id', 'elementor-tab-title-cusp-duration')
+        .attr('aria-controls', 'elementor-tab-content-cusp-duration');
+      item.find('.elementor-accordion-title').text(cuspCourses.durationQuestion);
+      item
+        .find('.elementor-tab-content')
+        .attr('id', 'elementor-tab-content-cusp-duration')
+        .attr('aria-labelledby', 'elementor-tab-title-cusp-duration')
+        .html(
+          '<ul>' +
+            cuspCourses.durationAnswers.map((answer) => '<li>' + safe(answer) + '</li>').join('') +
+            '</ul>',
+        );
+      last.after(item);
+    }
+  }
   const replacements = [
     ['Both requre professional degrees.', 'Both require professional degrees.'],
     [
@@ -286,10 +357,12 @@ export function applyQaFeedback($, main, path) {
       '/es/carreras/carreras-en-servicios-sociales/',
     ].includes(path)
   ) {
-    main.find('a[href*="Social-Services-Designee-Certification-Program"], a[href*="SSDONLINE3"]').each((_, e) => {
-      const a = $(e);
-      a.replaceWith($('<span>').append(a.contents()));
-    });
+    main
+      .find('a[href*="Social-Services-Designee-Certification-Program"], a[href*="SSDONLINE3"]')
+      .each((_, e) => {
+        const a = $(e);
+        a.replaceWith($('<span>').append(a.contents()));
+      });
   }
   // Tracker 3, EN 32 / ES 20: match intrinsic image dimensions, never stretch/upscale.
   if (['/certified-nurse-assistant-program/', '/es/programa-cna/'].includes(path)) {

@@ -1,0 +1,51 @@
+{
+  "groups": [
+    {
+      "title": "CNA Modules",
+      "courses": [
+        {
+          "level": "Level II (Preceptor)",
+          "hours": 3,
+          "cost": 99
+        },
+        {
+          "level": "Level III (RNA)",
+          "hours": 16,
+          "cost": 149
+        },
+        {
+          "level": "Level IV (Dementia or Behavioral Health Specialty)",
+          "hours": 8,
+          "cost": 159
+        }
+      ]
+    },
+    {
+      "title": "Supervisor Modules",
+      "courses": [
+        {
+          "level": "Level II (Preceptor)",
+          "hours": 1,
+          "cost": 99
+        },
+        {
+          "level": "Level III (RNA)",
+          "hours": 1,
+          "cost": 99
+        },
+        {
+          "level": "Level IV (Dementia or Behavioral Health Specialty)",
+          "hours": 8,
+          "cost": 359
+        }
+      ]
+    }
+  ],
+  "headers": ["Course", "Duration", "Cost"],
+  "durationQuestion": "How long do the various upskilling courses take for both students and instructors?",
+  "durationAnswers": [
+    "Level II (Preceptor): 3 hours for CNAs and 1 hour for Supervisors",
+    "Level III (RNA): 16 hours for CNAs and 1 hour for Supervisors",
+    "Level IV (Dementia or Behavioral Health Specialty): 8 hours for CNAs and 8 hours for Supervisors"
+  ]
+}

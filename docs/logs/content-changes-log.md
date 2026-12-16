@@ -165,3 +165,7 @@ The remaining Employer menu CNA Training Providers link now leads to the existin
 
 ## 2026-12-15 — Tracker 4, EN/ES row 16 — approved
 Removed remaining Certifications-list links to CAHF session SSDONLINE3 on /careerpaths/careers-in-social-services/ and /es/carreras/carreras-en-servicios-sociales/. Kept the exact link wording as plain text. Earlier cleanup removed the descriptive body-copy URL but missed this event-URL variant. Shared extraction/parity policy now handles both variants, preventing reintroduction. Owner approved proceeding after the all-worksheet review. No page URL, anchor, form, or other content changed.
+
+
+## 2026-12-16 — Tracker 5, Employer rows 34–35 — approved
+Owner approved CNA/supervisor course time-and-cost summary in the CUSP Micro-Certification/Training introduction, and a final course-duration question in the Employer FAQ CUSP section. Owner explicitly corrected Level IV supervisor cost from workbook $35 to $359. CNA II: 3h/$99; III: 16h/$149; IV: 8h/$159. Supervisor II: 1h/$99; III: 1h/$99; IV: 8h/$359. FAQ answers use the same durations. Existing detail copy and cost FAQ retained.

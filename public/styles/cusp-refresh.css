@@ -479,3 +479,14 @@
     gap: 24px;
   }
 }
+
+
+/* Tracker 5: owner-approved course duration/cost summary within the introduction. */
+.cusp-refresh #main .qa-cusp-course-summary { margin-top:24px; }
+.cusp-refresh #main .qa-cusp-course-summary table {width:100%;table-layout:fixed;border-collapse:collapse;margin:0 0 24px;color:var(--cusp-ink);font-size:15px;line-height:1.6;}
+.cusp-refresh #main .qa-cusp-course-summary caption {text-align:left;color:var(--cusp-blue);font-size:18px;font-weight:700;padding:12px 0;}
+.cusp-refresh #main .qa-cusp-course-summary th,.cusp-refresh #main .qa-cusp-course-summary td {border:1px solid var(--cusp-border);padding:12px 14px;text-align:left;vertical-align:top;overflow-wrap:break-word;}
+.cusp-refresh #main .qa-cusp-course-summary thead th {background:var(--cusp-pale);font-weight:700;}
+.cusp-refresh #main .qa-cusp-course-summary th:first-child {width:60%;}
+.cusp-refresh #main .qa-cusp-course-summary tbody th {font-weight:500;}
+@media(max-width:600px){.cusp-refresh #main .qa-cusp-course-summary table {font-size:13px;}.cusp-refresh #main .qa-cusp-course-summary th,.cusp-refresh #main .qa-cusp-course-summary td {padding:10px 8px;}.cusp-refresh #main .qa-cusp-course-summary th:first-child {width:52%;}}

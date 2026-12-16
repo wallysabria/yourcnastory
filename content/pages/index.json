@@ -249,13 +249,13 @@
     "path": "/faqs/",
     "file": "content/pages/faqs.json",
     "locale": "en",
-    "sha256": "aaa6c63a6ed278b94455fd60be8b8102a03852de119ba4e0327bcfb8d4052d9d"
+    "sha256": "7b66bf48e5c581d8df1db57ade37404fe651ffc46baf6df33d284331f9ad7ade"
   },
   {
     "path": "/cusp-upskilling/",
     "file": "content/pages/cusp-upskilling.json",
     "locale": "en",
-    "sha256": "ae219d326a6e25d1965ac7a3f19fb4c23899c06fe9b19485c8ce11b507d550eb"
+    "sha256": "06f45774e5b7b3a2c1810a31e28ed2a15bfb4664d9ca566c3b7b56d931f1a724"
   },
   {
     "path": "/employers/",
