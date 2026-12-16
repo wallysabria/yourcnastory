@@ -1,3 +1,4 @@
+import cuspCourses from '../content/employers/cusp-courses.json' with { type: 'json' };
 import { test, expect } from '@playwright/test';
 import { routeAt } from '../lib/routing';
 import { metadataFor } from '../lib/metadata';
@@ -246,3 +247,56 @@ test('round 3 discontinued links and removed webinar supporting content are abse
     ),
   ).toHaveCount(0);
 });
+
+for (const width of [1440, 390])
+  test(`round 5 CUSP course summary and final duration FAQ at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto('/cusp-upskilling/');
+    await page.getByRole('button', { name: 'Decline all optional tools', exact: true }).click();
+    const intro = page.locator('.cusp-level-card').first();
+    await expect(intro.locator('summary')).toContainText('CNA Micro-Certification/Training');
+    const summary = intro.locator('.qa-cusp-course-summary');
+    await expect(summary).toBeVisible();
+    await expect(summary.locator('table')).toHaveCount(2);
+    for (let i = 0; i < 2; i++) {
+      const table = summary.locator('table').nth(i);
+      await expect(table.locator('caption')).toHaveText(cuspCourses.groups[i].title);
+      await expect(table.locator('tbody tr')).toHaveCount(3);
+      for (let j = 0; j < 3; j++) {
+        const course = cuspCourses.groups[i].courses[j];
+        await expect(table.locator('tbody tr').nth(j)).toHaveText(
+          course.level +
+            course.hours +
+            (course.hours === 1 ? ' hour' : ' hours') +
+            '$' +
+            course.cost,
+        );
+      }
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    );
+    await summary.screenshot({
+      path: `docs/evidence/qa-feedback-round-05/cusp-summary-${width}.png`,
+    });
+    await page.goto('/faqs/');
+    const faq = page.locator('.qa-cusp-duration-faq');
+    const button = faq.getByRole('button', { name: cuspCourses.durationQuestion });
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await button.focus();
+    await button.press('Enter');
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(faq.getByRole('region')).toBeVisible();
+    await expect(faq.locator('li')).toHaveText(cuspCourses.durationAnswers);
+    expect(await faq.evaluate((e) => e.parentElement?.lastElementChild === e)).toBe(true);
+    const allIds = await page
+      .locator('[id]')
+      .evaluateAll((es) => es.map((e) => e.id).filter((id) => id.includes('cusp-duration')));
+    expect(new Set(allIds).size).toBe(allIds.length);
+    await faq.screenshot({
+      path: `docs/evidence/qa-feedback-round-05/cusp-duration-faq-${width}.png`,
+    });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    );
+  });
