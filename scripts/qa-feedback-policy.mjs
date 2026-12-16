@@ -279,14 +279,14 @@ export function applyQaFeedback($, main, path) {
       const cell = $(e).closest('.wf-cell, .dt-owl-item-wrap');
       if (cell.length) cell.remove();
     });
-  // Tracker 3, EN/ES row 17: keep wording, unlink discontinued certification.
+  // Tracker 3 row 17 / Tracker 4 row 16: keep wording; unlink body and certification-list URL variants.
   if (
     [
       '/careerpaths/careers-in-social-services/',
       '/es/carreras/carreras-en-servicios-sociales/',
     ].includes(path)
   ) {
-    main.find('a[href*="Social-Services-Designee-Certification-Program"]').each((_, e) => {
+    main.find('a[href*="Social-Services-Designee-Certification-Program"], a[href*="SSDONLINE3"]').each((_, e) => {
       const a = $(e);
       a.replaceWith($('<span>').append(a.contents()));
     });

@@ -406,3 +406,7 @@ Owner-approved removal of discontinued program hyperlink: retained its exact Spa
 
 New chatbot interface wording (English-only Employer destination): Para obtener información sobre CNAP para empleadores y administradores de centros, visita la sección Employers, disponible en inglés. Para asistencia personal, escribe a info@yourcnastory.org.
 No Spanish page copy changed.
+
+
+## 2026-12-15 — Tracker 4 row 16 — approved link removal
+/es/carreras/carreras-en-servicios-sociales/: removed remaining SSDONLINE3 hyperlink from “Social Services Designee Certification” in the Certifications list. Exact wording retained as plain text; no Spanish string edited or added. Owner approved proceeding in chat.
