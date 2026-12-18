@@ -252,3 +252,7 @@ Owner explicitly requested duplicating the calculator: retain the header widget 
 
 ## 2026-12-16 — CUSP course summary — approved
 Owner-approved Tracker 5 addition: two compact, accessible CNA/Supervisor tables in the existing Micro-Certification/Training accordion, using current CUSP colors and spacing. Benefit: make time/cost comparison easy to scan. New duration FAQ uses existing accordion presentation. No broader layout or navigation changes.
+
+
+## Tracker 6 — timeline and finder notice — approved
+Owner approved English row 7 wider timeline container without stretching/upscaling its original graphic, and row 8 moving the existing finder contact/availability notice above filters in a prominent blue callout. Responsive layout retained. Spanish copy and finder presentation unchanged.

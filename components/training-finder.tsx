@@ -135,6 +135,11 @@ export function TrainingFinder({ locale, facilities }: { locale: Locale; facilit
           <p className="finder-eyebrow">{text.eyebrow}</p>
           <p>{text.intro}</p>
         </div>
+        {locale === 'en' && (
+          <p className="finder-notice finder-notice-prominent" role="note">
+            {text.notice}
+          </p>
+        )}
         <form className="finder-form" onSubmit={search} aria-label={text.title} aria-busy={busy}>
           <div className="finder-primary">
             <div className="finder-field">
@@ -406,7 +411,7 @@ export function TrainingFinder({ locale, facilities }: { locale: Locale; facilit
             </button>
           )}
         </div>
-        <p className="finder-notice">{text.notice}</p>
+        {locale !== 'en' && <p className="finder-notice">{text.notice}</p>}
         <noscript>
           <p>{text.noScript}</p>
         </noscript>
