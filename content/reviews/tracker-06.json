@@ -1,0 +1,50 @@
+{
+  "replacements": {
+    "/certified-nurse-assistant-program/": [
+      [
+        "As you progress, you’ll not only gain new certifications and skills, but also enjoy the financial rewards that come with each level of accomplishment",
+        "As you progress, you’ll gain new certifications and skills with each level of accomplishment"
+      ]
+    ],
+    "/frequently-asked-questions/": [
+      [
+        "Absolutely! CNAs employed by companies providing upskilling programs can enrich their knowledge and skill set while advancing through CNA levels I-IV, including new titles and incremental wage increases.",
+        "Absolutely! CNAs employed by companies providing upskilling programs can enrich their knowledge and skill set by advancing through CNA levels I-IV."
+      ],
+      ["The duration to become a CNA typically takes 12-14 weeks.", ""]
+    ],
+    "/careerpaths/careers-in-nursing/": [["MDA Coordinator", "MDS Coordinator"]],
+    "/careerpaths/careers-in-administration/": [
+      [
+        "regardless of whether he or she has an ownership interest",
+        "regardless of whether they have an ownership interest"
+      ]
+    ],
+    "/careerpaths/careers-in-support-services/": [
+      [
+        "DTRs are versatile employees who have been trained i nboth food service and clinical aspects of nutrition management and care.",
+        "Dietitians and Nutritionists are versatile employees who have been trained in both food service and clinical aspects of nutrition management and care."
+      ]
+    ],
+    "/employers/": [
+      ["CNAPs reputation", "CNAP's reputation"],
+      [
+        "The goal of CUSP is to increase and retain the CNA workforce in the long-term care sector by instituting professional recognition of standardized advanced education and training levels, with statewide job titles and incremental financial awards for mastery of duties and wisdom gained.",
+        "The goal of CUSP is to increase and retain the CNA workforce in the long-term care sector by instituting professional recognition of standardized advanced education and training levels, with statewide job titles for mastery of duties and wisdom gained."
+      ],
+      [
+        "As they progress, they’ll not only gain new certifications and skills, but also enjoy the financial rewards that come with each level of accomplishment",
+        "As they progress, they’ll gain new certifications and skills with each level of accomplishment"
+      ],
+      [
+        "Facilities that support CNA upskilling through CUSP may be eligible to receive a financial award.",
+        "Facilities that support CNA upskilling through CUSP are eligible to receive financial awards."
+      ]
+    ],
+    "/faqs/": [["Behavorial Health Speciality", "Behavioral Health Specialty"]]
+  },
+  "removeTrainGainParagraph": "The Earn and Learn awards require the submission of supporting documentation. To ensure a smooth and timely review, gather all required documents before submitting your application and email them to CNAP at the time of submission.",
+  "faqLevelAnswer": "Absolutely! CNAs employed by companies providing upskilling programs can enrich their knowledge and skill set by advancing through CNA levels I-IV.",
+  "levelLinkText": "CNA levels I-IV",
+  "levelLinkHref": "/cusp-upskilling/"
+}

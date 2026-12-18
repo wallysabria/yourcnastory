@@ -1,3 +1,4 @@
+import tracker6 from '../content/reviews/tracker-06.json' with { type: 'json' };
 import cuspCourses from '../content/employers/cusp-courses.json' with { type: 'json' };
 // Owner-approved feedback tracker changes, 2026-12-01. Shared by extraction and parity.
 export function applyQaFeedback($, main, path) {
@@ -385,5 +386,49 @@ export function applyQaFeedback($, main, path) {
           .attr('sizes', '(max-width: 767px) 100vw, 960px')
           .addClass('qa-cusp-timeline');
       });
+  }
+  // Tracker 6: twelve owner-approved English notes. 2026 totals and path filters stay pending.
+  const edits = tracker6.replacements[path] || [];
+  const applyTracker6 = (node) => {
+    if (node.type === 'text') {
+      for (const [from, to] of edits) node.data = node.data.replaceAll(from, to);
+      if (path === '/cusp-upskilling/')
+        node.data = node.data
+          .replaceAll('next skill level*', 'next skill level')
+          .replaceAll('micro-certification course(s)*', 'micro-certification course(s)');
+    } else for (const child of node.children || []) applyTracker6(child);
+  };
+  applyTracker6(main[0]);
+  if (path === '/certified-nurse-assistant-program/') {
+    main
+      .find('img.qa-cusp-timeline')
+      .closest('section.elementor-top-section')
+      .addClass('qa-wide-cusp-timeline');
+  }
+  if (path === '/frequently-asked-questions/') {
+    main
+      .find('.elementor-tab-content p')
+      .filter((_, p) => $(p).text().trim() === tracker6.faqLevelAnswer && !$(p).find('a').length)
+      .each((_, p) => {
+        const text = $(p).text();
+        $(p).html(
+          safe(text).replace(
+            tracker6.levelLinkText,
+            '<a href="' +
+              safe(tracker6.levelLinkHref) +
+              '" target="_blank" rel="noopener noreferrer">' +
+              safe(tracker6.levelLinkText) +
+              '</a>',
+          ),
+        );
+      });
+  }
+  if (path === '/train-and-gain/') {
+    main
+      .find('p')
+      .filter(
+        (_, p) => $(p).text().replace(/\s+/g, ' ').trim() === tracker6.removeTrainGainParagraph,
+      )
+      .remove();
   }
 }

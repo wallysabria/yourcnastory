@@ -169,3 +169,7 @@ Removed remaining Certifications-list links to CAHF session SSDONLINE3 on /caree
 
 ## 2026-12-16 — Tracker 5, Employer rows 34–35 — approved
 Owner approved CNA/supervisor course time-and-cost summary in the CUSP Micro-Certification/Training introduction, and a final course-duration question in the Employer FAQ CUSP section. Owner explicitly corrected Level IV supervisor cost from workbook $35 to $359. CNA II: 3h/$99; III: 16h/$149; IV: 8h/$159. Supervisor II: 1h/$99; III: 1h/$99; IV: 8h/$359. FAQ answers use the same durations. Existing detail copy and cost FAQ retained.
+
+
+## Tracker 6 — twelve clear notes — approved
+Owner approved Career Seekers Site (English) rows 7–10 and Employer Site rows 7–10, 12–15. Use exact client copy for CUSP advancement, FAQ duration removal, MDS label, administrator pronoun, dietitian sentence, CNAP apostrophe, Employer CUSP description/award wording and Behavioral Health Specialty spelling. Remove only quoted Train and Gain documentation paragraph and the two unexplained Program Details asterisks. Link English FAQ CNA levels to existing /cusp-upskilling/. No Spanish copy changes. Employer row 11 (including final 2026 totals) and English row 11 (path default filters) remain pending. Independent alt-1 snapshot is outside this original-page note scope.

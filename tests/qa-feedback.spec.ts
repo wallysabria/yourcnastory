@@ -1,3 +1,4 @@
+import tracker6 from '../content/reviews/tracker-06.json' with { type: 'json' };
 import cuspCourses from '../content/employers/cusp-courses.json' with { type: 'json' };
 import { test, expect } from '@playwright/test';
 import { routeAt } from '../lib/routing';
@@ -299,4 +300,86 @@ for (const width of [1440, 390])
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
       true,
     );
+  });
+
+test('round 6 approved English copy and scoped removals', async ({ page }) => {
+  for (const [path, edits] of Object.entries(tracker6.replacements)) {
+    await page.goto(path);
+    const text = await page.locator('#main').textContent();
+    for (const [before, after] of edits) {
+      expect(text).not.toContain(before);
+      if (after) expect(text).toContain(after);
+    }
+  }
+  await page.goto('/frequently-asked-questions/');
+  await page.getByRole('button', { name: 'Decline all optional tools', exact: true }).click();
+  await page
+    .locator('.elementor-accordion-item')
+    .filter({ hasText: tracker6.faqLevelAnswer })
+    .getByRole('button')
+    .click();
+  await expect(page.getByRole('link', { name: 'CNA levels I-IV', exact: true })).toHaveAttribute(
+    'href',
+    '/cusp-upskilling/',
+  );
+  await page.goto('/train-and-gain/');
+  await expect(page.locator('#main')).not.toContainText(tracker6.removeTrainGainParagraph);
+  await expect(page.locator('#main')).toContainText('Earn and Learn Application Guide');
+  await page.goto('/cusp-upskilling/');
+  const text = await page.locator('#main').textContent();
+  expect(text).not.toContain('next skill level*');
+  expect(text).not.toContain('course(s)*');
+  await page.goto('/employers/');
+  await expect(page.locator('#main')).toContainText('CNAP is a Statewide initiative');
+  await expect(page.locator('#main')).toContainText('first half of 2026');
+});
+for (const width of [1440, 390])
+  test(`round 6 timeline readability and prominent finder contact guidance at ${width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto('/certified-nurse-assistant-program/');
+    await page.getByRole('button', { name: 'Decline all optional tools', exact: true }).click();
+    const area = page.locator('.qa-wide-cusp-timeline');
+    await area.scrollIntoViewIfNeeded();
+    const img = area.locator('img.qa-cusp-timeline:visible');
+    await expect(img).toBeVisible();
+    const size = await img.evaluate((e: HTMLImageElement) => ({
+      w: e.getBoundingClientRect().width,
+      h: e.getBoundingClientRect().height,
+      nw: e.naturalWidth,
+      nh: e.naturalHeight,
+    }));
+    expect(Math.abs(size.w / size.h - size.nw / size.nh)).toBeLessThan(0.02);
+    expect(size.w).toBeLessThanOrEqual(size.nw + 1);
+    if (width === 1440) expect(size.w).toBeGreaterThan(620);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    );
+    await area.screenshot({ path: `docs/evidence/qa-feedback-round-06/timeline-${width}.png` });
+    await page.goto('/find-a-training-facility/');
+    const notice = page.locator('.finder-notice-prominent');
+    const form = page.locator('.finder-form');
+    await expect(notice).toBeVisible();
+    await expect(page.locator('.finder-notice')).toHaveCount(1);
+    await expect(notice).toContainText(
+      'Contact each facility to confirm training opportunities, schedules, and requirements.',
+    );
+    const n = (await notice.boundingBox())!,
+      f = (await form.boundingBox())!;
+    expect(n.y + n.height).toBeLessThanOrEqual(f.y + 1);
+    expect(
+      await notice.evaluate((e) => parseFloat(getComputedStyle(e).fontSize)),
+    ).toBeGreaterThanOrEqual(16);
+    await expect(page.getByLabel('Training type', { exact: true })).toHaveValue('');
+    await notice.scrollIntoViewIfNeeded();
+    await page.screenshot({
+      path: `docs/evidence/qa-feedback-round-06/finder-notice-${width}.png`,
+    });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    );
+    await page.goto('/es/encuentra-un-centro-de-capacitacion/');
+    await expect(page.locator('.finder-notice-prominent')).toHaveCount(0);
+    await expect(page.locator('.finder-notice')).toHaveCount(1);
   });
