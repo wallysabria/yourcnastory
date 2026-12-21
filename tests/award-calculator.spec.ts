@@ -1,3 +1,4 @@
+import tracker6 from '../content/reviews/tracker-06.json' with { type: 'json' };
 import originalPage from '../content/pages/train-and-gain.json' with { type: 'json' };
 import altPage from '../content/experiments/train-and-gain-alt-1.json' with { type: 'json' };
 import { routeAt, renderableRoutes, renderableReviewVersions, canRender } from '../lib/routing';
@@ -126,12 +127,32 @@ test('alt-1 stays separate from the original and public discovery', async ({ pag
   expect(await sitemap.text()).not.toContain('/train-and-gain-alt-1/');
 });
 
-test('alt-1 snapshots original content without changing canonical route inventory', () => {
+test('alt-1 preserves its snapshot except for approved original-only edits', () => {
   const clean = (value: unknown): unknown =>
     JSON.parse(
       JSON.stringify(value, (key, item) => (key === 'data-alt-1-hero' ? undefined : item)),
     );
-  expect(clean(altPage.blocks)).toEqual(originalPage.blocks);
+  const removeApprovedParagraph = (value: unknown): unknown => {
+    if (Array.isArray(value))
+      return value.map(removeApprovedParagraph).filter((item) => item !== undefined);
+    if (value && typeof value === 'object') {
+      const node = value as Record<string, unknown>;
+      if (
+        node.tag === 'p' &&
+        Array.isArray(node.children) &&
+        node.children.length === 1 &&
+        (node.children[0] as Record<string, unknown>).value === tracker6.removeTrainGainParagraph
+      )
+        return undefined;
+      return Object.fromEntries(
+        Object.entries(node).map(([key, item]) => [key, removeApprovedParagraph(item)]),
+      );
+    }
+    return value;
+  };
+  expect(JSON.stringify(altPage.blocks)).toContain(tracker6.removeTrainGainParagraph);
+  expect(JSON.stringify(originalPage.blocks)).not.toContain(tracker6.removeTrainGainParagraph);
+  expect(removeApprovedParagraph(clean(altPage.blocks))).toEqual(originalPage.blocks);
   expect(altPage.routeId).toBe('/train-and-gain-alt-1/');
   expect(originalPage.routeId).toBe('/train-and-gain/');
   expect(renderableRoutes().some((r) => r.path === '/train-and-gain-alt-1/')).toBe(false);
