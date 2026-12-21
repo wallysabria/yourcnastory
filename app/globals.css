@@ -902,3 +902,26 @@
   aspect-ratio: auto !important;
   object-fit: contain;
 }
+
+/* Tracker 6: widen the English CNA-program timeline, retaining natural proportions. */
+@media (min-width: 1024px) {
+  #main .qa-wide-cusp-timeline > .elementor-container {
+    max-width: 1240px !important;
+  }
+  #main
+    .qa-wide-cusp-timeline
+    > .elementor-container
+    > .elementor-column.elementor-element-ca501cd {
+    width: 68% !important;
+    flex-basis: 68%;
+    max-width: 68%;
+  }
+  #main
+    .qa-wide-cusp-timeline
+    > .elementor-container
+    > .elementor-column:not(.elementor-element-ca501cd) {
+    width: 32% !important;
+    flex-basis: 32%;
+    max-width: 32%;
+  }
+}

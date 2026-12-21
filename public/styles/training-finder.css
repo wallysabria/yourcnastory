@@ -91,3 +91,6 @@
 
 .training-finder .finder-aliases { font-size: 13px; margin: 0 0 16px; }
 .training-finder .finder-aliases ul { margin: 8px 0; padding-left: 18px; }
+
+/* Tracker 6: existing English contact guidance is prominent before filtering. */
+.training-finder .finder-notice.finder-notice-prominent {background:#eaf3ff;border:1px solid #b5cfe9;border-left:4px solid #0159d3;border-radius:12px;padding:20px 24px;margin:0 0 24px;font-size:16px;line-height:1.65;font-weight:600;color:#183e62;}

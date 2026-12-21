@@ -9,13 +9,13 @@
     "path": "/careerpaths/careers-in-nursing/",
     "file": "content/pages/careerpaths--careers-in-nursing.json",
     "locale": "en",
-    "sha256": "602468aaee3b498aab6f481759466c5d9ef7d5814617ea14f1896464e75b4881"
+    "sha256": "100e9f7d4d3a6b1a0b9cf965017693ea061a0ad01d6b6cf4bc5e2475e77b399a"
   },
   {
     "path": "/careerpaths/careers-in-support-services/",
     "file": "content/pages/careerpaths--careers-in-support-services.json",
     "locale": "en",
-    "sha256": "165442d3f5ef62c0a9edf58cfc48fccc6fd4fbfb4cf19811bf962a428d374198"
+    "sha256": "b86f27352ab78d158fa4614d225b7699e357638b1c73e1c7d17ccd6a586c3eb5"
   },
   {
     "path": "/careerpaths/careers-in-therapy/",
@@ -45,7 +45,7 @@
     "path": "/careerpaths/careers-in-administration/",
     "file": "content/pages/careerpaths--careers-in-administration.json",
     "locale": "en",
-    "sha256": "9ecac90c9fe6d8f759e488049a228bd98b06049498d0ce5e47fad663b1152aff"
+    "sha256": "b3edb2e9d65be5333a83c5f3ea4ed391be26140443e14b63a74d00c838bcb06a"
   },
   {
     "path": "/",
@@ -81,7 +81,7 @@
     "path": "/certified-nurse-assistant-program/",
     "file": "content/pages/certified-nurse-assistant-program.json",
     "locale": "en",
-    "sha256": "2cab608dc86c919871ea93dec173905ccc2134d1b4c316aa3a711218c90bd8a9"
+    "sha256": "a20158ccfa94d501ff2a2d299e6d29d13b90f91611e85c160bb895ebdd334202"
   },
   {
     "path": "/cna-training-providers/",
@@ -105,7 +105,7 @@
     "path": "/frequently-asked-questions/",
     "file": "content/pages/frequently-asked-questions.json",
     "locale": "en",
-    "sha256": "6f17034148e47667ef0353d8e87ebfacc40c19f4b0fb9bd451a32d64e3092e5b"
+    "sha256": "b1af8dfc06687ea04f8d9afdfdea13a05cfc92dc8184026936d79075ef981601"
   },
   {
     "path": "/earn-and-learn/",
@@ -249,25 +249,25 @@
     "path": "/faqs/",
     "file": "content/pages/faqs.json",
     "locale": "en",
-    "sha256": "7b66bf48e5c581d8df1db57ade37404fe651ffc46baf6df33d284331f9ad7ade"
+    "sha256": "9d37030542099072aa36dab2f628bd3d60a41ef9a88a59fa19b92cd06026f2ad"
   },
   {
     "path": "/cusp-upskilling/",
     "file": "content/pages/cusp-upskilling.json",
     "locale": "en",
-    "sha256": "06f45774e5b7b3a2c1810a31e28ed2a15bfb4664d9ca566c3b7b56d931f1a724"
+    "sha256": "34fbb4aded3ea5c3f53eed8c7e7d3d76341de99685945246878b2733cecf7d72"
   },
   {
     "path": "/employers/",
     "file": "content/pages/employers.json",
     "locale": "en",
-    "sha256": "271e8326d569a4dac8df057daa0642d0a85fd92fa2dea7116276b06ca7fc0fd4"
+    "sha256": "7e260261757927610aa95931663459a54d3227dcfe02c84931e8290d9778634b"
   },
   {
     "path": "/train-and-gain/",
     "file": "content/pages/train-and-gain.json",
     "locale": "en",
-    "sha256": "ed6e59a0e9308810d8f0c558743efca9b17e7586419d803653fd5784d14f5fa9"
+    "sha256": "a0ae9e9f2cfcf7165e50574bfe305bc757381953b39d38c50f36bd7d7e840713"
   },
   {
     "path": "/advocate/",
