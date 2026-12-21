@@ -19,7 +19,7 @@ Reviewed both worksheets in QCHF-Website_Migration_Feedback Tracker-6.xlsx: 14 s
 
 ## Client follow-up — both decisions resolved
 
-- Employer Site D11–F11: client confirmed cumulative awards as of December 2, 2026: 119 unique facilities and $3,914,045 since inception. Replaced the outdated figures with that dated total and corrected Statewide to statewide. The separate existing sentence about funds lasting is retained.
+- Employer Site D11–F11: client confirmed cumulative awards as of December 2, 2026: 119 unique facilities and $3,914,045 since inception. Per the owner’s subsequent instruction, the page displays $3.9M+ while retaining the date and facility count. Replaced the outdated figures with that dated total and corrected Statewide to statewide. The separate existing sentence about funds lasting is retained.
 - Career Seekers Site (English) D11–F11: Earn and Learn CTA now opens the finder with Earn and Learn selected and applied. Self-funded CTA opens all facilities, as approved. Absence from the Earn and Learn partner list is not treated as evidence of self-funded availability, so no unsupported self-funded designation/filter was introduced. Clear filters still restores all facilities; unknown query values also show all.
 
 ## Scope and verification

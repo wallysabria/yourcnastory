@@ -391,7 +391,11 @@ export function applyQaFeedback($, main, path) {
   if (path === '/employers/') {
     main
       .find('p')
-      .filter((_, e) => $(e).text().startsWith('In 2025 alone, 42 facilities received'))
+      .filter((_, e) =>
+        /^(In 2025 alone, 42 facilities received|As of December 2, 2026, 119 unique facilities have received)/.test(
+          $(e).text(),
+        ),
+      )
       .text(
         tracker6.awardTotalsParagraph +
           ' There’s no cap on what your facility can earn, as long as funds last.',
