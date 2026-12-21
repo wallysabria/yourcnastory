@@ -387,7 +387,21 @@ export function applyQaFeedback($, main, path) {
           .addClass('qa-cusp-timeline');
       });
   }
-  // Tracker 6: twelve owner-approved English notes. 2026 totals and path filters stay pending.
+  // Tracker 6: owner-approved English notes, including the client follow-up decisions.
+  if (path === '/employers/') {
+    main
+      .find('p')
+      .filter((_, e) => $(e).text().startsWith('In 2025 alone, 42 facilities received'))
+      .text(
+        tracker6.awardTotalsParagraph +
+          ' There’s no cap on what your facility can earn, as long as funds last.',
+      );
+  }
+  if (path === '/certified-nurse-assistant-program/') {
+    main
+      .find('[data-id="23fdf15"] a[href*="find-a-training-facility"]')
+      .attr('href', '/find-a-training-facility/?trainingType=earn-and-learn');
+  }
   const edits = tracker6.replacements[path] || [];
   const applyTracker6 = (node) => {
     if (node.type === 'text') {

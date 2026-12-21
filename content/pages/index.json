@@ -81,7 +81,7 @@
     "path": "/certified-nurse-assistant-program/",
     "file": "content/pages/certified-nurse-assistant-program.json",
     "locale": "en",
-    "sha256": "a3cb08970d6b869d97ff68bb0c2e6aad502a8153261a0f15504cb4f57f26f20c"
+    "sha256": "a20158ccfa94d501ff2a2d299e6d29d13b90f91611e85c160bb895ebdd334202"
   },
   {
     "path": "/cna-training-providers/",
@@ -261,7 +261,7 @@
     "path": "/employers/",
     "file": "content/pages/employers.json",
     "locale": "en",
-    "sha256": "2e4a2853aaf51b8dba6db24104617cebca84ca0a331e072943704868124ba30b"
+    "sha256": "cdad943ea5eb0bacf89c95abf8f91e05e2a0c51b2df03fd858011099d474b9b6"
   },
   {
     "path": "/train-and-gain/",

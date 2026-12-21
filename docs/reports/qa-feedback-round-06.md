@@ -1,6 +1,6 @@
 # Tracker 6 — client feedback
 
-Reviewed both worksheets in QCHF-Website_Migration_Feedback Tracker-6.xlsx: 14 substantive notes. Implemented the 12 approved notes below.
+Reviewed both worksheets in QCHF-Website_Migration_Feedback Tracker-6.xlsx: 14 substantive notes. Implemented the initial 12 approved notes below, followed by both client clarification decisions.
 
 | Worksheet / row | Result |
 | --- | --- |
@@ -17,17 +17,17 @@ Reviewed both worksheets in QCHF-Website_Migration_Feedback Tracker-6.xlsx: 14 s
 | Employer Site, 14 | Corrected Behavioral Health Specialty. |
 | Employer Site, 15 | Removed two unexplained Program Details asterisks. |
 
-## Pending owner input
+## Client follow-up — both decisions resolved
 
-- Employer Site row 11: final 2026 award dollars, facility count and reporting cutoff/replacement paragraph. Entire note remains unchanged.
-- Career Seekers (English) row 11: path-specific finder defaults require a confirmed self-funded list or a decision to show all providers with contact guidance. Existing filters/defaults remain unchanged.
+- Employer Site D11–F11: client confirmed cumulative awards as of December 2, 2026: 119 unique facilities and $3,914,045 since inception. Replaced the outdated figures with that dated total and corrected Statewide to statewide. The separate existing sentence about funds lasting is retained.
+- Career Seekers Site (English) D11–F11: Earn and Learn CTA now opens the finder with Earn and Learn selected and applied. Self-funded CTA opens all facilities, as approved. Absence from the Earn and Learn partner list is not treated as evidence of self-funded availability, so no unsupported self-funded designation/filter was introduced. Clear filters still restores all facilities; unknown query values also show all.
 
 ## Scope and verification
 
 - Spanish page records, facility dataset and independent train-and-gain-alt-1 snapshot unchanged. Production URLs and uploads preserved.
 - Reusable exact edits are recorded in content/reviews/tracker-06.json and applied by the existing migration policy. Repeat application reports no changes.
 - Lint, build, formatting and type checks passed. Content verification passed 53/53 pages.
-- Focused browser suite passed 3/3: approved copy/removals, desktop and 390px mobile layout, image proportions/no upscaling, notice placement, unchanged finder default and Spanish notice behavior.
+- Focused browser suite passed 4/4: approved copy/removals, desktop and 390px mobile layout, image proportions/no upscaling, notice placement, unchanged generic finder default and Spanish notice behavior; client follow-up totals, filtered Earn and Learn entry, all-facility self-funded entry and unknown query handling.
 - Evidence: docs/evidence/qa-feedback-round-06/{timeline,finder-notice}-{1440,390}.png. Desktop and mobile screenshots reviewed.
 - Both chatbot knowledge bundles rebuild from the updated site content; no paid model calls or live form submissions performed.
-- Preview: pending branch deployment. Main/public review site is unchanged until merge approval.
+- Review PR: https://github.com/wallysabria/yourcnastory/pull/45. Main/public review site is unchanged until merge approval.

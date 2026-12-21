@@ -330,8 +330,8 @@ test('round 6 approved English copy and scoped removals', async ({ page }) => {
   expect(text).not.toContain('next skill level*');
   expect(text).not.toContain('course(s)*');
   await page.goto('/employers/');
-  await expect(page.locator('#main')).toContainText('CNAP is a Statewide initiative');
-  await expect(page.locator('#main')).toContainText('first half of 2026');
+  await expect(page.locator('#main')).toContainText('CNAP is a statewide initiative');
+  await expect(page.locator('#main')).toContainText(tracker6.awardTotalsParagraph);
 });
 for (const width of [1440, 390])
   test(`round 6 timeline readability and prominent finder contact guidance at ${width}`, async ({
@@ -383,3 +383,25 @@ for (const width of [1440, 390])
     await expect(page.locator('.finder-notice-prominent')).toHaveCount(0);
     await expect(page.locator('.finder-notice')).toHaveCount(1);
   });
+
+test('round 6 client follow-up uses confirmed totals and path-specific finder entry', async ({
+  page,
+}) => {
+  await page.goto('/certified-nurse-assistant-program/');
+  const links = page.locator('#main a[href*="find-a-training-facility"]');
+  await expect(links).toHaveCount(2);
+  await expect(links.nth(0)).toHaveAttribute(
+    'href',
+    '/find-a-training-facility/?trainingType=earn-and-learn',
+  );
+  await expect(links.nth(1)).toHaveAttribute('href', '/find-a-training-facility/');
+  await page.goto('/find-a-training-facility/?trainingType=earn-and-learn');
+  await expect(page.getByLabel('Training type', { exact: true })).toHaveValue('earn-and-learn');
+  await page.goto('/find-a-training-facility/');
+  await expect(page.getByLabel('Training type', { exact: true })).toHaveValue('');
+  await page.goto('/find-a-training-facility/?trainingType=unverified');
+  await expect(page.getByLabel('Training type', { exact: true })).toHaveValue('');
+  await page.goto('/employers/');
+  await expect(page.locator('#main')).toContainText(tracker6.awardTotalsParagraph);
+  await expect(page.locator('#main')).not.toContainText('first half of 2026');
+});

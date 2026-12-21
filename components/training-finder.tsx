@@ -1,5 +1,5 @@
 'use client';
-import { useId, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useId, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import labels from '@/content/ui/training-finder.json';
 import {
   directionsUrl,
@@ -45,13 +45,38 @@ async function loadZipAreas() {
     .finally(() => clearTimeout(timeout));
   return zipAreas;
 }
-export function TrainingFinder({ locale, facilities }: { locale: Locale; facilities: Facility[] }) {
+const subscribeToLocation = (notify: () => void) => {
+  window.addEventListener('popstate', notify);
+  return () => window.removeEventListener('popstate', notify);
+};
+const trainingTypeFromLocation = () =>
+  new URLSearchParams(window.location.search).get('trainingType') === 'earn-and-learn'
+    ? 'earn-and-learn'
+    : '';
+const serverTrainingType = () => '';
+type TrainingFinderProps = { locale: Locale; facilities: Facility[] };
+export function TrainingFinder(props: TrainingFinderProps) {
+  const trainingType = useSyncExternalStore(
+    subscribeToLocation,
+    trainingTypeFromLocation,
+    serverTrainingType,
+  );
+  return <TrainingFinderForm key={trainingType} {...props} initialTrainingType={trainingType} />;
+}
+function TrainingFinderForm({
+  locale,
+  facilities,
+  initialTrainingType,
+}: TrainingFinderProps & { initialTrainingType: string }) {
   const text = labels[locale];
   const id = useId();
   const zipInput = useRef<HTMLInputElement>(null);
   const [zip, setZip] = useState('');
-  const [draft, setDraft] = useState(initialFilters);
-  const [applied, setApplied] = useState<FinderFilters & { zip?: string }>(initialFilters);
+  const [draft, setDraft] = useState({ ...initialFilters, trainingType: initialTrainingType });
+  const [applied, setApplied] = useState<FinderFilters & { zip?: string }>({
+    ...initialFilters,
+    trainingType: initialTrainingType,
+  });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [limit, setLimit] = useState(pageSize);

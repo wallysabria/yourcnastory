@@ -2495,7 +2495,7 @@
                                                           "type": "element",
                                                           "tag": "a",
                                                           "attrs": {
-                                                            "href": "/find-a-training-facility/"
+                                                            "href": "/find-a-training-facility/?trainingType=earn-and-learn"
                                                           },
                                                           "children": [
                                                             {
@@ -5893,7 +5893,7 @@
         "text": "  An estimated 1.3 million people resided in nursing home facilities as of 2020Learn More "
       },
       {
-        "href": "/find-a-training-facility/",
+        "href": "/find-a-training-facility/?trainingType=earn-and-learn",
         "text": "  Find a Training Facility Near You  "
       },
       {

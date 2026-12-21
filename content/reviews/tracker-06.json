@@ -39,12 +39,14 @@
       [
         "Facilities that support CNA upskilling through CUSP may be eligible to receive a financial award.",
         "Facilities that support CNA upskilling through CUSP are eligible to receive financial awards."
-      ]
+      ],
+      ["CNAP is a Statewide initiative", "CNAP is a statewide initiative"]
     ],
     "/faqs/": [["Behavorial Health Speciality", "Behavioral Health Specialty"]]
   },
   "removeTrainGainParagraph": "The Earn and Learn awards require the submission of supporting documentation. To ensure a smooth and timely review, gather all required documents before submitting your application and email them to CNAP at the time of submission.",
   "faqLevelAnswer": "Absolutely! CNAs employed by companies providing upskilling programs can enrich their knowledge and skill set by advancing through CNA levels I-IV.",
   "levelLinkText": "CNA levels I-IV",
-  "levelLinkHref": "/cusp-upskilling/"
+  "levelLinkHref": "/cusp-upskilling/",
+  "awardTotalsParagraph": "As of December 2, 2026, 119 unique facilities have received $3,914,045 in awards since the program started."
 }

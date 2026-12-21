@@ -256,3 +256,5 @@ Owner-approved Tracker 5 addition: two compact, accessible CNA/Supervisor tables
 
 ## Tracker 6 — timeline and finder notice — approved
 Owner approved English row 7 wider timeline container without stretching/upscaling its original graphic, and row 8 moving the existing finder contact/availability notice above filters in a prominent blue callout. Responsive layout retained. Spanish copy and finder presentation unchanged.
+
+- **Approved — Tracker 6 client follow-up, Career Seekers Site (English) D11–F11:** Earn and Learn path CTA selects/applies that finder filter on entry. Self-funded path retains all facilities per client approval; no inference that non-partner facilities offer self-funded training. Generic finder entry and clear-filter behavior remain all facilities. No Spanish copy changes.
